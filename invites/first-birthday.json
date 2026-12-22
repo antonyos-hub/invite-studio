@@ -1,0 +1,61 @@
+{
+  "slug": "first-birthday",
+  "theme": "birthday",
+  "fonts": "family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap",
+  "title": "Milo Turns One",
+  "ogTitle": "Milo Turns One · Sealed & Sweet",
+  "ogDesc": "A playful pastel first-birthday invitation with balloons and a sunny wax seal.",
+  "lead": "You're invited!",
+  "coverTitle": "Milo turns ONE",
+  "coverSub": "Cake, giggles, balloons",
+  "seal": "star",
+  "letter": "Milo",
+  "hosts": "Hannah & Leo Harper",
+  "formal": "Come celebrate with",
+  "name": "Milo James Harper",
+  "kicker": "First Birthday",
+  "dateLine": "Saturday, June 12, 2027",
+  "art": "balloons",
+  "startISO": "2027-06-12T22:00:00.000Z",
+  "endISO": "2027-06-13T01:00:00.000Z",
+  "calendarTitle": "Milo's First Birthday",
+  "calendarDetails": "Party starts at 3:00 PM. Demo invitation from Sealed & Sweet.",
+  "location": "Encanto Park Clubhouse, 2605 N 15th Ave, Phoenix, AZ 85007",
+  "detailsIntro": "Balloons up, cake ready, and one very happy birthday kid.",
+  "events": [
+    {
+      "title": "The Party",
+      "when": "Saturday, June 12, 2027",
+      "time": "3:00 in the afternoon",
+      "venue": "Encanto Park Clubhouse",
+      "room": "Lakeside Lawn",
+      "addr": "2605 N 15th Ave, Phoenix, AZ 85007",
+      "maps": "Encanto Park 2605 N 15th Ave Phoenix AZ 85007"
+    }
+  ],
+  "verse": "One year of giggles, and the best is still ahead.",
+  "cite": "The Harper family",
+  "rsvpBy": "Saturday, May 29, 2027",
+  "thanks": "Thank you for making Milo's first birthday sparkle",
+  "sign": "Hannah & Leo",
+  "musicScale": [
+    329.63,
+    392,
+    440,
+    493.88,
+    523.25,
+    587.33
+  ],
+  "musicWave": "triangle",
+  "musicTempo": 520,
+  "decor": "\n      <div class=\"deco balloon\" data-art=\"balloons\" style=\"left:-8px;top:24px;width:70px\"></div>\n      <div class=\"deco balloon\" data-art=\"balloons\" style=\"right:-12px;top:80px;width:64px\"></div>",
+  "demo": true,
+  "shopName": "Sealed & Sweet",
+  "colors": {
+    "ink": "#4A3B55",
+    "accent": "#E07A9A",
+    "page": "#FFF9FB",
+    "envelope": "#FFC1D6"
+  },
+  "guestListEnv": "FIRST_BIRTHDAY_GUEST_LIST"
+}

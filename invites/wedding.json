@@ -1,0 +1,70 @@
+{
+  "slug": "wedding",
+  "theme": "wedding",
+  "fonts": "family=Cinzel+Decorative:wght@400;700&family=Great+Vibes&family=Josefin+Sans:wght@300;400;500;600&display=swap",
+  "title": "Amelia & Julian",
+  "ogTitle": "Amelia & Julian · Sealed & Sweet",
+  "ogDesc": "A black-and-gold art-deco wedding invitation with a gilded seal and geometric frames.",
+  "lead": "Together with their families",
+  "coverTitle": "Amelia & Julian",
+  "coverSub": "Request the honor of your presence",
+  "seal": "deco",
+  "letter": "A · J",
+  "hosts": "Hart & Crowe",
+  "formal": "The wedding of",
+  "name": "Amelia Hart & Julian Crowe",
+  "kicker": "Black Tie Celebration",
+  "dateLine": "Saturday, October 16, 2027",
+  "art": "decoFan",
+  "startISO": "2027-10-16T23:30:00.000Z",
+  "endISO": "2027-10-17T05:00:00.000Z",
+  "calendarTitle": "Hart & Crowe Wedding",
+  "calendarDetails": "Ceremony at 4:30 PM, reception to follow. Demo invitation from Sealed & Sweet.",
+  "location": "The Phoenician, 6000 E Camelback Rd, Scottsdale, AZ 85251",
+  "detailsIntro": "An evening of vows, champagne, and gold light.",
+  "events": [
+    {
+      "title": "The Ceremony",
+      "when": "Saturday, October 16, 2027",
+      "time": "Half past four",
+      "venue": "The Phoenician",
+      "room": "Camelback Lawn",
+      "addr": "6000 E Camelback Rd, Scottsdale, AZ 85251",
+      "maps": "The Phoenician 6000 E Camelback Rd Scottsdale AZ 85251"
+    },
+    {
+      "title": "The Reception",
+      "when": "Saturday, October 16, 2027",
+      "time": "Six in the evening",
+      "venue": "The Phoenician",
+      "room": "Grand Ballroom",
+      "addr": "6000 E Camelback Rd, Scottsdale, AZ 85251",
+      "maps": "The Phoenician 6000 E Camelback Rd Scottsdale AZ 85251"
+    }
+  ],
+  "verse": "Two lives, one promise, written in gold.",
+  "cite": "October sixteenth",
+  "rsvpBy": "Saturday, September 18, 2027",
+  "thanks": "Thank you for witnessing our beginning",
+  "sign": "Amelia & Julian",
+  "musicScale": [
+    196,
+    233.08,
+    261.63,
+    311.13,
+    349.23,
+    392
+  ],
+  "musicWave": "sine",
+  "musicTempo": 840,
+  "decor": "<div class=\"deco deco-fan\" data-art=\"decoFan\" style=\"left:50%;top:18px;width:180px;margin-left:-90px\"></div>",
+  "demo": true,
+  "shopName": "Sealed & Sweet",
+  "colors": {
+    "ink": "#F4E6C3",
+    "accent": "#D4AF37",
+    "page": "#0B0907",
+    "envelope": "#241E14"
+  },
+  "guestListEnv": "WEDDING_GUEST_LIST"
+}

@@ -5,16 +5,16 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-mkdirSync(join(root, "og"), { recursive: true });
+mkdirSync(join(root, "public", "og"), { recursive: true });
 
 const cards = [
-  { file: "og.jpg", title: "Petal & Seal", sub: "Interactive invitation demos", bg: "#F6F0E6", ink: "#2A241C", accent: "#B08968", script: "Italianno" },
-  { file: "og/baptism.jpg", title: "Elena's Baptism", sub: "Saturday, April 17, 2027", bg: "#E9F0F7", ink: "#1F2F4A", accent: "#7E99B3", script: "Italianno" },
-  { file: "og/baby-shower.jpg", title: "Whitaker Baby Shower", sub: "Sunday, May 9, 2027", bg: "#F4F0E6", ink: "#3D4A3E", accent: "#7D9178", script: "Fraunces" },
-  { file: "og/first-birthday.jpg", title: "Milo Turns One", sub: "Saturday, June 12, 2027", bg: "#FFF0F5", ink: "#4A3B55", accent: "#E07A9A", script: "Fredoka" },
-  { file: "og/wedding.jpg", title: "Amelia & Julian", sub: "Saturday, October 16, 2027", bg: "#0B0907", ink: "#F4E6C3", accent: "#D4AF37", script: "Great Vibes" },
-  { file: "og/bridal-shower.jpg", title: "Nora's Bridal Shower", sub: "Sunday, August 8, 2027", bg: "#F8EDE8", ink: "#5A3A40", accent: "#B76E79", script: "Great Vibes" },
-  { file: "og/quinceanera.jpg", title: "Isabella's Quinceañera", sub: "Saturday, September 18, 2027", bg: "#FBEDEA", ink: "#6B3A45", accent: "#C48B7A", script: "Pinyon Script" },
+  { file: "public/og.jpg", title: "Sealed & Sweet Invites", sub: "Interactive invitation demos", bg: "#F6F0E6", ink: "#2A241C", accent: "#B08968", script: "Italianno" },
+  { file: "public/og/baptism.jpg", title: "Elena's Baptism", sub: "Saturday, April 17, 2027", bg: "#E9F0F7", ink: "#1F2F4A", accent: "#7E99B3", script: "Italianno" },
+  { file: "public/og/baby-shower.jpg", title: "Whitaker Baby Shower", sub: "Sunday, May 9, 2027", bg: "#F4F0E6", ink: "#3D4A3E", accent: "#7D9178", script: "Fraunces" },
+  { file: "public/og/first-birthday.jpg", title: "Milo Turns One", sub: "Saturday, June 12, 2027", bg: "#FFF0F5", ink: "#4A3B55", accent: "#E07A9A", script: "Fredoka" },
+  { file: "public/og/wedding.jpg", title: "Amelia & Julian", sub: "Saturday, October 16, 2027", bg: "#0B0907", ink: "#F4E6C3", accent: "#D4AF37", script: "Great Vibes" },
+  { file: "public/og/bridal-shower.jpg", title: "Nora's Bridal Shower", sub: "Sunday, August 8, 2027", bg: "#F8EDE8", ink: "#5A3A40", accent: "#B76E79", script: "Great Vibes" },
+  { file: "public/og/quinceanera.jpg", title: "Isabella's Quinceañera", sub: "Saturday, September 18, 2027", bg: "#FBEDEA", ink: "#6B3A45", accent: "#C48B7A", script: "Pinyon Script" },
 ];
 
 function html(card) {
@@ -30,7 +30,7 @@ function html(card) {
     p{font-size:28px;font-style:italic;opacity:.85}
   </style></head>
   <body><div class="card">
-    <div class="kicker">Petal & Seal</div>
+    <div class="kicker">Sealed &amp; Sweet Invites</div>
     <h1>${card.title}</h1>
     <p>${card.sub}</p>
   </div></body></html>`;

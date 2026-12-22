@@ -1,0 +1,61 @@
+{
+  "slug": "bridal-shower",
+  "theme": "bridal",
+  "fonts": "family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Italiana&display=swap",
+  "title": "Nora's Bridal Shower",
+  "ogTitle": "Nora's Bridal Shower · Sealed & Sweet",
+  "ogDesc": "A garden bridal shower invitation in blush and greenery with watercolor-style florals.",
+  "lead": "Join us for a garden brunch",
+  "coverTitle": "Nora's Shower",
+  "coverSub": "Blush, bloom, and brunch",
+  "seal": "rose",
+  "letter": "Nora",
+  "hosts": "Hosted by Elise & Mara",
+  "formal": "Please join us to celebrate",
+  "name": "Nora Ellison",
+  "kicker": "Bridal Shower",
+  "dateLine": "Sunday, August 8, 2027",
+  "art": "roseGarden",
+  "startISO": "2027-08-08T18:30:00.000Z",
+  "endISO": "2027-08-08T21:30:00.000Z",
+  "calendarTitle": "Nora Ellison Bridal Shower",
+  "calendarDetails": "Garden brunch at 11:30 AM. Demo invitation from Sealed & Sweet.",
+  "location": "Desert Botanical Garden, 1201 N Galvin Pkwy, Phoenix, AZ 85008",
+  "detailsIntro": "A late-morning garden table with flowers, fruit, and well wishes.",
+  "events": [
+    {
+      "title": "The Brunch",
+      "when": "Sunday, August 8, 2027",
+      "time": "Half past eleven",
+      "venue": "Desert Botanical Garden",
+      "room": "Berlin Agave Terrace",
+      "addr": "1201 N Galvin Pkwy, Phoenix, AZ 85008",
+      "maps": "Desert Botanical Garden 1201 N Galvin Pkwy Phoenix AZ 85008"
+    }
+  ],
+  "verse": "Love grows best in good company.",
+  "cite": "For Nora, with love",
+  "rsvpBy": "Sunday, July 25, 2027",
+  "thanks": "Thank you for showering Nora with love",
+  "sign": "Elise & Mara",
+  "musicScale": [
+    246.94,
+    293.66,
+    329.63,
+    369.99,
+    440,
+    493.88
+  ],
+  "musicWave": "sine",
+  "musicTempo": 760,
+  "decor": "\n      <div class=\"deco garden\" data-art=\"roseGarden\" style=\"left:-24px;top:10px\"></div>\n      <div class=\"deco garden\" data-art=\"roseGarden\" style=\"right:-24px;bottom:90px;transform:scaleX(-1)\"></div>",
+  "demo": true,
+  "shopName": "Sealed & Sweet",
+  "colors": {
+    "ink": "#5A3A40",
+    "accent": "#B76E79",
+    "page": "#F8EDE8",
+    "envelope": "#E8B8B4"
+  },
+  "guestListEnv": "BRIDAL_SHOWER_GUEST_LIST"
+}

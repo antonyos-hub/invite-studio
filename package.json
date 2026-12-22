@@ -1,9 +1,17 @@
 {
-  "name": "petal-and-seal",
+  "name": "sealed-and-sweet",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/render-invites.mjs && node scripts/export-public.mjs",
-    "start": "python3 -m http.server 8000 --bind 127.0.0.1"
+    "dev": "next dev --hostname 127.0.0.1 --port 3000",
+    "build": "next build && node scripts/migrate.mjs",
+    "start": "next start --hostname 127.0.0.1 --port 3000"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "next": "^15.5.9",
+    "pg": "^8.23.1",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
   }
 }
