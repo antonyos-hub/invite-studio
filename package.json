@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/render-invites.mjs",
+    "build": "node scripts/render-invites.mjs && node scripts/export-public.mjs",
     "start": "python3 -m http.server 8000 --bind 127.0.0.1"
   }
 }
