@@ -1,0 +1,41 @@
+:root{
+  --bg:#fff7f6;
+  --bg-2:#f8e6e4;
+  --ink:#6a3d45;
+  --muted:#9a6570;
+  --accent:#c98986;
+  --accent-deep:#a45d62;
+  --card:#fffdfc;
+  --line:rgba(196,140,132,.35);
+  --paper:#fffaf8;
+  --envelope:#f3d0cc;
+  --envelope-2:#e4b3ae;
+  --flap:#f8e0dc;
+  --seal:#e0b08a;
+  --seal-ink:#7a4a32;
+  --btn:#c98986;
+  --btn-ink:#fff;
+  --tab:#fffdfc;
+  --shadow:rgba(106,61,69,.26);
+  --script:"Pinyon Script", cursive;
+  --serif:"Cormorant Garamond", Georgia, serif;
+  --label:"Cinzel", serif;
+}
+body{
+  background:
+    radial-gradient(circle at 50% -10%, rgba(232,186,168,.55), transparent 36%),
+    linear-gradient(180deg,#fff8f7,#fbeeed);
+}
+.cover-kicker{font-size:clamp(56px,16vw,78px)}
+.hero-name{font-size:clamp(52px,15vw,72px)}
+.tiara{width:78px;margin:0 auto 8px;color:#c98986}
+.spark{
+  position:absolute;width:8px;height:8px;border-radius:50%;
+  background:radial-gradient(circle,#fff,#e7b7a4 40%, transparent 70%);
+  pointer-events:none;opacity:.8;
+}
+.rose{position:absolute;width:120px;pointer-events:none}
+.rose.left{left:-28px;bottom:20px}
+.rose.right{right:-28px;top:90px;transform:scaleX(-1)}
+.card{border-radius:20px;box-shadow:0 18px 36px -26px rgba(164,93,98,.45), 0 0 0 1px rgba(224,176,138,.45)}
+.goldline{height:1px;width:52%;margin:16px auto;background:linear-gradient(90deg,transparent,#e0b08a,transparent)}

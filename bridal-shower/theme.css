@@ -1,0 +1,37 @@
+:root{
+  --bg:#fbf6f4;
+  --bg-2:#f3e4df;
+  --ink:#5a3d42;
+  --muted:#8a6468;
+  --accent:#c9848c;
+  --accent-deep:#7d4e55;
+  --card:#fffdfc;
+  --line:rgba(125,78,85,.18);
+  --paper:#fffaf8;
+  --envelope:#f0d5d2;
+  --envelope-2:#e2b8b4;
+  --flap:#f7e4e1;
+  --seal:#e7b7b4;
+  --seal-ink:#7d4e55;
+  --btn:#b56d76;
+  --btn-ink:#fff;
+  --tab:#fffdfc;
+  --shadow:rgba(90,61,66,.24);
+  --script:"Great Vibes", cursive;
+  --serif:"Cormorant Garamond", Georgia, serif;
+  --label:"Cinzel", serif;
+}
+body{
+  background:
+    radial-gradient(circle at 0% 0%, rgba(232,196,190,.55), transparent 30%),
+    radial-gradient(circle at 100% 12%, rgba(168,184,154,.4), transparent 28%),
+    #fbf6f4;
+}
+.cover-kicker{font-size:clamp(58px,16vw,80px)}
+.hero-name{font-size:clamp(54px,15vw,72px)}
+.bloom{position:absolute;width:150px;pointer-events:none;opacity:.95}
+.bloom.tl{left:-36px;top:8px}
+.bloom.tr{right:-36px;top:40px;transform:scaleX(-1)}
+.bloom.bl{left:-30px;bottom:0;width:130px}
+.card{border-radius:22px}
+.garden-note{font-style:italic;color:var(--muted)}

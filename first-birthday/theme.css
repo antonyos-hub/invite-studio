@@ -1,0 +1,56 @@
+:root{
+  --bg:#fff6f8;
+  --bg-2:#ffe8c8;
+  --ink:#4a3550;
+  --muted:#7a5d78;
+  --accent:#f0a36b;
+  --accent-deep:#d46b8a;
+  --card:#ffffff;
+  --line:rgba(212,107,138,.22);
+  --paper:#fffdf8;
+  --envelope:#ffd0dc;
+  --envelope-2:#f4b7c8;
+  --flap:#ffe3ea;
+  --seal:#ffd36a;
+  --seal-ink:#8a5a12;
+  --btn:#ef7d9a;
+  --btn-ink:#fff;
+  --tab:#ffffff;
+  --shadow:rgba(120,70,100,.28);
+  --script:"Fredoka", sans-serif;
+  --serif:"Nunito", sans-serif;
+  --label:"Fredoka", sans-serif;
+  --radius:28px;
+}
+body{
+  background:
+    radial-gradient(circle at 20% 10%, #ffe1ea, transparent 32%),
+    radial-gradient(circle at 90% 0%, #d9f3ff, transparent 28%),
+    radial-gradient(circle at 50% 100%, #fff1c9, transparent 36%),
+    #fff8fb;
+}
+.script{font-weight:600;line-height:1.05}
+.cover-kicker{font-size:clamp(48px,14vw,68px)}
+.cover-title{letter-spacing:.18em;font-size:14px}
+.hero-name{font-size:clamp(46px,13vw,64px)}
+.card,.btn,form.rsvp,.thanks,.count-cell,.field input,.field textarea,.choice span{border-radius:22px}
+.btn{border-radius:999px;letter-spacing:.08em}
+.balloon{position:absolute;width:54px;pointer-events:none;animation:floaty 4.6s ease-in-out infinite}
+.balloon.b2{animation-delay:-1.4s;width:46px}
+.balloon.b3{animation-delay:-2.2s;width:50px}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.confetti{position:absolute;inset:0;pointer-events:none;background-image:
+  radial-gradient(#ffd36a 1.5px, transparent 1.6px),
+  radial-gradient(#8fd3f4 1.5px, transparent 1.6px),
+  radial-gradient(#f4a0b8 1.5px, transparent 1.6px);
+  background-size:46px 46px, 62px 62px, 54px 54px;
+  background-position:0 0, 18px 22px, 8px 30px;
+  opacity:.45}
+.one-badge{
+  width:92px;height:92px;margin:8px auto;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(180deg,#ffe08a,#ffb4c8);
+  color:#fff;font-family:var(--script);font-size:52px;font-weight:700;
+  box-shadow:0 10px 18px -12px rgba(180,80,110,.6);
+}
+@media (prefers-reduced-motion:reduce){.balloon{animation:none}}

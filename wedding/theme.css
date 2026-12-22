@@ -1,0 +1,56 @@
+:root{
+  --bg:#0c0b09;
+  --bg-2:#16130e;
+  --ink:#f6edd8;
+  --muted:#cbb98a;
+  --accent:#d4af67;
+  --accent-deep:#f0d59a;
+  --card:#14110c;
+  --line:rgba(212,175,103,.38);
+  --paper:#1b1711;
+  --envelope:#1a1610;
+  --envelope-2:#0e0c09;
+  --flap:#241e14;
+  --seal:#d4af67;
+  --seal-ink:#3a2a10;
+  --btn:#d4af67;
+  --btn-ink:#1a140c;
+  --tab:#12100c;
+  --shadow:rgba(0,0,0,.55);
+  --script:"Italiana", "Times New Roman", serif;
+  --serif:"Cormorant Garamond", Georgia, serif;
+  --label:"Cinzel", serif;
+  --radius:2px;
+}
+body{
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212,175,103,.16), transparent 34%),
+    #0c0b09;
+  color:var(--ink);
+}
+.phone{background:transparent}
+.script{letter-spacing:.04em;line-height:1.05}
+.cover-kicker{font-family:"Italiana",serif;font-size:clamp(42px,12vw,60px)}
+.hero-name{font-family:"Italiana",serif;font-size:clamp(40px,11vw,58px)}
+.card,form.rsvp,.thanks{border-radius:0;background:
+  linear-gradient(var(--card),var(--card)) padding-box,
+  linear-gradient(135deg,#f0d59a,#8a6a2f,#f0d59a) border-box;
+  border:1px solid transparent;
+  box-shadow:0 0 0 6px #0c0b09, 0 0 0 7px rgba(212,175,103,.45);
+}
+.deco-frame{position:relative}
+.deco-frame::before,.deco-frame::after{
+  content:"";position:absolute;width:28px;height:28px;border:1px solid var(--accent);pointer-events:none;
+}
+.deco-frame::before{left:10px;top:10px;border-right:0;border-bottom:0}
+.deco-frame::after{right:10px;bottom:10px;border-left:0;border-top:0}
+.fan{position:absolute;width:120px;opacity:.55;pointer-events:none;color:var(--accent)}
+.fan.top{left:50%;top:8px;transform:translateX(-50%)}
+.btn{border-radius:0}
+.btn.ghost{color:var(--accent-deep)}
+.field input,.field textarea,.choice span,.count-cell{border-radius:0;background:#1b1711;color:var(--ink)}
+.demo-flag,.music-btn{background:#16130e;color:var(--ink)}
+.tabs{background:rgba(12,11,9,.94)}
+.art-frame{box-shadow:0 0 0 7px #14110c, 0 0 0 8px rgba(212,175,103,.5);background:#1b1711}
+.envelope-scene{filter:drop-shadow(0 16px 24px rgba(0,0,0,.45))}
+.env-letter{color:#d4af67}
