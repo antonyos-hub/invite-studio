@@ -1,0 +1,39 @@
+:root{
+  --bg:#f6f3ec;
+  --bg-2:#e7efe6;
+  --ink:#2c3a32;
+  --muted:#5e6d64;
+  --accent:#7d9a86;
+  --accent-deep:#3f5a48;
+  --card:#fffdf8;
+  --line:rgba(63,90,72,.16);
+  --paper:#fffdf8;
+  --envelope:#d5e0d4;
+  --envelope-2:#b7c9b8;
+  --flap:#e7efe4;
+  --seal:#c5d4c4;
+  --seal-ink:#3f5a48;
+  --btn:#3f5a48;
+  --btn-ink:#f7f4ec;
+  --tab:#fffdf8;
+  --shadow:rgba(44,58,50,.22);
+  --script:"Fraunces", Georgia, serif;
+  --serif:"Outfit", "Segoe UI", sans-serif;
+  --label:"Outfit", sans-serif;
+  --radius:4px;
+}
+body{background:linear-gradient(180deg,#fbf8f2,#f3efe6 40%,#eef3ec);font-weight:400}
+.script{font-weight:500;letter-spacing:-.02em;line-height:1.05}
+.cover-kicker{font-family:"Fraunces",serif;font-size:clamp(42px,12vw,58px);font-weight:500}
+.cover-title{letter-spacing:.28em;font-weight:500}
+.label,.caps,.btn,.tabs a,.eyebrow,.info dt,.field label,.count-cell b,.count-cell span{letter-spacing:.16em}
+.hero-name{font-family:"Fraunces",serif;font-weight:500;font-size:clamp(40px,11vw,56px)}
+.card{border-radius:4px;box-shadow:none;border:1px solid var(--line)}
+form.rsvp,.thanks{border-radius:4px;box-shadow:none;border:1px solid var(--line)}
+.btn{border-radius:2px}
+.envelope,.env-back,.env-flap{border-radius:2px}
+.sprig{position:absolute;width:92px;opacity:.8;pointer-events:none}
+.sprig.left{left:8px;top:120px}
+.sprig.right{right:8px;bottom:80px;transform:scaleX(-1)}
+.rule{height:1px;background:var(--line);margin:18px 0}
+.minimal-meta{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}

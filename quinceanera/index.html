@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valentina's Quinceañera · Sealed Note Demo</title>
+  <meta name="description" content="Demo quinceañera invitation for Valentina Ruiz in Phoenix. Fictional sample for Sealed Note.">
+  <meta property="og:title" content="Valentina's Quinceañera">
+  <meta property="og:description" content="A rose gold quinceañera invitation. Demo sample with fictional details.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/quinceanera/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/invite.css">
+  <link rel="stylesheet" href="/quinceanera/theme.css">
+</head>
+<body class="locked">
+  <a class="demo-flag" href="/">Demo · Collection</a>
+  <button class="music-btn" id="musicToggle" type="button" aria-pressed="false" aria-label="Mute music"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/></svg></button>
+  <div class="phone">
+    <section id="cover" aria-label="Invitation envelope">
+      <span class="spark" style="left:28px;top:90px"></span>
+      <span class="spark" style="right:36px;top:130px"></span>
+      <span class="spark" style="left:60px;bottom:70px"></span>
+      <svg class="tiara" viewBox="0 0 80 40" aria-hidden="true"><path d="M8 30h64M12 30 L20 12 L32 24 L40 6 L48 24 L60 12 L68 30" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="40" cy="6" r="2.2" fill="currentColor"/><circle cx="20" cy="12" r="1.8" fill="currentColor"/><circle cx="60" cy="12" r="1.8" fill="currentColor"/></svg>
+      <p class="lead">Mis quince años</p>
+      <p class="cover-kicker script">Valentina</p>
+      <h1 class="cover-title">Quinceañera</h1>
+      <button class="envelope-scene" id="envelope" type="button" aria-label="Open the invitation">
+        <span class="envelope">
+          <span class="env-back"></span>
+          <span class="env-letter">V</span>
+          <span class="env-pocket"></span>
+          <span class="env-flap"></span>
+          <span class="seal" aria-hidden="true">
+            <span class="seal-crack"></span>
+            <span class="seal-half left"><span class="seal-face"><svg viewBox="0 0 40 40"><path d="M6 26h28M8 26 L14 12 L20 20 L26 8 L32 20 L34 26" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></span>
+            <span class="seal-half right"><span class="seal-face"><svg viewBox="0 0 40 40"><path d="M6 26h28M8 26 L14 12 L20 20 L26 8 L32 20 L34 26" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></span>
+          </span>
+        </span>
+      </button>
+      <p class="open-hint"><span>Click here to open</span><span class="arrow" aria-hidden="true"></span></p>
+    </section>
+
+    <div class="content">
+      <section id="invite">
+        <svg class="rose left" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="58" r="22" fill="#f0c2be"/><circle cx="60" cy="58" r="12" fill="#e4a39e"/><path d="M60 80c0 16-8 24-4 36" fill="none" stroke="#c98986" stroke-width="2"/></svg>
+        <div class="card">
+          <svg class="tiara" viewBox="0 0 80 40" aria-hidden="true"><path d="M8 30h64M12 30 L20 12 L32 24 L40 6 L48 24 L60 12 L68 30" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <p class="invite-copy">Carmen and Luis Ruiz invite you to celebrate the fifteenth birthday of their daughter</p>
+          <h2 class="script hero-name">Valentina Ruiz</h2>
+          <div class="goldline"></div>
+          <p class="hero-sub">Saturday, July 17, 2027</p>
+          <div class="art-frame" role="img" aria-label="Illustrated tiara and roses for Valentina">
+            <svg viewBox="0 0 160 200" aria-hidden="true">
+              <rect width="160" height="200" fill="#fff6f5"/>
+              <path d="M40 78h80M48 78 L58 52 L72 68 L80 40 L88 68 L102 52 L112 78" fill="none" stroke="#c98986" stroke-width="2"/>
+              <circle cx="80" cy="40" r="3" fill="#e0b08a"/>
+              <circle cx="54" cy="118" r="16" fill="#f0c2be"/>
+              <circle cx="106" cy="118" r="16" fill="#e7b7b4"/>
+              <text x="80" y="168" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="28" fill="#6a3d45">Valentina</text>
+            </svg>
+          </div>
+          <div class="countdown" id="countdown">
+            <p class="eyebrow">Countdown</p>
+            <div class="count-grid">
+              <div class="count-cell"><b data-unit="days">0</b><span>Days</span></div>
+              <div class="count-cell"><b data-unit="hours">00</b><span>Hours</span></div>
+              <div class="count-cell"><b data-unit="mins">00</b><span>Mins</span></div>
+              <div class="count-cell"><b data-unit="secs">00</b><span>Secs</span></div>
+            </div>
+            <p class="count-done" data-done hidden>Today we celebrate.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="details">
+        <div class="card">
+          <p class="eyebrow">Details</p>
+          <h2 class="script hero-name" style="font-size:48px">The celebration</h2>
+          <div class="block">
+            <h3>Mass</h3>
+            <dl>
+              <div class="info"><dt>Date</dt><dd>Saturday, July 17, 2027</dd></div>
+              <div class="info"><dt>Time</dt><dd>4:00 PM</dd></div>
+              <div class="info"><dt>Church</dt><dd>St. Francis Xavier<small>4715 N Central Ave, Phoenix, AZ 85012</small></dd></div>
+            </dl>
+            <div class="btn-row">
+              <a class="btn" data-map="google" data-address="St. Francis Xavier Church, 4715 N Central Ave, Phoenix, AZ 85012">Google Maps</a>
+              <a class="btn ghost" data-map="apple" data-address="St. Francis Xavier Church, 4715 N Central Ave, Phoenix, AZ 85012">Apple Maps</a>
+            </div>
+          </div>
+          <div class="block">
+            <h3>Reception</h3>
+            <p class="venue-name script">The Camby</p>
+            <p class="venue-meta">6:30 PM · 2401 E Camelback Rd, Phoenix, AZ 85016</p>
+            <div class="btn-row">
+              <a class="btn" data-map="google" data-address="The Camby, 2401 E Camelback Rd, Phoenix, AZ 85016">Google Maps</a>
+              <a class="btn ghost" data-map="apple" data-address="The Camby, 2401 E Camelback Rd, Phoenix, AZ 85016">Apple Maps</a>
+            </div>
+          </div>
+          <div class="block">
+            <h3>Calendar</h3>
+            <div class="btn-row">
+              <button class="btn" id="addApple" type="button">Apple Calendar</button>
+              <a class="btn ghost" id="addGoogle">Google Calendar</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="blessing">
+        <div class="card">
+          <p class="quote">Today she steps forward, and we are honored to walk beside her.</p>
+          <p class="cite">Carmen &amp; Luis</p>
+        </div>
+      </section>
+
+      <section id="rsvp">
+        <div class="rsvp-head">
+          <h2>RSVP</h2>
+          <p>Kindly reply by June 26, 2027</p>
+        </div>
+        <form class="rsvp" id="rsvpForm" novalidate>
+          <div class="field" id="f-name">
+            <label for="guestName">Full name</label>
+            <input id="guestName" name="name" type="text" autocomplete="name" placeholder="Your full name">
+            <div class="err">Please share your name.</div>
+          </div>
+          <div class="field" id="f-attend">
+            <span class="lbl">Will you attend?</span>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="attend" value="yes"><span>Joyfully accepts</span></label>
+              <label class="choice"><input type="radio" name="attend" value="no"><span>Regretfully declines</span></label>
+            </div>
+            <div class="err">Please choose one.</div>
+          </div>
+          <div class="field" id="f-count">
+            <div class="pair">
+              <div>
+                <label for="adults">Adults</label>
+                <input id="adults" name="adults" type="number" min="0" max="12" value="1" inputmode="numeric">
+              </div>
+              <div>
+                <label for="kids">Kids</label>
+                <input id="kids" name="kids" type="number" min="0" max="12" value="0" inputmode="numeric">
+              </div>
+            </div>
+            <div class="err">Please enter the number of adults and kids.</div>
+          </div>
+          <div class="field">
+            <label for="note">Note</label>
+            <textarea id="note" name="note" placeholder="A note for Valentina's family"></textarea>
+          </div>
+          <button class="btn" type="submit">Send RSVP</button>
+          <p class="proto">Demo only. This reply is shown on screen and is not stored.</p>
+        </form>
+        <div class="thanks" id="thanks" role="status" aria-live="polite">
+          <p class="script">Thank you</p>
+          <p id="thanksText"></p>
+          <p class="proto">Demo confirmation. Nothing was saved.</p>
+        </div>
+      </section>
+
+      <section id="close">
+        <p class="close-script script">Con cariño</p>
+        <p class="close-sub">Thank you for celebrating Valentina with us.</p>
+        <p class="sign script">Carmen &amp; Luis</p>
+      </section>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#invite" data-tab="invite">Invite</a>
+    <a href="#details" data-tab="details">Details</a>
+    <a href="#blessing" data-tab="blessing">Note</a>
+    <a href="#rsvp" data-tab="rsvp">RSVP</a>
+  </nav>
+  <script>
+    window.INVITE = {
+      slug: "valentina-quinceanera",
+      music: "quince",
+      title: "Quinceañera of Valentina Ruiz",
+      start: "2027-07-17T16:00:00-07:00",
+      end: "2027-07-17T22:30:00-07:00",
+      location: "St. Francis Xavier Church, 4715 N Central Ave, Phoenix, AZ 85012",
+      calendarNote: "Mass at 4:00 PM, reception at 6:30 PM at The Camby. Demo invitation."
+    };
+  </script>
+  <script src="/js/invite.js"></script>
+</body>
+</html>
