@@ -1,0 +1,56 @@
+:root {
+  --ink: #4A3B55;
+  --ink-soft: #7A6588;
+  --accent: #E07A9A;
+  --line: #F3C9D6;
+  --card: #FFFFFF;
+  --page-bg: radial-gradient(circle at 20% 10%, #FFE8F0 0, transparent 40%),
+             radial-gradient(circle at 90% 20%, #E4F4FF 0, transparent 36%),
+             radial-gradient(circle at 50% 90%, #FFF4D6 0, transparent 40%),
+             #FFF9FB;
+  --serif: "Nunito", "Trebuchet MS", sans-serif;
+  --script: "Fredoka", "Nunito", sans-serif;
+  --label: "Fredoka", "Nunito", sans-serif;
+  --env-body: linear-gradient(160deg, #FFD6E5, #FFC1D6 50%, #F7A8C4);
+  --env-flap: linear-gradient(180deg, #FFE4EE, #FFC9DB);
+  --env-pocket: #F5B0C8;
+  --env-fold: rgba(255,255,255,.28);
+  --env-inner: rgba(255,255,255,.7);
+  --env-shadow: 0 18px 36px -16px rgba(224,122,154,.45);
+  --letter-bg: #FFFDF8;
+  --seal-bg: radial-gradient(circle at 35% 30%, #FFF4C8, #FFD36A 55%, #F0B429);
+  --seal-shadow: 0 6px 14px rgba(180,120,40,.3);
+  --seal-rim: rgba(255,255,255,.7);
+  --card-radius: 28px;
+  --card-shadow: 0 16px 30px -18px rgba(224,122,154,.45), 0 0 0 3px #FFE4EE;
+  --art-bg: linear-gradient(180deg, #EAF6FF, #FFE8F0);
+  --art-shadow: 0 0 0 8px #fff, 0 0 0 11px #FFD6E5;
+  --btn: #E07A9A;
+  --btn-text: #fff;
+  --btn-radius: 999px;
+  --btn-shadow: 0 10px 16px -10px rgba(224,122,154,.7);
+  --cd-bg: #FFF4F8;
+  --cd-radius: 18px;
+  --input-bg: #FFF8FB;
+  --focus-ring: rgba(224,122,154,.28);
+  --choice-on: #FFE4EE;
+  --tab-bg: rgba(255,249,251,.96);
+}
+.cover-title, .invite-name, .heading-script, .thank-script, .script {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+}
+.heading-serif { letter-spacing: 0.16em; font-family: "Fredoka", sans-serif; }
+.balloon { position: absolute; width: 54px; animation: floaty 4.5s ease-in-out infinite; }
+.balloon:nth-child(2) { animation-delay: .6s; }
+.balloon:nth-child(3) { animation-delay: 1.2s; }
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.confetti span {
+  position: absolute;
+  width: 8px; height: 12px;
+  border-radius: 2px;
+  opacity: .85;
+}

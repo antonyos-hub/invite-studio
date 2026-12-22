@@ -1,0 +1,48 @@
+:root {
+  --ink: #3D4A3E;
+  --ink-soft: #6B776C;
+  --accent: #7D9178;
+  --line: #D5DDD0;
+  --card: #FFFcf7;
+  --page-bg: #F4F0E6;
+  --serif: "Nunito Sans", "Segoe UI", sans-serif;
+  --script: "Fraunces", Georgia, serif;
+  --label: "Nunito Sans", sans-serif;
+  --env-body: linear-gradient(180deg, #E7EDE3, #D5DFD0);
+  --env-flap: linear-gradient(180deg, #EEF3EA, #DCE6D6);
+  --env-pocket: #C9D6C4;
+  --env-fold: rgba(255,255,255,.28);
+  --env-inner: rgba(255,255,255,.7);
+  --env-shadow: 0 16px 36px -20px rgba(61,74,62,.35);
+  --letter-bg: #FFFcf7;
+  --seal-bg: radial-gradient(circle at 35% 30%, #F7F4EC, #C9D4C2 70%, #8FA388);
+  --seal-shadow: 0 6px 14px rgba(61,74,62,.22);
+  --seal-rim: rgba(125,145,120,.45);
+  --card-radius: 4px;
+  --card-shadow: 0 0 0 1px #E4EADF;
+  --art-bg: #F7F4EC;
+  --art-shadow: none;
+  --btn: #5F735C;
+  --btn-text: #F7F4EC;
+  --btn-radius: 2px;
+  --btn-shadow: none;
+  --cd-bg: #F7F4EC;
+  --cd-radius: 2px;
+  --input-bg: #fff;
+  --focus-ring: rgba(125,145,120,.25);
+  --choice-on: #E7EDE3;
+  --tab-bg: rgba(244,240,230,.96);
+}
+body { font-weight: 400; letter-spacing: 0.01em; }
+.cover-title, .invite-name, .heading-script, .thank-script, .venue-script, .script {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 400;
+  font-style: italic;
+}
+.cover-title { font-size: clamp(40px, 11vw, 56px); }
+.invite-name { font-size: clamp(40px, 12vw, 58px); }
+.heading-serif { letter-spacing: 0.42em; font-weight: 500; font-size: 18px; }
+.card { padding: 40px 26px; }
+.art-frame { border-radius: 0; width: 58%; aspect-ratio: 1; }
+.btn { letter-spacing: 0.22em; font-weight: 600; }
+.minimal-rule { width: 48px; height: 1px; background: var(--accent); margin: 16px auto; }

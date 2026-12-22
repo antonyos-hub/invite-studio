@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elena's Baptism</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="A dusty-blue baptism invitation with hydrangeas, silver seal, and a tap-to-open envelope.">
+  <meta property="og:title" content="Elena's Baptism · Petal & Seal">
+  <meta property="og:description" content="A dusty-blue baptism invitation with hydrangeas, silver seal, and a tap-to-open envelope.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/og/baptism.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Elena's Baptism · Petal & Seal">
+  <meta name="twitter:image" content="/og/baptism.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italianno&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/invite.css">
+  <link rel="stylesheet" href="/css/baptism.css">
+</head>
+<body class="locked theme-baptism">
+  <button class="music-btn" id="musicBtn" type="button" aria-label="Mute music" aria-pressed="false"></button>
+  <div class="phone">
+    <section id="cover" aria-label="Invitation envelope">
+      
+      <div class="deco hydrangea" data-art="hydrangea" style="left:-28px;top:-18px"></div>
+      <div class="deco hydrangea" data-art="hydrangea" style="right:-28px;bottom:80px;transform:scaleX(-1)"></div>
+      <p class="lead">You are invited to</p>
+      <h1 class="cover-title">Elena's Baptism</h1>
+      <p class="cover-sub">A blessed beginning</p>
+      <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open the invitation">
+        <div class="envelope">
+          <div class="letter">Elena</div>
+          <div class="env-pocket"></div>
+          <div class="flap"></div>
+          <div class="seal">
+            <span class="seal-half left"></span>
+            <span class="seal-half right"></span>
+            <span class="seal-mark" data-seal="cross"></span>
+          </div>
+        </div>
+      </div>
+      <div class="open-hint"><span>Click here to open</span><span class="arrow" aria-hidden="true"></span></div>
+    </section>
+
+    <div class="content">
+      <p class="demo-banner">Demo invitation · sample details</p>
+      <section id="invite">
+        <div class="card">
+          <p class="formal">Together with joyful hearts,<span class="parents">Sofia & Mateo Navarro</span></p>
+          <h2 class="script invite-name">Elena Rose Navarro</h2>
+          <p class="event-kicker">Holy Baptism</p>
+          <p class="date-line">Saturday, April 17, 2027</p>
+          <div class="art-frame" data-art="hydrangea" role="img" aria-label="Illustrated invitation art"></div>
+          <p class="formal">Kindly scroll for details, maps, and RSVP.</p>
+        </div>
+      </section>
+
+      <section id="details">
+        <div class="card">
+          <div class="script heading-script">Celebration</div>
+          <div class="heading-serif">DETAILS</div>
+          <p class="sub">A day filled with love, faith, and family.</p>
+          <div class="divider"><i></i><span class="caps">Soon</span><i></i></div>
+          <div class="countdown" id="countdown" aria-live="polite">
+            <div class="cd-cell"><span class="cd-num" id="cdDays">00</span><span class="cd-lbl">Days</span></div>
+            <div class="cd-cell"><span class="cd-num" id="cdHours">00</span><span class="cd-lbl">Hours</span></div>
+            <div class="cd-cell"><span class="cd-num" id="cdMins">00</span><span class="cd-lbl">Mins</span></div>
+            <div class="cd-cell"><span class="cd-num" id="cdSecs">00</span><span class="cd-lbl">Secs</span></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn" type="button" id="calApple">Apple Calendar</button>
+            <a class="btn ghost" id="calGoogle" target="_blank" rel="noopener">Google Calendar</a>
+          </div>
+          
+        <div class="block">
+          <div class="block-title">The Ceremony</div>
+          <dl>
+            <div class="info-row"><dt>When</dt><dd>Saturday, April 17, 2027<small>11:00 in the morning</small></dd></div>
+            <div class="info-row"><dt>Where</dt><dd>St. Francis Xavier Parish<small>Main Sanctuary</small></dd></div>
+            <div class="info-row"><dt>Address</dt><dd>4715 N Central Ave, Phoenix, AZ 85012</dd></div>
+          </dl>
+          <div class="btn-row">
+            <a class="btn" data-maps="St. Francis Xavier 4715 N Central Ave Phoenix AZ 85012" data-maps-kind="google" target="_blank" rel="noopener">Google Maps</a>
+            <a class="btn ghost" data-maps="St. Francis Xavier 4715 N Central Ave Phoenix AZ 85012" data-maps-kind="apple" target="_blank" rel="noopener">Apple Maps</a>
+          </div>
+        </div>
+        <div class="block">
+          <div class="block-title">The Reception</div>
+          <dl>
+            <div class="info-row"><dt>When</dt><dd>Saturday, April 17, 2027<small>1:00 in the afternoon</small></dd></div>
+            <div class="info-row"><dt>Where</dt><dd>The Farm at South Mountain<small>Garden Room</small></dd></div>
+            <div class="info-row"><dt>Address</dt><dd>6106 S 32nd St, Phoenix, AZ 85042</dd></div>
+          </dl>
+          <div class="btn-row">
+            <a class="btn" data-maps="The Farm at South Mountain 6106 S 32nd St Phoenix AZ 85042" data-maps-kind="google" target="_blank" rel="noopener">Google Maps</a>
+            <a class="btn ghost" data-maps="The Farm at South Mountain 6106 S 32nd St Phoenix AZ 85042" data-maps-kind="apple" target="_blank" rel="noopener">Apple Maps</a>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <section id="blessing">
+        <div class="card">
+          <p class="verse">“For this child I prayed, and the Lord has granted me what I asked of Him.”</p>
+          <p class="cite">1 Samuel 1:27</p>
+        </div>
+      </section>
+
+      <section id="rsvp">
+        <div class="rsvp-head">
+          <div class="heading-serif">RSVP</div>
+          <p class="by">The favor of a reply is requested by Sunday, March 28, 2027</p>
+        </div>
+        <form class="rsvp" id="rsvpForm" novalidate>
+          <div class="field" id="f-name">
+            <label for="guestName">Full name</label>
+            <input type="text" id="guestName" name="name" autocomplete="name" placeholder="Your full name">
+            <div class="err">Please share your name.</div>
+          </div>
+          <div class="field" id="f-attend">
+            <span class="lbl">Will you attend?</span>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="attend" value="yes"><span>Joyfully accepts</span></label>
+              <label class="choice"><input type="radio" name="attend" value="no"><span>Regretfully declines</span></label>
+            </div>
+            <div class="err">Please choose one of the options.</div>
+          </div>
+          <div class="guest-grid">
+            <div class="field">
+              <label for="adults">Adults</label>
+              <select id="adults" name="adults">
+                <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="kids">Kids</label>
+              <select id="kids" name="kids">
+                <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="note">Note</label>
+            <textarea id="note" name="note" placeholder="A kind word for the hosts"></textarea>
+          </div>
+          <button type="submit" class="btn">Send RSVP</button>
+          <p class="proto">Demo only — this confirmation stores nothing.</p>
+        </form>
+        <div class="thanks" id="thanks" role="status" aria-live="polite">
+          <div class="script">Thank you</div>
+          <p id="thanksText"></p>
+        </div>
+      </section>
+
+      <section id="thank">
+        <div class="thank-script script">Thank you</div>
+        <p class="thank-sub">Thank you for celebrating this blessed day with us</p>
+        <p class="sign">Sofia & Mateo</p>
+        <a class="back-shop" href="/">Back to the collection</a>
+      </section>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#invite" data-tab="invite">Invite</a>
+    <a href="#details" data-tab="details">Details</a>
+    <a href="#blessing" data-tab="blessing">Note</a>
+    <a href="#rsvp" data-tab="rsvp">RSVP</a>
+  </nav>
+  <script>window.INVITE = {"slug":"baptism","startISO":"2027-04-17T18:00:00.000Z","endISO":"2027-04-17T21:00:00.000Z","calendarTitle":"Elena Rose Navarro Baptism","calendarDetails":"Ceremony at 11:00 AM, reception to follow. Demo invitation from Petal & Seal.","location":"St. Francis Xavier Parish, 4715 N Central Ave, Phoenix, AZ 85012","musicScale":[261.63,293.66,329.63,392,440,523.25],"musicWave":"sine","musicTempo":780,"musicPattern":[0,2,4,2,5,4,2,1]};</script>
+  <script src="/js/art.js"></script>
+  <script src="/js/invite.js"></script>
+</body>
+</html>

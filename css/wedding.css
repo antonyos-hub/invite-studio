@@ -1,0 +1,50 @@
+:root {
+  --ink: #F4E6C3;
+  --ink-soft: #CDB98A;
+  --accent: #D4AF37;
+  --line: #8A7340;
+  --card: #14110C;
+  --page-bg: #0B0907;
+  --serif: "Josefin Sans", "Gill Sans", sans-serif;
+  --script: "Great Vibes", cursive;
+  --label: "Cinzel Decorative", "Cinzel", serif;
+  --env-body: linear-gradient(160deg, #3A3120, #241E14 55%, #1C1810);
+  --env-flap: linear-gradient(180deg, #4A3E28, #2C2418);
+  --env-pocket: #2A2318;
+  --env-fold: rgba(212,175,55,.28);
+  --env-inner: rgba(212,175,55,.7);
+  --env-shadow: 0 22px 44px -16px rgba(0,0,0,.8), inset 0 0 0 2px #D4AF37;
+  --letter-bg: #F4E6C3;
+  --seal-bg: radial-gradient(circle at 35% 30%, #F3E0A0, #D4AF37 50%, #8A6A1F);
+  --seal-shadow: 0 8px 16px rgba(0,0,0,.55), inset 0 0 0 3px rgba(255,236,180,.35);
+  --seal-rim: rgba(212,175,55,.7);
+  --card-radius: 0;
+  --card-shadow: 0 0 0 1px #D4AF37, 0 0 0 6px #0B0907, 0 0 0 7px #8A7340;
+  --art-bg: #100E0A;
+  --art-shadow: 0 0 0 1px #D4AF37;
+  --btn: #D4AF37;
+  --btn-text: #14110C;
+  --btn-radius: 0;
+  --btn-shadow: none;
+  --cd-bg: #100E0A;
+  --cd-radius: 0;
+  --input-bg: #100E0A;
+  --focus-ring: rgba(212,175,55,.28);
+  --choice-on: #241E14;
+  --tab-bg: rgba(11,9,7,.96);
+}
+body { font-weight: 400; }
+.phone { background:
+  linear-gradient(#0B0907, #0B0907) padding-box,
+  repeating-linear-gradient(90deg, transparent 0 18px, rgba(212,175,55,.05) 18px 19px);
+}
+.card, form.rsvp, .thanks {
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+}
+.heading-serif { font-family: "Cinzel Decorative", serif; letter-spacing: 0.22em; font-size: 22px; }
+.cover-title { font-size: clamp(52px, 15vw, 74px); color: #F4E6C3; }
+.deco-fan { width: 180px; opacity: .9; }
+.letter { color: #1C1810; }
+.theme-wedding .envelope { outline: 1px solid rgba(212,175,55,.55); }
+.field input, .field select, .field textarea { color: #F4E6C3; }
+.choice span { color: #F4E6C3; }
