@@ -33,8 +33,20 @@ body::after { mix-blend-mode: soft-light; opacity: 0.16; }
 }
 .card, form.rsvp, .thanks {
   border-color: #6E5A2C;
-  background: #100E0B;
+  background-color: #100E0B;
+  background-image:
+    linear-gradient(rgba(16, 14, 11, 0.88), rgba(16, 14, 11, 0.9)),
+    url("/stationery/flagship-card.jpg");
+  background-size: cover;
 }
+#invite .card {
+  text-align: center;
+  padding: 48px 22px 40px;
+  outline: 1px solid rgba(212, 175, 55, 0.35);
+  outline-offset: -10px;
+}
+#invite .invite-name { letter-spacing: 0.04em; }
+#blessing .card { padding-top: 48px; padding-bottom: 44px; }
 .letter { color: #2A2418; }
 .field input, .field select, .field textarea, .choice span { color: #F3E6C4; }
 .envelope { outline: 0; }

@@ -7,3 +7,17 @@
 .layout-right #invite .art-frame { margin-left: auto; margin-right: 0; }
 .layout-center #invite .card { text-align: center; }
 .card { background: var(--card); }
+.theme-graduation .card {
+  background-color: var(--card);
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--card) 74%, transparent), color-mix(in srgb, var(--card) 80%, transparent)),
+    url("/stationery/flagship-card.jpg");
+  background-size: cover;
+  border: 0;
+  border-top: 3px solid var(--accent);
+  text-align: left;
+  padding: 40px 22px 34px;
+}
+.theme-graduation #invite .invite-name { font-size: clamp(40px, 11vw, 54px); letter-spacing: 0.02em; }
+.theme-graduation #invite .art-frame { width: 42%; margin-left: 0; }
+.theme-graduation #blessing .verse { text-align: left; margin-left: 0; }

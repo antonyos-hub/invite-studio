@@ -30,6 +30,15 @@
   border: 1px solid #E8CFC6;
   outline: 1px solid #F6E4DE;
   outline-offset: 5px;
+  background-color: #fff9f7;
+  background-image:
+    linear-gradient(rgba(255, 249, 247, 0.74), rgba(255, 249, 247, 0.8)),
+    url("/stationery/flagship-card.jpg");
+  background-size: cover;
+  padding: 44px 20px 38px;
 }
+#invite .card { text-align: center; }
+#invite .invite-name { font-size: clamp(48px, 13vw, 64px); }
+#invite .art-frame { width: 62%; }
 .tiara { width: 108px; }
 #cover .tiara { margin: 0 auto 8px; }
