@@ -98,6 +98,6 @@ export async function POST(request, { params }) {
   const data = await listRsvps(slug);
   data.invite = invite;
   return html(renderGuestList(data), 200, {
-    "set-cookie": `guest_${slug}=${encodeURIComponent(cookie)}; Path=/${slug}/guests; HttpOnly; SameSite=Lax; Max-Age=43200`,
+    "set-cookie": `guest_${slug}=${encodeURIComponent(cookie)}; Path=/${slug}/guests; HttpOnly; Secure; SameSite=Lax; Max-Age=43200`,
   });
 }
