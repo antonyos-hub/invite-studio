@@ -1,17 +1,17 @@
 {
   "slug": "first-birthday",
   "theme": "birthday",
-  "fonts": "family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap",
+  "fonts": "family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Nunito+Sans:wght@400;600&display=swap",
   "title": "Milo Turns One",
   "ogTitle": "Milo Turns One · Sealed & Sweet",
   "ogDesc": "A playful pastel first-birthday invitation with balloons and a sunny wax seal.",
-  "lead": "You're invited!",
-  "coverTitle": "Milo turns ONE",
-  "coverSub": "Cake, giggles, balloons",
+  "lead": "Hannah and Leo hope you can come",
+  "coverTitle": "Milo is turning one",
+  "coverSub": "Cake on the lawn at three",
   "seal": "star",
   "letter": "Milo",
   "hosts": "Hannah & Leo Harper",
-  "formal": "Come celebrate with",
+  "formal": "Please join",
   "name": "Milo James Harper",
   "kicker": "First Birthday",
   "dateLine": "Saturday, June 12, 2027",
@@ -21,7 +21,7 @@
   "calendarTitle": "Milo's First Birthday",
   "calendarDetails": "Party starts at 3:00 PM. Demo invitation from Sealed & Sweet.",
   "location": "Encanto Park Clubhouse, 2605 N 15th Ave, Phoenix, AZ 85007",
-  "detailsIntro": "Balloons up, cake ready, and one very happy birthday kid.",
+  "detailsIntro": "Cake at three on the lawn by the lake. Soft shoes help.",
   "events": [
     {
       "title": "The Party",
@@ -33,10 +33,10 @@
       "maps": "Encanto Park 2605 N 15th Ave Phoenix AZ 85007"
     }
   ],
-  "verse": "One year of giggles, and the best is still ahead.",
-  "cite": "The Harper family",
+  "verse": "One year of early mornings, and a laugh we already know by heart.",
+  "cite": "Hannah and Leo",
   "rsvpBy": "Saturday, May 29, 2027",
-  "thanks": "Thank you for making Milo's first birthday sparkle",
+  "thanks": "Thank you for making Milo's first birthday a sweet one.",
   "sign": "Hannah & Leo",
   "musicScale": [
     329.63,
@@ -48,7 +48,7 @@
   ],
   "musicWave": "triangle",
   "musicTempo": 520,
-  "decor": "\n      <div class=\"deco balloon\" data-art=\"balloons\" style=\"left:-8px;top:24px;width:70px\"></div>\n      <div class=\"deco balloon\" data-art=\"balloons\" style=\"right:-12px;top:80px;width:64px\"></div>",
+  "decor": "<div class=\"deco balloon\" data-art=\"balloons\" style=\"right:-8px;top:12px\"></div>",
   "demo": true,
   "shopName": "Sealed & Sweet",
   "colors": {
@@ -57,5 +57,10 @@
     "page": "#FFF9FB",
     "envelope": "#FFC1D6"
   },
-  "guestListEnv": "FIRST_BIRTHDAY_GUEST_LIST"
+  "guestListEnv": "FIRST_BIRTHDAY_GUEST_LIST",
+  "inviteFoot": "Bring a smile. We have the cake.",
+  "nameLines": [
+    "Milo James",
+    "Harper"
+  ]
 }

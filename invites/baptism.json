@@ -1,17 +1,17 @@
 {
   "slug": "baptism",
   "theme": "baptism",
-  "fonts": "family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italianno&display=swap",
+  "fonts": "family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italianno&display=swap",
   "title": "Elena's Baptism",
   "ogTitle": "Elena's Baptism · Sealed & Sweet",
   "ogDesc": "A dusty-blue baptism invitation with hydrangeas, silver seal, and a tap-to-open envelope.",
-  "lead": "You are invited to",
+  "lead": "Sofia and Mateo invite you",
   "coverTitle": "Elena's Baptism",
-  "coverSub": "A blessed beginning",
+  "coverSub": "April seventeenth",
   "seal": "cross",
   "letter": "Elena",
   "hosts": "Sofia & Mateo Navarro",
-  "formal": "Together with joyful hearts,",
+  "formal": "With grateful hearts,",
   "name": "Elena Rose Navarro",
   "kicker": "Holy Baptism",
   "dateLine": "Saturday, April 17, 2027",
@@ -21,7 +21,7 @@
   "calendarTitle": "Elena Rose Navarro Baptism",
   "calendarDetails": "Ceremony at 11:00 AM, reception to follow. Demo invitation from Sealed & Sweet.",
   "location": "St. Francis Xavier Parish, 4715 N Central Ave, Phoenix, AZ 85012",
-  "detailsIntro": "A day filled with love, faith, and family.",
+  "detailsIntro": "Mass begins at eleven. Lunch follows in the Garden Room.",
   "events": [
     {
       "title": "The Ceremony",
@@ -45,7 +45,7 @@
   "verse": "For this child I prayed, and the Lord has granted me what I asked of Him.",
   "cite": "1 Samuel 1:27",
   "rsvpBy": "Sunday, March 28, 2027",
-  "thanks": "Thank you for celebrating this blessed day with us",
+  "thanks": "Thank you for standing with us at the font.",
   "sign": "Sofia & Mateo",
   "musicScale": [
     261.63,
@@ -57,7 +57,7 @@
   ],
   "musicWave": "sine",
   "musicTempo": 780,
-  "decor": "\n      <div class=\"deco hydrangea\" data-art=\"hydrangea\" style=\"left:-28px;top:-18px\"></div>\n      <div class=\"deco hydrangea\" data-art=\"hydrangea\" style=\"right:-28px;bottom:80px;transform:scaleX(-1)\"></div>",
+  "decor": "<div class=\"deco hydrangea\" data-art=\"hydrangea\" style=\"left:-36px;top:18px\"></div><div class=\"deco hydrangea\" data-art=\"hydrangea\" style=\"right:-48px;bottom:24px;width:140px\"></div>",
   "demo": true,
   "shopName": "Sealed & Sweet",
   "colors": {
@@ -66,5 +66,10 @@
     "page": "#E9F0F7",
     "envelope": "#A9BFD3"
   },
-  "guestListEnv": "BAPTISM_GUEST_LIST"
+  "guestListEnv": "BAPTISM_GUEST_LIST",
+  "inviteFoot": "Please stay for lunch after the blessing.",
+  "nameLines": [
+    "Elena Rose",
+    "Navarro"
+  ]
 }

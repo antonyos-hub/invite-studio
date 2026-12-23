@@ -1,17 +1,17 @@
 {
   "slug": "bridal-shower",
   "theme": "bridal",
-  "fonts": "family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Italiana&display=swap",
+  "fonts": "family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Italiana&family=Pinyon+Script&display=swap",
   "title": "Nora's Bridal Shower",
   "ogTitle": "Nora's Bridal Shower · Sealed & Sweet",
   "ogDesc": "A garden bridal shower invitation in blush and greenery with watercolor-style florals.",
-  "lead": "Join us for a garden brunch",
-  "coverTitle": "Nora's Shower",
-  "coverSub": "Blush, bloom, and brunch",
+  "lead": "Elise and Mara invite you",
+  "coverTitle": "Brunch for Nora",
+  "coverSub": "A garden table in August",
   "seal": "rose",
   "letter": "Nora",
   "hosts": "Hosted by Elise & Mara",
-  "formal": "Please join us to celebrate",
+  "formal": "You are asked to brunch for",
   "name": "Nora Ellison",
   "kicker": "Bridal Shower",
   "dateLine": "Sunday, August 8, 2027",
@@ -21,7 +21,7 @@
   "calendarTitle": "Nora Ellison Bridal Shower",
   "calendarDetails": "Garden brunch at 11:30 AM. Demo invitation from Sealed & Sweet.",
   "location": "Desert Botanical Garden, 1201 N Galvin Pkwy, Phoenix, AZ 85008",
-  "detailsIntro": "A late-morning garden table with flowers, fruit, and well wishes.",
+  "detailsIntro": "Brunch at half past eleven on the Berlin Agave Terrace.",
   "events": [
     {
       "title": "The Brunch",
@@ -33,10 +33,10 @@
       "maps": "Desert Botanical Garden 1201 N Galvin Pkwy Phoenix AZ 85008"
     }
   ],
-  "verse": "Love grows best in good company.",
-  "cite": "For Nora, with love",
+  "verse": "Nora asked for a morning with the women who have known her longest.",
+  "cite": "Elise and Mara",
   "rsvpBy": "Sunday, July 25, 2027",
-  "thanks": "Thank you for showering Nora with love",
+  "thanks": "Thank you for gathering around Nora.",
   "sign": "Elise & Mara",
   "musicScale": [
     246.94,
@@ -48,7 +48,7 @@
   ],
   "musicWave": "sine",
   "musicTempo": 760,
-  "decor": "\n      <div class=\"deco garden\" data-art=\"roseGarden\" style=\"left:-24px;top:10px\"></div>\n      <div class=\"deco garden\" data-art=\"roseGarden\" style=\"right:-24px;bottom:90px;transform:scaleX(-1)\"></div>",
+  "decor": "<div class=\"deco garden\" data-art=\"roseGarden\" style=\"left:-28px;top:8px\"></div>",
   "demo": true,
   "shopName": "Sealed & Sweet",
   "colors": {
@@ -57,5 +57,10 @@
     "page": "#F8EDE8",
     "envelope": "#E8B8B4"
   },
-  "guestListEnv": "BRIDAL_SHOWER_GUEST_LIST"
+  "guestListEnv": "BRIDAL_SHOWER_GUEST_LIST",
+  "inviteFoot": "A small gift is welcome. Your company is the point.",
+  "nameLines": [
+    "Nora",
+    "Ellison"
+  ]
 }

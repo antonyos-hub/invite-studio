@@ -7,7 +7,7 @@
   const env = document.getElementById("envelope");
   const musicBtn = document.getElementById("musicBtn");
   let opened = false;
-  let muted = false;
+  let muted = true;
   let audio = null;
 
   function $(id) { return document.getElementById(id); }
@@ -16,7 +16,6 @@
   function openInvite() {
     if (opened) return;
     opened = true;
-    startMusic();
     body.classList.add("breaking");
     setTimeout(() => body.classList.add("opening"), 420);
     setTimeout(() => body.classList.add("revealing"), 1180);
@@ -296,7 +295,7 @@
     musicBtn.addEventListener("click", () => {
       muted = !muted;
       musicBtn.setAttribute("aria-pressed", muted ? "true" : "false");
-      musicBtn.setAttribute("aria-label", muted ? "Unmute music" : "Mute music");
+      musicBtn.setAttribute("aria-label", muted ? "Play music" : "Pause music");
       musicBtn.innerHTML = muted ? muteIcon() : soundIcon();
       if (audio) audio.setMuted(muted);
       else if (!muted) startMusic();
@@ -309,5 +308,9 @@
   function muteIcon() {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 10l5 5M21 10l-5 5"/></svg>';
   }
-  if (musicBtn) musicBtn.innerHTML = soundIcon();
+  if (musicBtn) {
+    musicBtn.setAttribute("aria-pressed", "true");
+    musicBtn.setAttribute("aria-label", "Play music");
+    musicBtn.innerHTML = muteIcon();
+  }
 })();
