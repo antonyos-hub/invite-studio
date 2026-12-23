@@ -154,7 +154,7 @@ const designs = [
     calendarDetails: "Shower at noon.",
     location: "The Newton, 100 W Clarendon Ave, Phoenix, AZ 85013",
     detailsIntro: "Lunch at noon, then cake in the courtyard.",
-    inviteFoot: "A small gift is welcome, presence more so.",
+    inviteFoot: "Your presence is requested. A small gift is welcome.",
     events: [
       { title: "The Shower", when: "Sunday, May 9, 2027", time: "Noon", venue: "The Newton", room: "Courtyard", addr: "100 W Clarendon Ave, Phoenix, AZ 85013", maps: "The Newton 100 W Clarendon Ave Phoenix AZ 85013" },
     ],
@@ -202,12 +202,12 @@ const designs = [
     calendarTitle: "Milo Turns One",
     calendarDetails: "Party at 4:00 PM.",
     location: "Encanto Park, 2605 N 15th Ave, Phoenix, AZ 85007",
-    detailsIntro: "Cake at four, under the ramada.",
-    inviteFoot: "Come hungry. Stay for cake.",
+    detailsIntro: "Cake will be served at four under the ramada.",
+    inviteFoot: "Cake and refreshments will be served.",
     events: [
       { title: "The Party", when: "Saturday, June 12, 2027", time: "Four in the afternoon", venue: "Encanto Park", room: "Ramada 4", addr: "2605 N 15th Ave, Phoenix, AZ 85007", maps: "Encanto Park Phoenix AZ" },
     ],
-    verse: "One year of Milo, and the house has never been louder.",
+    verse: "Please join us as we celebrate Milo's first birthday.",
     cite: "Anne and James",
     rsvpBy: "Saturday, May 29, 2027",
     thanks: "Thank you for celebrating his first year.",
@@ -252,7 +252,7 @@ const designs = [
     calendarDetails: "Ceremony at 4:30 PM.",
     location: "The Phoenician, 6000 E Camelback Rd, Scottsdale, AZ 85251",
     detailsIntro: "Vows on the Camelback Lawn at half past four.",
-    inviteFoot: "Black tie. The evening runs late.",
+    inviteFoot: "Black tie. Dinner and dancing to follow.",
     events: [
       { title: "The Ceremony", when: "Saturday, October 16, 2027", time: "Half past four", venue: "The Phoenician", room: "Camelback Lawn", addr: "6000 E Camelback Rd, Scottsdale, AZ 85251", maps: "The Phoenician Scottsdale AZ" },
       { title: "The Reception", when: "Saturday, October 16, 2027", time: "Six in the evening", venue: "The Phoenician", room: "Grand Ballroom", addr: "6000 E Camelback Rd, Scottsdale, AZ 85251", maps: "The Phoenician Scottsdale AZ" },
@@ -477,7 +477,7 @@ party({
   artSrc: "/art/cap.svg", startISO: "2027-05-22T01:00:00.000Z", endISO: "2027-05-22T04:00:00.000Z",
   calendarTitle: "Jonah Ellis Graduation", calendarDetails: "Ceremony at 6.", location: "Arizona State University, Tempe, AZ 85281",
   detailsIntro: "The ceremony is at six. Supper follows at home.", time: "Six in the evening", venue: "Desert Financial Arena", room: "Main Floor", addr: "600 E Veterans Way, Tempe, AZ 85281",
-  verse: "Whatever you do, work at it with all your heart.", cite: "Colossians 3:23", rsvpBy: "Friday, May 7, 2027", thanks: "Thank you for cheering Jonah on.", sign: "The Ellis Family",
+  verse: "Whatever you do, work at it with all your heart.", cite: "Colossians 3:23", rsvpBy: "Friday, May 7, 2027", thanks: "Thank you for celebrating Jonah with us.", sign: "The Ellis Family",
   inviteFoot: "High school and college ceremonies both welcome this design.",
   defaultColor: "navy", colorways: { navy: way("Navy", "#D9E0EA", "#2C3E5A", "#1C2A40", "#3E5474", "#F4F6F8", "#FBFCFF"), crimson: way("Crimson", "#F0DCD8", "#8C3038", "#4A2024", "#8C3038", "#FBF6F5", "#FFFCFB"), forest: way("Forest", "#D7E0D4", "#2F4A38", "#1E3024", "#3E5A46", "#F4F7F2", "#FBFCFA"), gold: way("Black and gold", "#1C1914", "#C6A24A", "#F3E6C4", "#D4AF37", "#0C0B09", "#100E0B"), columbia: way("Columbia", "#D5E6F2", "#6A9BB8", "#1E3A4C", "#4E86A4", "#F4F9FC", "#FBFEFF") },
 });

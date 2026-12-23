@@ -15,7 +15,7 @@
   --env-pocket: #E4BEB9;
   --env-fold: rgba(255,255,255,.3);
   --liner: #FFF8F6;
-  --liner-pattern: repeating-linear-gradient(120deg, #F8EBE7 0 9px, #FFF8F6 9px 18px);
+  --liner-pattern: url("/art/premium/liner-bridal.webp");
   --letter-bg: #FFFDFC;
   --seal-bg: #D7B48A;
   --seal-hi: #F3E0C4;

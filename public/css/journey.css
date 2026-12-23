@@ -73,7 +73,8 @@ body.journey .page .rsvp-head { text-align: left; }
 body.nav-scroll .content.journey { padding-bottom: 128px; }
 body.opened.nav-scroll .blessing-tabs { display: grid; }
 body.nav-scroll .journey-hint { display: none; }
-body.nav-scroll .page { padding-top: 36px; }
+body.opened.nav-scroll .journey-hint { display: block; }
+body.nav-scroll .page { padding-top: 36px; scroll-margin-top: 8px; }
 body.opened.nav-scroll .story-progress {
   display: block;
   position: fixed;
@@ -90,9 +91,7 @@ body.nav-scroll .story-progress i {
   background: var(--accent);
 }
 body.opened.nav-scroll .journey-hint {
-  position: fixed;
-  left: 0; right: 0; bottom: calc(10px + env(safe-area-inset-bottom));
-  z-index: 20;
+  display: none;
 }
 
 /* Swipe pages: wedding */

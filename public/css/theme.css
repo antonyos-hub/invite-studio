@@ -66,14 +66,10 @@
   background-size: 100% 100%;
 }
 .theme-graduation #details .card::before,
-.theme-graduation #thank::before {
-  top: -7px;
-  background-image: url("/art/premium/deckled-top.webp");
-}
+.theme-graduation #thank::before,
 .theme-graduation #details .card::after,
 .theme-graduation #thank::after {
-  bottom: -7px;
-  background-image: url("/art/premium/deckled-bottom.webp");
+  content: none;
 }
 .theme-graduation .letter { color: #1C2A40; }
 .theme-graduation .field input,

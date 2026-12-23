@@ -21,21 +21,21 @@
   "group": "wedding",
   "groupLabel": "Wedding",
   "galleryName": "Amelia Hart & Julian Crowe",
-  "galleryNote": "Dark marble, gold foil, and an A\u00b7J monogram seal, opened for Amelia and Julian.",
+  "galleryNote": "Dark marble, gold foil, and an A·J monogram seal, opened for Amelia and Julian.",
   "type": "quiet",
   "layout": "center",
   "envelope": "point",
   "title": "Amelia & Julian",
   "ogTitle": "Amelia & Julian",
   "ogDesc": "A black-and-gold wedding invitation.",
-  "letter": "A \u00b7 J",
+  "letter": "A · J",
   "addressee": "Amelia Hart",
   "stamp": "October",
   "stampImage": "/stationery/wedding-stamp.webp",
   "surfaceImage": "/stationery/wedding-surface.webp",
   "monogram": "A",
   "hosts": "Hart & Crowe",
-  "formal": "Together with their families",
+  "formal": "The families of Amelia Hart and Julian Crowe",
   "name": "Amelia Hart & Julian Crowe",
   "nameLines": [
     "Amelia Hart",
@@ -50,22 +50,23 @@
   "calendarTitle": "Hart & Crowe Wedding",
   "calendarDetails": "Ceremony at 4:30 PM.",
   "location": "The Phoenician, 6000 E Camelback Rd, Scottsdale, AZ 85251",
-  "detailsIntro": "Vows on the Camelback Lawn at half past four.",
-  "inviteFoot": "The evening runs late.",
+  "detailsIntro": "Guests are seated at 4:00 PM. Vows begin at 4:30 PM.",
+  "inviteFoot": "Dinner and dancing to follow.",
   "events": [
     {
       "title": "The Ceremony",
       "when": "Saturday, October 16, 2027",
-      "time": "Half past four",
+      "time": "4:30 PM",
       "venue": "The Phoenician",
       "room": "Camelback Lawn",
       "addr": "6000 E Camelback Rd, Scottsdale, AZ 85251",
-      "maps": "The Phoenician Scottsdale AZ"
+      "maps": "The Phoenician Scottsdale AZ",
+      "timeNote": "Guests are seated at 4:00 PM. Vows begin at 4:30 PM."
     },
     {
       "title": "The Reception",
       "when": "Saturday, October 16, 2027",
-      "time": "Six in the evening",
+      "time": "6:00 PM",
       "venue": "The Phoenician",
       "room": "Grand Ballroom",
       "addr": "6000 E Camelback Rd, Scottsdale, AZ 85251",
@@ -184,17 +185,17 @@
     {
       "year": "2019",
       "title": "A borrowed umbrella",
-      "text": "They met in the rain outside a lecture hall and shared one umbrella all the way to Central."
+      "text": "We met in the rain outside a lecture hall and shared one umbrella all the way to Central Avenue."
     },
     {
       "year": "2023",
       "title": "The long way home",
-      "text": "Julian asked on the Camelback trail at dusk, with the city lights coming on below them."
+      "text": "Julian asked on the Camelback trail at dusk, with the city lights coming on below us."
     },
     {
       "year": "2027",
-      "title": "The evening itself",
-      "text": "Vows on the lawn, then supper and dancing until the last candle."
+      "title": "Our wedding day",
+      "text": "We will say our vows on the lawn, then stay for dinner and dancing until the last candle."
     }
   ],
   "schedule": [
@@ -215,20 +216,24 @@
     },
     {
       "time": "7:00 PM",
-      "title": "Supper",
-      "note": "Please choose a plate when you reply"
+      "title": "Dinner",
+      "note": "Please note your meal choice when you reply"
     },
     {
       "time": "9:00 PM",
       "title": "Dancing",
-      "note": "The evening runs late"
+      "note": "Dinner and dancing to follow"
     }
   ],
   "dress": "Black tie",
-  "dressNote": "Dinner jackets and evening gowns. The lawn is grass, so a lower heel is kinder.",
+  "dressNote": "Dinner jackets and evening gowns. The ceremony is on the lawn; lower heels are recommended.",
   "meals": [
     "Filet of beef",
     "Roasted sea bass",
     "Garden plate"
-  ]
+  ],
+  "hostContactName": "Amelia and Julian",
+  "hostEmail": "amelia.julian@example.com",
+  "hostPhone": "(480) 555-0164",
+  "afterNote": "Dinner and dancing follow in the Grand Ballroom."
 }

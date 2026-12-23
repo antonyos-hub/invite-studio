@@ -35,7 +35,7 @@
   "surfaceImage": "/stationery/baptism-surface.webp",
   "monogram": "E",
   "hosts": "Sofia & Mateo Navarro",
-  "formal": "With grateful hearts,",
+  "formal": "With grateful hearts, we invite you to the baptism of",
   "name": "Elena Rose Navarro",
   "nameLines": [
     "Elena Rose",
@@ -48,24 +48,25 @@
   "startISO": "2027-04-17T18:00:00.000Z",
   "endISO": "2027-04-17T21:00:00.000Z",
   "calendarTitle": "Elena Rose Navarro Baptism",
-  "calendarDetails": "Ceremony at 11:00 AM, reception to follow.",
+  "calendarDetails": "Ceremony at 11:00 AM. Lunch follows.",
   "location": "St. Francis Xavier Parish, 4715 N Central Ave, Phoenix, AZ 85012",
-  "detailsIntro": "Mass begins at eleven. Lunch follows in the Garden Room.",
+  "detailsIntro": "Please arrive a few minutes early.",
   "inviteFoot": "Please stay for lunch after the blessing.",
   "events": [
     {
       "title": "The Ceremony",
       "when": "Saturday, April 17, 2027",
-      "time": "11:00 in the morning",
+      "time": "11:00 AM",
       "venue": "St. Francis Xavier Parish",
       "room": "Main Sanctuary",
       "addr": "4715 N Central Ave, Phoenix, AZ 85012",
-      "maps": "St. Francis Xavier 4715 N Central Ave Phoenix AZ 85012"
+      "maps": "St. Francis Xavier 4715 N Central Ave Phoenix AZ 85012",
+      "timeNote": "Please arrive a few minutes early."
     },
     {
       "title": "The Reception",
       "when": "Saturday, April 17, 2027",
-      "time": "1:00 in the afternoon",
+      "time": "1:00 PM",
       "venue": "The Farm at South Mountain",
       "room": "Garden Room",
       "addr": "6106 S 32nd St, Phoenix, AZ 85042",
@@ -137,7 +138,7 @@
     },
     "dusty": {
       "label": "Dusty blue",
-      "paper": "#A8BCCB",
+      "paper": "#4E7AA4",
       "seal": "#C5CED6",
       "ink": "#24344C",
       "accent": "#5E7388",
@@ -225,5 +226,9 @@
       "src": "/art/premium/baptism-florals.webp"
     }
   ],
-  "receptionNote": "Lunch follows in the Garden Room. Stay as long as you like."
+  "receptionNote": "Lunch will follow in the Garden Room.",
+  "hostContactName": "Sofia and Mateo",
+  "hostEmail": "sofia.navarro@example.com",
+  "hostPhone": "(602) 555-0142",
+  "afterNote": "Please stay for lunch. We would love to celebrate Elena with you."
 }

@@ -24,16 +24,17 @@
     {
       "title": "The Ceremony",
       "when": "Friday, May 21, 2027",
-      "time": "Six in the evening",
+      "time": "6:00 PM",
       "venue": "Desert Financial Arena",
       "room": "Main Floor",
       "addr": "600 E Veterans Way, Tempe, AZ 85281",
-      "maps": "600 E Veterans Way, Tempe, AZ 85281"
+      "maps": "600 E Veterans Way, Tempe, AZ 85281",
+      "timeNote": "Please be seated before the processional."
     },
     {
       "title": "The Party",
       "when": "Friday, May 21, 2027",
-      "time": "Half past eight",
+      "time": "8:30 PM",
       "venue": "The Ellis House",
       "room": "Garden",
       "addr": "1842 E Palmcroft Dr, Tempe, AZ 85282",
@@ -42,16 +43,16 @@
   ],
   "verse": "Whatever you do, work at it with all your heart.",
   "cite": "Colossians 3:23",
-  "inviteFoot": "Ceremony at six. Supper follows at home.",
-  "detailsIntro": "The ceremony is at six. Supper follows at home.",
-  "thanks": "Thank you for cheering Jonah on.",
-  "sign": "The Ellis Family",
+  "inviteFoot": "Ceremony at 6:00 PM. Dinner follows at home.",
+  "detailsIntro": "The ceremony begins at 6:00 PM.",
+  "thanks": "Thank you for celebrating Jonah with us.",
+  "sign": "The Ellis family",
   "rsvpBy": "Friday, May 7, 2027",
   "slug": "graduation",
   "group": "graduation",
   "groupLabel": "Graduation",
   "galleryName": "Jonah Ellis, Class of 2027",
-  "galleryNote": "Navy cotton and a gold cap, for Jonah\u2019s commencement evening.",
+  "galleryNote": "Navy cotton and a gold cap, for Jonah’s commencement evening.",
   "title": "Jonah's Graduation",
   "ogTitle": "Jonah Ellis, Class of 2027",
   "ogDesc": "A graduation invitation.",
@@ -78,9 +79,9 @@
   "startISO": "2027-05-22T01:00:00.000Z",
   "endISO": "2027-05-22T04:00:00.000Z",
   "calendarTitle": "Jonah Ellis Graduation",
-  "calendarDetails": "Ceremony at 6.",
+  "calendarDetails": "Ceremony at 6:00 PM.",
   "location": "Arizona State University, Tempe, AZ 85281",
-  "time": "Six in the evening",
+  "time": "6:00 PM",
   "venue": "Desert Financial Arena",
   "room": "Main Floor",
   "addr": "600 E Veterans Way, Tempe, AZ 85281",
@@ -191,8 +192,14 @@
   "coverMarkImage": "/art/premium/graduation-class-gold.webp",
   "achievements": [
     "Summa cum laude, Barrett Honors",
-    "Captain, ASU rowing",
-    "Thesis on desert water"
+    "Captain, Arizona State University rowing",
+    "A thesis on desert water systems"
   ],
-  "partyNote": "Supper and cake at the house after the recessional. Come as you are."
+  "partyNote": "Please join us for dinner and cake at the house.",
+  "hostContactName": "the Ellis family",
+  "hostEmail": "ellis.family@example.com",
+  "hostPhone": "(480) 555-0198",
+  "afterNote": "Please join us for dinner and cake at the house.",
+  "degreeLine": "Commencement",
+  "familyLine": "Four years of steady work brought him here. We hope you will celebrate with us."
 }

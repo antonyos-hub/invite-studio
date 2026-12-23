@@ -15,7 +15,7 @@
   --env-pocket: #D5DFCE;
   --env-fold: rgba(255,255,255,.35);
   --liner: #FBF8F2;
-  --liner-pattern: repeating-linear-gradient(90deg, #F4F0E6 0 10px, #FBF8F2 10px 20px);
+  --liner-pattern: url("/art/premium/liner-baby.webp");
   --letter-bg: #FFFcf7;
   --seal-bg: #B7C6B0;
   --seal-hi: #E7EFE3;

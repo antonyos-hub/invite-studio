@@ -21,14 +21,14 @@
   "group": "bridal-shower",
   "groupLabel": "Bridal shower",
   "galleryName": "Nora Ellison",
-  "galleryNote": "Blush gingham and garden roses, for Nora\u2019s morning tea.",
+  "galleryNote": "Soft rose damask and garden roses, for Nora’s morning tea.",
   "type": "romantic",
   "layout": "right",
   "envelope": "point",
-  "surfaceImage": "/stationery/bridal-shower-surface.webp",
+  "surfaceImage": "/stationery/bridal-shower-damask.webp",
   "title": "Nora's Bridal Shower",
   "ogTitle": "Nora's Bridal Shower",
-  "ogDesc": "A blush gingham bridal shower invitation.",
+  "ogDesc": "A blush damask bridal shower invitation.",
   "letter": "Nora",
   "addressee": "Nora Ellison",
   "stamp": "August",
@@ -52,22 +52,23 @@
   "startISO": "2027-08-08T18:00:00.000Z",
   "endISO": "2027-08-08T21:00:00.000Z",
   "calendarTitle": "Nora Ellison Bridal Shower",
-  "calendarDetails": "Tea at eleven.",
+  "calendarDetails": "Tea at 11:00 AM.",
   "location": "The Farm at South Mountain, 6106 S 32nd St, Phoenix, AZ 85042",
-  "detailsIntro": "Tea at eleven, then brunch under the pepper trees.",
+  "detailsIntro": "Tea begins at 11:00 AM.",
   "inviteFoot": "Garden dress. Hats are welcome.",
   "events": [
     {
       "title": "The Shower",
       "when": "Sunday, August 8, 2027",
-      "time": "Eleven in the morning",
+      "time": "11:00 AM",
       "venue": "The Farm at South Mountain",
       "room": "Garden Room",
       "addr": "6106 S 32nd St, Phoenix, AZ 85042",
-      "maps": "The Farm at South Mountain Phoenix AZ"
+      "maps": "The Farm at South Mountain Phoenix AZ",
+      "timeNote": "Tea and brunch follow under the pepper trees."
     }
   ],
-  "verse": "Come for the tea, stay for the stories, and help us send Nora into the day ahead.",
+  "verse": "We would be honored to have you with us as we celebrate Nora.",
   "cite": "Margaret and Elise",
   "rsvpBy": "Sunday, July 25, 2027",
   "thanks": "Thank you for celebrating Nora with us.",
@@ -164,18 +165,31 @@
     "accent": "#B76E79",
     "page": "#FBF6F2"
   },
-  "brideNote": "Nora is marrying in October. Before the white dress, we want one slow morning of tea, cake, and the people who raised her.",
+  "brideNote": "Before the white dress, we want one slow morning of tea, cake, and the people who raised her.",
   "dress": "Garden dress",
   "registry": [
     {
       "label": "Williams Sonoma",
       "href": "https://www.williams-sonoma.com",
-      "note": "The kitchen list"
+      "note": "Kitchen essentials for the new home"
     },
     {
       "label": "Heath Ceramics",
       "href": "https://www.heathceramics.com",
-      "note": "Plates for the new table"
+      "note": "Dinner plates for the new table"
+    },
+    {
+      "label": "Crate & Barrel",
+      "href": "https://www.crateandbarrel.com",
+      "note": "Linens and glassware"
+    },
+    {
+      "label": "Bookshop.org",
+      "href": "https://bookshop.org",
+      "note": "Cookbooks for the new kitchen"
     }
-  ]
+  ],
+  "hostContactName": "Margaret and Elise",
+  "hostEmail": "nora.shower@example.com",
+  "hostPhone": "(480) 555-0126"
 }

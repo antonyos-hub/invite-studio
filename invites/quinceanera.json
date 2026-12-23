@@ -19,64 +19,65 @@
   "label": "\"Playfair Display\", serif",
   "slug": "quinceanera",
   "group": "quinceanera",
-  "groupLabel": "Quincea\u00f1era",
+  "groupLabel": "Quinceañera",
   "galleryName": "Isabella Marisol Vega",
-  "galleryNote": "Deep fuchsia damask and a gold tiara, for Isabella\u2019s fifteenth year.",
+  "galleryNote": "Wine damask and a gold tiara, for Isabella’s fifteenth year.",
   "type": "romantic",
   "layout": "center",
   "envelope": "point",
-  "title": "Isabella's Quincea\u00f1era",
-  "ogTitle": "Isabella's Quincea\u00f1era",
-  "ogDesc": "A fuchsia and gold quincea\u00f1era invitation.",
+  "title": "Isabella's Quinceañera",
+  "ogTitle": "Isabella's Quinceañera",
+  "ogDesc": "A fuchsia and gold quinceañera invitation.",
   "letter": "Isabella",
   "addressee": "Isabella Vega",
   "stamp": "September",
   "stampImage": "/stationery/quinceanera-stamp.webp",
   "surfaceImage": "/stationery/quinceanera-surface.webp",
   "monogram": "I",
-  "hosts": "Marisol and Andr\u00e9s Vega",
+  "hosts": "Marisol and Andrés Vega",
   "formal": "With joy we invite you to celebrate",
   "name": "Isabella Marisol Vega",
   "nameLines": [
     "Isabella Marisol",
     "Vega"
   ],
-  "kicker": "Quincea\u00f1era",
+  "kicker": "Quinceañera",
   "dateLine": "Saturday, September 18, 2027",
   "artSrc": "/art/premium/quince-plate.webp",
   "welcomeSign": true,
   "startISO": "2027-09-19T00:00:00.000Z",
   "endISO": "2027-09-19T05:00:00.000Z",
-  "calendarTitle": "Isabella Vega Quincea\u00f1era",
-  "calendarDetails": "Mass at 5, reception at 7.",
+  "calendarTitle": "Isabella Vega Quinceañera",
+  "calendarDetails": "Mass at 5:00 PM. Reception at 7:00 PM.",
   "location": "St. Mary's Basilica, 231 N 3rd St, Phoenix, AZ 85004",
-  "detailsIntro": "Mass at five. Dinner and dancing follow.",
+  "detailsIntro": "Mass begins at 5:00 PM. Dinner and dancing follow.",
   "inviteFoot": "Formal attire.",
   "events": [
     {
       "title": "The Mass",
       "when": "Saturday, September 18, 2027",
-      "time": "Five in the afternoon",
+      "time": "5:00 PM",
       "venue": "St. Mary's Basilica",
       "room": "Nave",
       "addr": "231 N 3rd St, Phoenix, AZ 85004",
-      "maps": "St Marys Basilica Phoenix AZ"
+      "maps": "St Marys Basilica Phoenix AZ",
+      "timeNote": "Please be seated before Mass begins."
     },
     {
       "title": "The Reception",
       "when": "Saturday, September 18, 2027",
-      "time": "Seven in the evening",
+      "time": "7:00 PM",
       "venue": "Arizona Biltmore",
       "room": "Grand Ballroom",
       "addr": "2400 E Missouri Ave, Phoenix, AZ 85016",
       "maps": "Arizona Biltmore Phoenix AZ"
     }
   ],
-  "verse": "She is clothed with strength and dignity.",
+  "verse": "She is clothed with strength and dignity; she can laugh at the days to come.",
   "cite": "Proverbs 31:25",
   "rsvpBy": "Saturday, August 28, 2027",
-  "thanks": "Thank you for blessing Isabella on this day.",
-  "sign": "Marisol & Andr\u00e9s",
+  "thanks": "Thank you for blessing Isabella and for dancing this day in with her.",
+  "sign": "Marisol & Andrés",
   "defaultColor": "fuchsia",
   "colorways": {
     "pink": {
@@ -228,9 +229,9 @@
       "liner": "#F6EBD2"
     },
     "fuchsia": {
-      "label": "Fuchsia and gold",
-      "paper": "#8A1848",
-      "seal": "#C2185B",
+      "label": "Wine and gold",
+      "paper": "#5C2034",
+      "seal": "#8E3A4C",
       "ink": "#F8E8D8",
       "accent": "#E0C080",
       "page": "#3A0A22",
@@ -256,16 +257,21 @@
     }
   ],
   "dress": "Formal attire",
+  "meals": [
+    "Herb chicken",
+    "Beef tenderloin",
+    "Garden plate"
+  ],
   "damas": [
     "Camila Vega",
-    "Lucia Herrera",
-    "Sofia Marin",
+    "Lucía Herrera",
+    "Sofía Marín",
     "Elena Ruiz"
   ],
   "chambelanes": [
     "Mateo Alvarez",
     "Diego Santos",
-    "Andres Pena"
+    "Andrés Peña"
   ],
   "padrinos": [
     {
@@ -284,5 +290,9 @@
       "gift": "Shoes",
       "names": "Patricia and James Cole"
     }
-  ]
+  ],
+  "hostContactName": "Marisol and Andrés",
+  "hostEmail": "vega.family@example.com",
+  "hostPhone": "(602) 555-0177",
+  "afterNote": "A short ride follows Mass. Dinner and dancing begin at 7:00 PM."
 }
