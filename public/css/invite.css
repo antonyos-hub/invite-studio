@@ -2507,9 +2507,40 @@ body.opened.theme-bridal-shower form.rsvp {
 .theme-bridal-shower .rsvp-head,
 .theme-bridal-shower .foot-links,
 .theme-bridal-shower .thank-sub,
-.theme-bridal-shower .sign {
-  background: color-mix(in srgb, var(--card) 88%, transparent);
-  padding: 8px 12px;
+.theme-bridal-shower .sign,
+.theme-baby-shower .foot-links,
+.theme-first-birthday .foot-links {
+  background: rgba(255, 250, 247, 0.96);
+  padding: 10px 12px;
+  color: #3F282C;
+}
+.theme-baby-shower .foot-links { background: rgba(251, 248, 242, 0.96); color: #243028; }
+.theme-first-birthday .foot-links { background: rgba(255, 248, 240, 0.96); color: #5A2E1C; }
+.theme-bridal-shower .back-shop,
+.theme-baby-shower .back-shop,
+.theme-first-birthday .back-shop {
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.theme-bridal-shower .foot-links { color: #3A2428; }
+.theme-first-birthday .foot-links { color: #4A2418; }
+.theme-bridal-shower .field label,
+.theme-bridal-shower .field .lbl,
+.theme-bridal-shower .proto,
+.theme-bridal-shower form.rsvp {
+  color: #4A3036;
+}
+.theme-bridal-shower form.rsvp,
+.theme-bridal-shower .rsvp-head {
+  background: #FFF9F7;
+}
+.theme-bridal-shower .rsvp .btn,
+.theme-bridal-shower form.rsvp .btn {
+  background: #8E4E5C;
+  border-color: #8E4E5C;
+  color: #FFF9F7;
 }
 .theme-bridal-shower .rsvp-head { margin-bottom: 10px; }
 .theme-bridal-shower.flagship .env-ribbon,
@@ -2550,9 +2581,25 @@ body.theme-bridal-shower.flagship .env-ribbon { display: none; }
   padding: 6px 8px 4px;
 }
 .theme-quinceanera.flagship .colorways a { font-size: 11px; }
-.theme-quinceanera .cover-florals .corner-tl { width: min(32vw, 124px); top: 4px; left: -16px; }
-.theme-quinceanera .cover-florals .corner-br { width: min(30vw, 118px); }
-.theme-quinceanera.flagship .cover-title .nm { font-size: clamp(40px, 12vw, 56px); }
+.theme-quinceanera.flagship #cover { padding-top: 30px; }
+.theme-quinceanera .cover-florals .corner-tl { width: min(24vw, 92px); top: -8px; left: -28px; }
+.theme-quinceanera .cover-florals .corner-br { width: min(26vw, 100px); right: -18px; bottom: 132px; }
+.theme-quinceanera.flagship .lead,
+.theme-quinceanera.flagship .cover-title {
+  position: relative;
+  z-index: 4;
+  max-width: 78%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.theme-quinceanera.flagship .cover-title .nm {
+  font-size: clamp(36px, 10.5vw, 48px);
+  text-shadow: 0 1px 10px rgba(42, 6, 22, 0.62);
+}
+.theme-quinceanera.flagship .lead,
+.theme-quinceanera.flagship .cover-title .bp {
+  text-shadow: 0 1px 8px rgba(42, 6, 22, 0.55);
+}
 .theme-first-birthday .cover-florals .corner { width: min(36vw, 140px); }
 .theme-first-birthday .one-cue {
   position: relative;
@@ -2614,9 +2661,22 @@ body.flagship:not(.journey) .open-hint {
   z-index: 45;
 }
 body.opened .music-btn {
-  top: calc(10px + env(safe-area-inset-top));
+  top: auto;
   right: 10px;
   left: auto;
+  bottom: calc(72px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--card) 92%, white);
+  border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+body.opened form.rsvp { scroll-margin-top: 48px; }
+body.opened.journey:not(.nav-menu) .thank-sub,
+body.opened.journey:not(.nav-menu) .sign,
+body.opened.journey:not(.nav-menu) .foot-links {
+  padding-right: 46px;
+}
+body.opened.nav-rail .music-btn,
+body.opened:not(.journey) .music-btn {
+  top: calc(10px + env(safe-area-inset-top));
   bottom: auto;
 }
 body.opened.nav-menu .music-btn {
