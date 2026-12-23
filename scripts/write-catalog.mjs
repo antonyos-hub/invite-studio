@@ -111,7 +111,7 @@ const designs = [
     verse: "For this child I prayed, and the Lord has granted me what I asked of Him.",
     cite: "1 Samuel 1:27",
     rsvpBy: "Sunday, March 28, 2027",
-    thanks: "Thank you for standing with us at the font.",
+    thanks: "Thank you for joining us at the baptismal font.",
     sign: "Sofia & Mateo",
     defaultColor: "dusty",
     colorways: {
