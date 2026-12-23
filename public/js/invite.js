@@ -37,9 +37,9 @@
       body.classList.add("opening");
       playPaperSound();
     }, 940);
-    setTimeout(() => body.classList.add("lifting"), 1720);
-    setTimeout(() => body.classList.add("revealing"), 3220);
-    setTimeout(finishOpen, 3980);
+    setTimeout(() => body.classList.add("lifting"), 2140);
+    setTimeout(() => body.classList.add("revealing"), 3540);
+    setTimeout(finishOpen, 4300);
   }
 
   if (env) {

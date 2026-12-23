@@ -9,7 +9,7 @@ Painted plates used in the invitations. Each file was cleaned to a transparent b
 - Balloons: Arthur Rackham illustration, public domain in the United States.
 - Fan: public-domain decorative plate used for the wedding and evening designs.
 - Holly: Ilex aquifolium, Atlas der Alpenflora, public domain. https://commons.wikimedia.org/wiki/File:Ilex_aquifolium_Atlas_Alpenflora.jpg
-- Graduation cap: original line drawing for this collection.
+- Graduation cap: photographed mortarboard prepared for this collection.
 
 ## Flagship photography
 
@@ -20,6 +20,15 @@ Paper, wax, botanicals, stamps, and tabletop surfaces for baptism, wedding, grad
 - Graduation marble: marble surface from the project photo set. Pexels license.
 - Quinceañera velvet: rose textile, Pexels photo 19856114. Pexels license.
 - Baptism wax and hydrangea: Pexels photo 30827477, Nam Mau, and hydrangea photo 35801568. Pexels license.
-- Wedding, graduation, and quinceañera wax and botanicals: Pexels photo 10866603, Nur Yilmaz. Pexels license.
+- Baptism rosary: Pexels photo 31678913. Pexels license.
+- Baptism dove: Pexels photo 35985540. Pexels license.
+- Wedding rose: Pexels photo 11281418. Pexels license.
+- Wedding rings: Pexels photo 6522302. Pexels license.
+- Graduation mortarboard: Pexels photo 7713417. Pexels license.
+- Graduation diploma: Pexels photo 7723791. Pexels license.
+- Graduation portrait: Pexels photo 41376674. Pexels license.
+- Quinceañera rose: Pexels photo 13631763. Pexels license.
+- Quinceañera tiara: Pexels photo 13283497. Pexels license.
+- Wedding, graduation, and quinceañera wax: Pexels photo 10866603, Nur Yilmaz. Pexels license.
 - Cotton paper fiber: Pexels photos 5993567 and 5993561. Pexels license.
-- Postage: United States 1847 Franklin stamp, public domain.
+- Flagship postage: original theme stamps for baptism, wedding, graduation, and quinceañera. Other events still use the United States 1847 Franklin stamp, public domain.

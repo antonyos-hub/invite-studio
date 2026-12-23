@@ -159,7 +159,7 @@ section > * { position: relative; z-index: 1; }
 
 .env-back,
 .env-front,
-.flap {
+.flap-curl {
   background-color: #e7e1d6;
   background-image: var(--paper-image);
   background-size: cover;
@@ -239,10 +239,32 @@ body.breaking .env-liner { opacity: 1; }
   left: 0; right: 0; top: 0;
   height: 62%;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: 46% 0;
+  transform-origin: 48% 0;
   transform-style: preserve-3d;
   z-index: 3;
-  filter: brightness(1.04) drop-shadow(0 8px 6px rgba(50, 36, 22, 0.16));
+  background: none;
+  filter: none;
+}
+
+.flap-curl {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.flap-cast {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 28%;
+  height: 62%;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 0%, rgba(42, 28, 16, 0.34), transparent 72%);
+  opacity: 0.42;
+  transform-origin: 50% 0;
 }
 
 .flap::after {
@@ -250,6 +272,7 @@ body.breaking .env-liner { opacity: 1; }
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 2;
   background: linear-gradient(118deg, rgba(255,255,255,.16), transparent 42%, rgba(48, 32, 18, .18));
   opacity: 0.55;
 }
@@ -312,6 +335,30 @@ body.breaking .env-liner { opacity: 1; }
   color: color-mix(in srgb, var(--ink) 78%, transparent);
   pointer-events: none;
 }
+.theme-baptism .addressee,
+.theme-wedding .addressee,
+.theme-graduation .addressee,
+.theme-quinceanera .addressee {
+  font-family: var(--label);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+.cover-mark {
+  position: absolute;
+  left: 9%;
+  right: 38%;
+  bottom: 22%;
+  z-index: 4;
+  margin: 0;
+  font-family: var(--label);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  pointer-events: none;
+}
 
 .stamp {
   position: absolute;
@@ -342,6 +389,27 @@ body.breaking .env-liner { opacity: 1; }
 .theme-graduation .sprig { left: 30%; top: 32%; width: 70px; transform: rotate(16deg); }
 .theme-quinceanera .sprig { left: 36%; top: 30%; width: 68px; transform: rotate(12deg); }
 .theme-baptism .sprig { width: 58px; max-height: 58px; transform: rotate(-12deg); }
+
+.accent {
+  position: absolute;
+  object-fit: contain;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 3px rgba(20, 14, 8, 0.28));
+}
+.theme-baptism .accent-0 { left: 6%; top: 26%; width: 74px; transform: rotate(-8deg); }
+.theme-baptism .accent-1 { left: 24%; top: 46%; width: 58px; transform: rotate(6deg); }
+.theme-baptism .addressee { bottom: 8%; }
+.theme-baptism .accent-2 { right: 18%; top: 30%; width: 42px; transform: rotate(8deg); }
+.theme-wedding .accent-0 { left: 6%; top: 24%; width: 52px; transform: rotate(-16deg); }
+.theme-wedding .accent-1 { left: 8%; top: 52%; width: 58px; transform: rotate(-6deg); }
+.theme-graduation .accent-0 { left: 8%; top: 8%; width: 128px; transform: rotate(16deg); z-index: 7; }
+.theme-graduation .accent-1 { right: 7%; left: auto; top: 64%; width: 92px; transform: rotate(-16deg); }
+.theme-graduation .envelope.square .seal { top: 46%; left: 58%; }
+.theme-graduation .cover-mark { bottom: 24%; right: 42%; }
+.theme-graduation .addressee { bottom: 9%; }
+.theme-quinceanera .accent-0 { left: 8%; top: 22%; width: 112px; transform: rotate(-8deg); }
+.theme-quinceanera .accent-1 { left: 8%; top: 50%; width: 64px; transform: rotate(8deg); }
 
 .env-belly, .env-ribbon { display: none; pointer-events: none; }
 .envelope.band .env-belly {
@@ -392,8 +460,16 @@ body.breaking .env-liner { opacity: 1; }
 }
 .colorways a.on { border-bottom-color: #5c5146; color: #3c342c; }
 .theme-wedding .colorways a,
-.theme-wedding .open-hint { color: #f0e2c4; }
-.theme-wedding .colorways a.on { border-bottom-color: #f0e2c4; color: #fff6e4; }
+.theme-wedding .open-hint,
+.theme-quinceanera .colorways a,
+.theme-quinceanera .open-hint { color: #f0e2c4; }
+.theme-graduation .colorways a,
+.theme-graduation .open-hint { color: #1C2A40; }
+.theme-wedding .colorways a.on,
+.theme-quinceanera .colorways a.on { border-bottom-color: #f0e2c4; color: #fff6e4; }
+.theme-graduation .colorways a.on { border-bottom-color: #1C2A40; color: #1C2A40; }
+.theme-baptism .colorways a,
+.theme-baptism .open-hint { color: #24344c; }
 
 .open-hint {
   margin-top: 28px;
@@ -417,6 +493,8 @@ body.breaking .seal img {
   animation: sealLift 1.12s cubic-bezier(.18, .7, .28, 1) 0.16s both;
 }
 body.breaking .sprig,
+body.breaking .accent,
+body.breaking .cover-mark,
 body.breaking .addressee,
 body.breaking .stamp,
 body.breaking .env-belly,
@@ -427,9 +505,15 @@ body.opening .colorways,
 body.opening .open-hint { opacity: 0; transition: opacity 0.8s cubic-bezier(.3, .1, .4, 1); }
 
 body.opening .flap {
-  animation: flapCurl 1.62s cubic-bezier(.22, .61, .28, 1) both;
+  animation: flapOpen 1.62s cubic-bezier(.22, .61, .28, 1) both;
   z-index: 3;
 }
+body.opening .flap-curl.c1 { animation: curlBand 1.62s cubic-bezier(.2, .7, .28, 1) both; }
+body.opening .flap-curl.c2 { animation: curlBand 1.62s cubic-bezier(.2, .7, .28, 1) 0.04s both; }
+body.opening .flap-curl.c3 { animation: curlBand 1.62s cubic-bezier(.2, .7, .28, 1) 0.08s both; }
+body.opening .flap-curl.c4 { animation: curlBand 1.62s cubic-bezier(.18, .72, .26, 1) 0.12s both; }
+body.opening .flap-curl.c5 { animation: curlTip 1.62s cubic-bezier(.16, .74, .24, 1) 0.16s both; }
+body.opening .flap-cast { animation: castMove 1.62s cubic-bezier(.22, .61, .28, 1) both; }
 body.lifting .flap { z-index: 0; }
 body.opening .flap::after {
   animation: flapShade 1.62s cubic-bezier(.22, .61, .28, 1) both;
@@ -459,12 +543,30 @@ body.locked #cover .deco { display: none; }
   58% { transform: translate(-6px, -16px) rotate(-11deg); opacity: 1; }
   100% { transform: translate(-14px, -48px) rotate(-22deg); opacity: 0; }
 }
-@keyframes flapCurl {
-  0% { transform: rotateX(0) rotateZ(0) scaleY(1); filter: brightness(1.04) drop-shadow(0 8px 6px rgba(50, 36, 22, 0.16)); }
-  22% { transform: rotateX(22deg) rotateZ(-1.4deg) scaleY(0.97); filter: brightness(1.0) drop-shadow(0 12px 8px rgba(50, 36, 22, 0.22)); }
-  48% { transform: rotateX(74deg) rotateZ(-2.4deg) scaleY(0.9); filter: brightness(0.88) drop-shadow(0 16px 12px rgba(40, 26, 14, 0.3)); }
-  74% { transform: rotateX(118deg) rotateZ(-0.5deg) scaleY(0.97); filter: brightness(0.96) drop-shadow(0 6px 8px rgba(40, 26, 14, 0.16)); }
-  100% { transform: rotateX(164deg) rotateZ(0.4deg) scaleY(1); filter: brightness(1.02) drop-shadow(0 2px 4px rgba(40, 26, 14, 0.1)); }
+@keyframes flapOpen {
+  0% { transform: rotateX(0) rotateZ(0); }
+  24% { transform: rotateX(18deg) rotateZ(-1.1deg); }
+  50% { transform: rotateX(72deg) rotateZ(-2deg); }
+  76% { transform: rotateX(122deg) rotateZ(-0.4deg); }
+  100% { transform: rotateX(164deg) rotateZ(0.3deg); }
+}
+@keyframes curlBand {
+  0% { transform: rotateX(0); }
+  28% { transform: rotateX(12deg); }
+  52% { transform: rotateX(18deg); }
+  100% { transform: rotateX(0); }
+}
+@keyframes curlTip {
+  0% { transform: rotateX(0) rotateZ(0); }
+  26% { transform: rotateX(28deg) rotateZ(-1.6deg); }
+  50% { transform: rotateX(36deg) rotateZ(-2deg); }
+  100% { transform: rotateX(0) rotateZ(0); }
+}
+@keyframes castMove {
+  0% { opacity: 0.42; transform: translateY(0) scaleY(1); }
+  36% { opacity: 0.62; transform: translateY(10px) scaleY(1.18); }
+  62% { opacity: 0.28; transform: translateY(22px) scaleY(0.72); }
+  100% { opacity: 0.12; transform: translateY(8px) scaleY(0.4); }
 }
 @keyframes flapShade {
   0% { opacity: 0.55; }

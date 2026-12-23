@@ -13,27 +13,26 @@
   ],
   "guestListEnv": "WEDDING_GUEST_LIST",
   "themeCss": "/css/wedding.css",
-  "fonts": "family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Italiana",
-  "serif": "\"Libre Baskerville\", Georgia, serif",
-  "script": "\"Italiana\", serif",
-  "label": "\"Italiana\", serif",
+  "fonts": "family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italianno",
+  "serif": "\"Cormorant Garamond\", Georgia, serif",
+  "script": "\"Italianno\", cursive",
+  "label": "\"Cinzel\", serif",
   "slug": "wedding",
   "group": "wedding",
   "groupLabel": "Wedding",
   "galleryName": "Amelia Hart & Julian Crowe",
-  "galleryNote": "Black cotton and a gold seal",
+  "galleryNote": "Black cotton, gold rings seal, rose and wedding bands",
   "type": "quiet",
   "layout": "center",
   "envelope": "point",
   "title": "Amelia & Julian",
   "ogTitle": "Amelia & Julian",
   "ogDesc": "A black-and-gold wedding invitation.",
-  "letter": "A · J",
+  "letter": "A \u00b7 J",
   "addressee": "Amelia Hart",
   "stamp": "October",
-  "stampImage": "/stationery/franklin-stamp.png",
+  "stampImage": "/stationery/wedding-stamp.png",
   "surfaceImage": "/stationery/wedding-surface.jpg",
-  "sprig": "/art/photo/wedding-sprig.png",
   "monogram": "A",
   "hosts": "Hart & Crowe",
   "formal": "Together with their families",
@@ -44,7 +43,8 @@
   ],
   "kicker": "Black Tie Celebration",
   "dateLine": "Saturday, October 16, 2027",
-  "artSrc": "/art/painted/fan.png",
+  "artSrc": "/art/photo/wedding-plate.png",
+  "welcomeSign": true,
   "startISO": "2027-10-16T23:30:00.000Z",
   "endISO": "2027-10-17T05:00:00.000Z",
   "calendarTitle": "Hart & Crowe Wedding",
@@ -89,14 +89,14 @@
       "card": "#100E0B",
       "inkSoft": "#D4AF37",
       "line": "#D4AF37",
-      "btn": "#F3E6C4",
-      "btnText": "#0C0B09",
-      "liner": "#100E0B"
+      "btn": "#D4AF37",
+      "btnText": "#14110C",
+      "liner": "#1C1812"
     },
     "ivory": {
       "label": "Ivory",
       "paper": "#F3EBDD",
-      "seal": "#C6B49A",
+      "seal": "#C6B48A",
       "ink": "#3E3428",
       "accent": "#8A7760",
       "page": "#FBF7F1",
@@ -107,52 +107,60 @@
       "btnText": "#FBF7F1",
       "liner": "#FFFDF9"
     },
-    "sage": {
-      "label": "Sage",
-      "paper": "#D7E0D4",
-      "seal": "#7E917C",
-      "ink": "#2C3A30",
-      "accent": "#6E826C",
-      "page": "#F4F7F2",
-      "card": "#FBFCFA",
-      "inkSoft": "#6E826C",
-      "line": "#6E826C",
-      "btn": "#2C3A30",
-      "btnText": "#F4F7F2",
-      "liner": "#FBFCFA"
-    },
-    "blush": {
-      "label": "Blush",
-      "paper": "#F0DDD8",
-      "seal": "#C4A09A",
-      "ink": "#5A3C42",
-      "accent": "#A7847C",
-      "page": "#FBF6F4",
-      "card": "#FFFCFB",
-      "inkSoft": "#A7847C",
-      "line": "#A7847C",
-      "btn": "#5A3C42",
-      "btnText": "#FBF6F4",
-      "liner": "#FFFCFB"
-    },
     "navy": {
       "label": "Navy",
-      "paper": "#243044",
+      "paper": "#1C2838",
       "seal": "#C6B48A",
       "ink": "#F4EFE4",
       "accent": "#D4C4A0",
-      "page": "#161C28",
+      "page": "#121820",
       "card": "#1C2432",
       "inkSoft": "#D4C4A0",
       "line": "#D4C4A0",
-      "btn": "#F4EFE4",
-      "btnText": "#161C28",
-      "liner": "#1C2432"
+      "btn": "#D4C4A0",
+      "btnText": "#14110C",
+      "liner": "#243044"
+    },
+    "burgundy": {
+      "label": "Burgundy",
+      "paper": "#4A1C24",
+      "seal": "#C6A24A",
+      "ink": "#F6E6D4",
+      "accent": "#D4AF77",
+      "page": "#1A0C10",
+      "card": "#2A1418",
+      "inkSoft": "#D4AF77",
+      "line": "#D4AF77",
+      "btn": "#D4AF77",
+      "btnText": "#14110C",
+      "liner": "#3A1C22"
+    },
+    "champagne": {
+      "label": "Champagne",
+      "paper": "#E7D7B8",
+      "seal": "#C6A24A",
+      "ink": "#3E3424",
+      "accent": "#8A7040",
+      "page": "#FBF6EC",
+      "card": "#FFF9F0",
+      "inkSoft": "#8A7040",
+      "line": "#8A7040",
+      "btn": "#3E3424",
+      "btnText": "#FBF6EC",
+      "liner": "#FFF8EE"
     }
   },
   "colors": {
     "ink": "#F3E6C4",
     "accent": "#D4AF37",
     "page": "#0C0B09"
-  }
+  },
+  "accents": [
+    {
+      "src": "/art/photo/wedding-rose.png"
+    },
+    {
+      "src": "/art/photo/wedding-rings.png"
+    }
+  ]
 }

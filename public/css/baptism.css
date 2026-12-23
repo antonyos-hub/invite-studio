@@ -1,52 +1,39 @@
 :root {
-  --paper-image: url("/stationery/baptism-paper.jpg");
+  --paper-image: url("/stationery/baptism-dusty-paper.jpg");
   --ink: #24344C;
   --ink-soft: #5C6D82;
-  --accent: #7D93A8;
+  --accent: #8A97A6;
   --line: #D5DDE4;
   --card: #FBFCFD;
   --page: #F4F7FA;
-  --page-bg:
-    linear-gradient(180deg, rgba(255,255,255,.4), transparent 28%),
-    repeating-linear-gradient(90deg, #F7FAFC 0 18px, #E7EEF4 18px 19px);
+  --page-bg: linear-gradient(180deg, #F7FAFC, #E7EEF4);
   --serif: "Cormorant Garamond", Georgia, serif;
   --script: "Italianno", cursive;
   --label: "Cinzel", serif;
-  --env-body: #C5D4E2;
-  --env-flap: #D5E1EB;
-  --env-pocket: #B7C8D8;
-  --env-fold: rgba(255,255,255,.28);
   --liner: #F7FBFE;
   --liner-pattern: repeating-linear-gradient(135deg, #E7F0F7 0 8px, #F7FBFE 8px 16px);
-  --letter-bg: #FFFdfb;
-  --seal-bg: #C5CED6;
-  --seal-hi: #F4F7F9;
-  --seal-deep: #9AA6B0;
-  --btn: #6E879C;
+  --btn: #24344C;
   --btn-text: #F8FBFD;
   --input-bg: transparent;
   --choice-on: #EAF1F6;
   --tab-bg: #F7FAFC;
 }
 .card {
-  border: 0;
-  background-color: #fbfcfd;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  outline-offset: 6px;
+  background-color: var(--card);
   background-image:
-    linear-gradient(rgba(251, 252, 253, 0.72), rgba(251, 252, 253, 0.78)),
+    linear-gradient(color-mix(in srgb, var(--card) 78%, transparent), color-mix(in srgb, var(--card) 84%, transparent)),
     url("/stationery/flagship-card.jpg");
   background-size: cover;
   padding: 42px 22px 36px;
   box-shadow: 0 10px 24px rgba(36, 52, 76, 0.08);
 }
-#invite .art-frame img { mix-blend-mode: multiply; }
-#invite .card { text-align: left; padding-left: 10px; }
-#invite .art-frame { margin-left: 0; width: 58%; }
-#invite .invite-name { font-size: clamp(54px, 15vw, 78px); }
+#invite .card { text-align: left; padding-left: 18px; }
+#invite .art-frame { margin-left: 0; width: 78%; max-width: 280px; }
+#invite .invite-name { font-size: clamp(48px, 13vw, 68px); }
 #invite .formal { letter-spacing: 0.01em; }
 #details .card { text-align: left; }
 #blessing .verse { text-align: left; margin-left: 0; }
-.hydrangea { width: 168px; }
-#details .card, #blessing .card, form.rsvp, .thanks {
-  background: #FBFCFD;
-  border: 1px solid #E1E8EE;
-}
+.letter { color: #24344C; }

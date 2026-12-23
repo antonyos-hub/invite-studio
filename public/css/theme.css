@@ -10,14 +10,45 @@
 .theme-graduation .card {
   background-color: var(--card);
   background-image:
-    linear-gradient(color-mix(in srgb, var(--card) 74%, transparent), color-mix(in srgb, var(--card) 80%, transparent)),
+    linear-gradient(color-mix(in srgb, var(--card) 84%, transparent), color-mix(in srgb, var(--card) 90%, transparent)),
     url("/stationery/flagship-card.jpg");
   background-size: cover;
-  border: 0;
-  border-top: 3px solid var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  outline-offset: -8px;
   text-align: left;
   padding: 40px 22px 34px;
 }
 .theme-graduation #invite .invite-name { font-size: clamp(40px, 11vw, 54px); letter-spacing: 0.02em; }
-.theme-graduation #invite .art-frame { width: 42%; margin-left: 0; }
+.theme-graduation #invite .art-frame { width: 88%; max-width: 300px; margin-left: 0; }
+.theme-graduation .class-year {
+  margin: 8px 0 0;
+  font-family: var(--label);
+  font-size: clamp(42px, 14vw, 64px);
+  letter-spacing: 0.14em;
+  line-height: 1;
+  color: var(--accent);
+}
+.theme-graduation .grad-photo {
+  width: min(100%, 228px);
+  margin: 18px 0 10px;
+  padding: 6px;
+  border: 1px solid var(--accent);
+  outline: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  outline-offset: 4px;
+  background: color-mix(in srgb, var(--card) 78%, #000);
+}
+.theme-graduation .grad-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .theme-graduation #blessing .verse { text-align: left; margin-left: 0; }
+.theme-graduation .letter { color: #1C2A40; }
+.theme-graduation .field input,
+.theme-graduation .field select,
+.theme-graduation .field textarea,
+.theme-graduation .choice span { color: var(--ink); }
+.theme-graduation {
+  --liner-pattern: repeating-linear-gradient(45deg, color-mix(in srgb, var(--liner) 82%, #000) 0 10px, var(--liner) 10px 11px);
+}

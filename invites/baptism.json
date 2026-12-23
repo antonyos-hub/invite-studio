@@ -21,7 +21,7 @@
   "group": "baptism",
   "groupLabel": "Baptism",
   "galleryName": "Elena Rose Navarro",
-  "galleryNote": "Dusty blue cotton, silver wax, hydrangea",
+  "galleryNote": "Dusty blue cotton, silver cross seal, hydrangea and rosary",
   "type": "formal",
   "layout": "left",
   "envelope": "point",
@@ -31,7 +31,7 @@
   "letter": "Elena",
   "addressee": "The Navarros",
   "stamp": "April",
-  "stampImage": "/stationery/franklin-stamp.png",
+  "stampImage": "/stationery/baptism-stamp.png",
   "surfaceImage": "/stationery/baptism-surface.jpg",
   "monogram": "E",
   "hosts": "Sofia & Mateo Navarro",
@@ -43,8 +43,8 @@
   ],
   "kicker": "Holy Baptism",
   "dateLine": "Saturday, April 17, 2027",
-  "artSrc": "/art/painted/hydrangea.png",
-  "sprig": "/art/photo/baptism-sprig.png",
+  "artSrc": "/art/photo/baptism-plate.png",
+  "welcomeSign": true,
   "startISO": "2027-04-17T18:00:00.000Z",
   "endISO": "2027-04-17T21:00:00.000Z",
   "calendarTitle": "Elena Rose Navarro Baptism",
@@ -81,50 +81,22 @@
   "colorways": {
     "dusty": {
       "label": "Dusty blue",
-      "paper": "#D5E0EA",
-      "seal": "#8E9BAA",
+      "paper": "#A8BCCB",
+      "seal": "#C5CED6",
       "ink": "#24344C",
-      "accent": "#6E8498",
+      "accent": "#5E7388",
       "page": "#F4F7FA",
       "card": "#FBFCFD",
-      "inkSoft": "#6E8498",
-      "line": "#6E8498",
+      "inkSoft": "#5E7388",
+      "line": "#5E7388",
       "btn": "#24344C",
       "btnText": "#F4F7FA",
-      "liner": "#FBFCFD"
-    },
-    "sage": {
-      "label": "Sage",
-      "paper": "#D7E0D4",
-      "seal": "#7E917C",
-      "ink": "#2C3A30",
-      "accent": "#6E826C",
-      "page": "#F4F7F2",
-      "card": "#FBFCFA",
-      "inkSoft": "#6E826C",
-      "line": "#6E826C",
-      "btn": "#2C3A30",
-      "btnText": "#F4F7F2",
-      "liner": "#FBFCFA"
-    },
-    "blush": {
-      "label": "Blush",
-      "paper": "#F0DDD8",
-      "seal": "#C4A09A",
-      "ink": "#5A3C42",
-      "accent": "#A7847C",
-      "page": "#FBF6F4",
-      "card": "#FFFCFB",
-      "inkSoft": "#A7847C",
-      "line": "#A7847C",
-      "btn": "#5A3C42",
-      "btnText": "#FBF6F4",
-      "liner": "#FFFCFB"
+      "liner": "#F7FBFE"
     },
     "ivory": {
       "label": "Ivory",
       "paper": "#F3EBDD",
-      "seal": "#C6B49A",
+      "seal": "#D8D2C6",
       "ink": "#3E3428",
       "accent": "#8A7760",
       "page": "#FBF7F1",
@@ -135,9 +107,37 @@
       "btnText": "#FBF7F1",
       "liner": "#FFFDF9"
     },
+    "silver": {
+      "label": "Silver",
+      "paper": "#D5DCE2",
+      "seal": "#C5CED6",
+      "ink": "#2C3844",
+      "accent": "#7E8C98",
+      "page": "#F5F7F8",
+      "card": "#FBFCFD",
+      "inkSoft": "#7E8C98",
+      "line": "#7E8C98",
+      "btn": "#2C3844",
+      "btnText": "#F5F7F8",
+      "liner": "#F7F9FA"
+    },
+    "pearl": {
+      "label": "Pearl",
+      "paper": "#E4EAF0",
+      "seal": "#D5DDE4",
+      "ink": "#2A3848",
+      "accent": "#7A8C9C",
+      "page": "#F6F8FA",
+      "card": "#FCFDFE",
+      "inkSoft": "#7A8C9C",
+      "line": "#7A8C9C",
+      "btn": "#2A3848",
+      "btnText": "#F6F8FA",
+      "liner": "#F8FBFD"
+    },
     "ink": {
       "label": "Ink",
-      "paper": "#2C333C",
+      "paper": "#243044",
       "seal": "#C5CED6",
       "ink": "#F4F7FA",
       "accent": "#C5CED6",
@@ -145,14 +145,25 @@
       "card": "#242C34",
       "inkSoft": "#C5CED6",
       "line": "#C5CED6",
-      "btn": "#F4F7FA",
-      "btnText": "#1C2228",
-      "liner": "#242C34"
+      "btn": "#C5CED6",
+      "btnText": "#14110C",
+      "liner": "#2A333C"
     }
   },
   "colors": {
     "ink": "#24344C",
-    "accent": "#6E8498",
+    "accent": "#5E7388",
     "page": "#F4F7FA"
-  }
+  },
+  "accents": [
+    {
+      "src": "/art/photo/baptism-sprig.png"
+    },
+    {
+      "src": "/art/photo/baptism-rosary.png"
+    },
+    {
+      "src": "/art/photo/baptism-dove.png"
+    }
+  ]
 }
