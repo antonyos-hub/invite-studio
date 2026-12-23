@@ -1,27 +1,57 @@
 {
+  "demo": true,
+  "shopName": "Sealed & Sweet",
+  "musicWave": "sine",
+  "musicTempo": 780,
+  "musicScale": [
+    261.63,
+    293.66,
+    329.63,
+    392,
+    440,
+    523.25
+  ],
+  "guestListEnv": "BAPTISM_GUEST_LIST",
+  "themeCss": "/css/baptism.css",
+  "fonts": "family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italianno",
+  "serif": "\"Cormorant Garamond\", Georgia, serif",
+  "script": "\"Italianno\", cursive",
+  "label": "\"Cinzel\", serif",
   "slug": "baptism",
-  "theme": "baptism",
-  "fonts": "family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italianno&display=swap",
+  "group": "baptism",
+  "groupLabel": "Baptism",
+  "galleryName": "Elena Rose Navarro",
+  "galleryNote": "Pink toile, dusty-blue cross seal, hydrangea, dove, and painted cross",
+  "type": "formal",
+  "layout": "left",
+  "envelope": "point",
   "title": "Elena's Baptism",
-  "ogTitle": "Elena's Baptism · Sealed & Sweet",
-  "ogDesc": "A dusty-blue baptism invitation with hydrangeas, silver seal, and a tap-to-open envelope.",
-  "lead": "Sofia and Mateo invite you",
-  "coverTitle": "Elena's Baptism",
-  "coverSub": "April seventeenth",
-  "seal": "cross",
+  "ogTitle": "Elena's Baptism",
+  "ogDesc": "A pink toile baptism invitation.",
   "letter": "Elena",
+  "addressee": "The Navarros",
+  "stamp": "April",
+  "stampImage": "/stationery/baptism-stamp.webp",
+  "surfaceImage": "/stationery/baptism-surface.webp",
+  "monogram": "E",
   "hosts": "Sofia & Mateo Navarro",
   "formal": "With grateful hearts,",
   "name": "Elena Rose Navarro",
+  "nameLines": [
+    "Elena Rose",
+    "Navarro"
+  ],
   "kicker": "Holy Baptism",
   "dateLine": "Saturday, April 17, 2027",
-  "art": "hydrangea",
+  "artSrc": "/art/premium/baptism-plate.webp",
+  "welcomeSign": true,
   "startISO": "2027-04-17T18:00:00.000Z",
   "endISO": "2027-04-17T21:00:00.000Z",
   "calendarTitle": "Elena Rose Navarro Baptism",
-  "calendarDetails": "Ceremony at 11:00 AM, reception to follow. Demo invitation from Sealed & Sweet.",
+  "calendarDetails": "Ceremony at 11:00 AM, reception to follow.",
   "location": "St. Francis Xavier Parish, 4715 N Central Ave, Phoenix, AZ 85012",
   "detailsIntro": "Mass begins at eleven. Lunch follows in the Garden Room.",
+  "inviteFoot": "Please stay for lunch after the blessing.",
   "events": [
     {
       "title": "The Ceremony",
@@ -47,29 +77,152 @@
   "rsvpBy": "Sunday, March 28, 2027",
   "thanks": "Thank you for standing with us at the font.",
   "sign": "Sofia & Mateo",
-  "musicScale": [
-    261.63,
-    293.66,
-    329.63,
-    392,
-    440,
-    523.25
-  ],
-  "musicWave": "sine",
-  "musicTempo": 780,
-  "decor": "<div class=\"deco hydrangea\" data-art=\"hydrangea\" style=\"left:-36px;top:18px\"></div><div class=\"deco hydrangea\" data-art=\"hydrangea\" style=\"right:-48px;bottom:24px;width:140px\"></div>",
-  "demo": true,
-  "shopName": "Sealed & Sweet",
-  "colors": {
-    "ink": "#1F2F4A",
-    "accent": "#7E99B3",
-    "page": "#E9F0F7",
-    "envelope": "#A9BFD3"
+  "defaultColor": "pink",
+  "colorways": {
+    "pink": {
+      "label": "Pink toile",
+      "paper": "#E7C8C4",
+      "seal": "#C5CED6",
+      "ink": "#4A3040",
+      "accent": "#8A5A68",
+      "page": "#FBF6F5",
+      "card": "#FFFCFB",
+      "inkSoft": "#8A5A68",
+      "line": "#8A5A68",
+      "btn": "#4A3040",
+      "btnText": "#FBF6F5",
+      "liner": "#FFF8F7",
+      "accents": [
+        {
+          "src": "/art/premium/baptism-hydrangea.webp"
+        },
+        {
+          "src": "/art/premium/baptism-dove.webp"
+        },
+        {
+          "src": "/art/premium/baptism-cross.webp"
+        },
+        {
+          "src": "/art/premium/baptism-florals.webp"
+        }
+      ]
+    },
+    "blue": {
+      "label": "Blue toile",
+      "paper": "#B7CDE0",
+      "seal": "#C5CED6",
+      "ink": "#24344C",
+      "accent": "#5E7388",
+      "page": "#F4F7FA",
+      "card": "#FBFCFD",
+      "inkSoft": "#5E7388",
+      "line": "#5E7388",
+      "btn": "#24344C",
+      "btnText": "#F4F7FA",
+      "liner": "#F7FBFE",
+      "accents": [
+        {
+          "src": "/art/premium/baptism-hydrangea.webp"
+        },
+        {
+          "src": "/art/premium/baptism-dove.webp"
+        },
+        {
+          "src": "/art/premium/baptism-cross.webp"
+        },
+        {
+          "src": "/art/premium/baptism-florals.webp"
+        }
+      ]
+    },
+    "dusty": {
+      "label": "Dusty blue",
+      "paper": "#A8BCCB",
+      "seal": "#C5CED6",
+      "ink": "#24344C",
+      "accent": "#5E7388",
+      "page": "#F4F7FA",
+      "card": "#FBFCFD",
+      "inkSoft": "#5E7388",
+      "line": "#5E7388",
+      "btn": "#24344C",
+      "btnText": "#F4F7FA",
+      "liner": "#F7FBFE"
+    },
+    "ivory": {
+      "label": "Ivory",
+      "paper": "#F3EBDD",
+      "seal": "#D8D2C6",
+      "ink": "#3E3428",
+      "accent": "#8A7760",
+      "page": "#FBF7F1",
+      "card": "#FFFDF9",
+      "inkSoft": "#8A7760",
+      "line": "#8A7760",
+      "btn": "#3E3428",
+      "btnText": "#FBF7F1",
+      "liner": "#FFFDF9"
+    },
+    "silver": {
+      "label": "Silver",
+      "paper": "#D5DCE2",
+      "seal": "#C5CED6",
+      "ink": "#2C3844",
+      "accent": "#7E8C98",
+      "page": "#F5F7F8",
+      "card": "#FBFCFD",
+      "inkSoft": "#7E8C98",
+      "line": "#7E8C98",
+      "btn": "#2C3844",
+      "btnText": "#F5F7F8",
+      "liner": "#F7F9FA"
+    },
+    "pearl": {
+      "label": "Pearl",
+      "paper": "#E4EAF0",
+      "seal": "#D5DDE4",
+      "ink": "#2A3848",
+      "accent": "#7A8C9C",
+      "page": "#F6F8FA",
+      "card": "#FCFDFE",
+      "inkSoft": "#7A8C9C",
+      "line": "#7A8C9C",
+      "btn": "#2A3848",
+      "btnText": "#F6F8FA",
+      "liner": "#F8FBFD"
+    },
+    "ink": {
+      "label": "Ink",
+      "paper": "#243044",
+      "seal": "#C5CED6",
+      "ink": "#F4F7FA",
+      "accent": "#C5CED6",
+      "page": "#1C2228",
+      "card": "#242C34",
+      "inkSoft": "#C5CED6",
+      "line": "#C5CED6",
+      "btn": "#C5CED6",
+      "btnText": "#14110C",
+      "liner": "#2A333C"
+    }
   },
-  "guestListEnv": "BAPTISM_GUEST_LIST",
-  "inviteFoot": "Please stay for lunch after the blessing.",
-  "nameLines": [
-    "Elena Rose",
-    "Navarro"
+  "colors": {
+    "ink": "#24344C",
+    "accent": "#5E7388",
+    "page": "#F4F7FA"
+  },
+  "accents": [
+    {
+      "src": "/art/premium/baptism-hydrangea.webp"
+    },
+    {
+      "src": "/art/premium/baptism-dove.webp"
+    },
+    {
+      "src": "/art/premium/baptism-cross.webp"
+    },
+    {
+      "src": "/art/premium/baptism-florals.webp"
+    }
   ]
 }

@@ -1,4 +1,5 @@
 :root {
+  --paper-image: url("/stationery/bridal-paper.webp");
   --ink: #5A3C42;
   --ink-soft: #8A666C;
   --accent: #B76E79;

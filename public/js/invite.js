@@ -13,20 +13,33 @@
   function $(id) { return document.getElementById(id); }
 
   /* ---------- Envelope ---------- */
+  function finishOpen() {
+    body.classList.remove("locked", "breaking", "opening", "lifting", "revealing");
+    body.classList.add("opened");
+    if (!muted && !audio) startMusic();
+    if (cover) cover.style.display = "none";
+    window.scrollTo({ top: 0, behavior: "auto" });
+    const invite = $("invite");
+    if (invite) invite.scrollIntoView({ block: "start" });
+  }
+
   function openInvite() {
     if (opened) return;
     opened = true;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      finishOpen();
+      return;
+    }
     body.classList.add("breaking");
-    setTimeout(() => body.classList.add("opening"), 420);
-    setTimeout(() => body.classList.add("revealing"), 1180);
+    playSealSound();
     setTimeout(() => {
-      body.classList.remove("locked", "breaking", "opening", "revealing");
-      body.classList.add("opened");
-      if (cover) cover.style.display = "none";
-      window.scrollTo({ top: 0, behavior: "auto" });
-      const invite = $("invite");
-      if (invite) invite.scrollIntoView({ block: "start" });
-    }, 1500);
+      body.classList.add("opening");
+      playPaperSound();
+    }, 940);
+    setTimeout(() => body.classList.add("lifting"), 2140);
+    setTimeout(() => body.classList.add("revealing"), 3540);
+    setTimeout(finishOpen, 4300);
   }
 
   if (env) {
@@ -222,6 +235,60 @@
   );
   targets.forEach((t) => revealObs.observe(t));
 
+  /* ---------- Soft paper and wax, muted until the guest asks ---------- */
+  let soundCtx = null;
+
+  function soundContext() {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!soundCtx) soundCtx = new Ctx();
+    if (soundCtx.state === "suspended") soundCtx.resume();
+    return soundCtx;
+  }
+
+  function noiseBurst(ctx, when, dur, gainValue, freq) {
+    const length = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i += 1) {
+      const env = Math.sin((Math.PI * i) / length);
+      data[i] = (Math.random() * 2 - 1) * env;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = freq;
+    filter.Q.value = 0.7;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, when);
+    gain.gain.exponentialRampToValueAtTime(gainValue, when + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(when);
+    src.stop(when + dur + 0.02);
+  }
+
+  function playSealSound() {
+    if (muted) return;
+    const ctx = soundContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    noiseBurst(ctx, now, 0.09, 0.045, 1800);
+    noiseBurst(ctx, now + 0.07, 0.16, 0.03, 720);
+  }
+
+  function playPaperSound() {
+    if (muted) return;
+    const ctx = soundContext();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    noiseBurst(ctx, now, 0.28, 0.028, 980);
+    noiseBurst(ctx, now + 0.22, 0.34, 0.02, 640);
+  }
+
   /* ---------- Synthesized music (no copyrighted tracks) ---------- */
   function startMusic() {
     if (audio) return;
@@ -295,10 +362,11 @@
     musicBtn.addEventListener("click", () => {
       muted = !muted;
       musicBtn.setAttribute("aria-pressed", muted ? "true" : "false");
-      musicBtn.setAttribute("aria-label", muted ? "Play music" : "Pause music");
+      musicBtn.setAttribute("aria-label", muted ? "Play sound" : "Mute sound");
+      if (!muted) soundContext();
       musicBtn.innerHTML = muted ? muteIcon() : soundIcon();
       if (audio) audio.setMuted(muted);
-      else if (!muted) startMusic();
+      else if (!muted && body.classList.contains("opened")) startMusic();
     });
   }
 
@@ -310,7 +378,7 @@
   }
   if (musicBtn) {
     musicBtn.setAttribute("aria-pressed", "true");
-    musicBtn.setAttribute("aria-label", "Play music");
+    musicBtn.setAttribute("aria-label", "Play sound");
     musicBtn.innerHTML = muteIcon();
   }
 })();

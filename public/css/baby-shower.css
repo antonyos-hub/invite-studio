@@ -1,4 +1,5 @@
 :root {
+  --paper-image: url("/stationery/baby-shower-paper.webp");
   --ink: #314036;
   --ink-soft: #6A776C;
   --accent: #7C8F78;
@@ -33,7 +34,5 @@ body { font-weight: 400; }
 }
 .card, form.rsvp, .thanks { border: 0; background: transparent; text-align: left; padding-left: 4px; }
 .art-frame { margin-left: 0; width: 42%; }
-#cover { align-items: flex-start; text-align: left; padding-left: 28px; padding-right: 28px; }
-.envelope-wrap { margin-left: 0; }
-.open-hint, .lead, .cover-sub { text-align: left; }
+#cover { align-items: center; text-align: center; }
 .olive { width: 92px; }

@@ -1,19 +1,18 @@
 # Sealed & Sweet Invites
 
-Demo collection of six interactive website invitations plus a showcase gallery.
+Interactive invitation websites. The gallery is at `/`. Each invitation opens from a sealed envelope, stores RSVPs, and has a host guest list at `/{slug}/guests`.
 
-- `/` showcase
-- `/baptism` `/baby-shower` `/first-birthday` `/wedding` `/bridal-shower` `/quinceanera`
-- Guest list for each invite: `/{invite}/guests`
+New designs are mostly a JSON file in `invites/`: copy, palette, envelope construction, art, and colorways. Shared rendering lives in `lib/render-invite.js`.
 
-Demo RSVPs are stored for the day, then cleared so shoppers can try the form again.
+## Colorways
 
-## Make a buyer invite in under 10 minutes
+Open `/{slug}?color=sage` or use the color names under the envelope. The default colorway opens without a query.
 
-1. Copy one file in `invites/`, for example `invites/baptism.json`, to `invites/buyer-name.json`.
-2. Change `slug` to the new file name, then edit the names, dates, venues, colors, and wording in that JSON file.
-3. Add a matching theme only if you need a new look. Otherwise keep the copied `theme` value.
-4. Set that invite's guest-list secret. The JSON field `guestListEnv` names the environment variable, such as `BAPTISM_GUEST_LIST`. Store the password as an app secret with that name. Do not put the password in the JSON or in the page.
-5. Open `/{slug}` to preview the invitation and `/{slug}/guests` to open the guest list.
+## Make a buyer invite
 
-The invitation page, countdown, maps, calendar, and RSVP all read from that one JSON file.
+1. Copy one file in `invites/` and set `slug` to the new file name.
+2. Edit the names, dates, venues, colorways, and wording.
+3. Set `guestListEnv` to the environment variable that holds that invitation's own host password. A guest list without its own secret stays locked.
+4. Open `/{slug}` and `/{slug}/guests`.
+
+Demo RSVPs are stored for the day, then cleared. Guest-list password attempts lock for 15 minutes after five failures. Rate limits use a platform-set client address. A visitor-supplied `X-Forwarded-For` header is ignored.

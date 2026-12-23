@@ -1,75 +1,244 @@
 {
+  "demo": true,
+  "shopName": "Sealed & Sweet",
+  "musicWave": "sine",
+  "musicTempo": 780,
+  "musicScale": [
+    261.63,
+    293.66,
+    329.63,
+    392,
+    440,
+    523.25
+  ],
+  "guestListEnv": "QUINCEANERA_GUEST_LIST",
+  "themeCss": "/css/quince.css",
+  "fonts": "family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script",
+  "serif": "\"Cormorant Garamond\", Georgia, serif",
+  "script": "\"Pinyon Script\", cursive",
+  "label": "\"Cinzel\", serif",
   "slug": "quinceanera",
-  "theme": "quince",
-  "fonts": "family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap",
+  "group": "quinceanera",
+  "groupLabel": "Quinceañera",
+  "galleryName": "Isabella Marisol Vega",
+  "galleryNote": "Pink and gold, rose-gold tiara seal, crest, and roses",
+  "type": "romantic",
+  "layout": "center",
+  "envelope": "ribbon",
   "title": "Isabella's Quinceañera",
-  "ogTitle": "Isabella's Quinceañera · Sealed & Sweet",
-  "ogDesc": "A rose-gold quinceañera invitation with a tiara motif and blush envelope.",
-  "lead": "Lucia and Rafael Vega invite you",
-  "coverTitle": "Isabella",
-  "coverSub": "Mis quince años",
-  "seal": "tiara",
-  "letter": "XV",
-  "hosts": "Lucia & Rafael Vega",
-  "formal": "With pride and joy,",
+  "ogTitle": "Isabella's Quinceañera",
+  "ogDesc": "A pink and gold quinceañera invitation.",
+  "letter": "Isabella",
+  "addressee": "Isabella Vega",
+  "stamp": "September",
+  "stampImage": "/stationery/quinceanera-stamp.webp",
+  "surfaceImage": "/stationery/quinceanera-surface.webp",
+  "monogram": "I",
+  "hosts": "Marisol and Andrés Vega",
+  "formal": "With joy we invite you to celebrate",
   "name": "Isabella Marisol Vega",
+  "nameLines": [
+    "Isabella Marisol",
+    "Vega"
+  ],
   "kicker": "Quinceañera",
   "dateLine": "Saturday, September 18, 2027",
-  "art": "tiara",
-  "startISO": "2027-09-19T01:00:00.000Z",
-  "endISO": "2027-09-19T06:00:00.000Z",
-  "calendarTitle": "Isabella Marisol Vega Quinceañera",
-  "calendarDetails": "Celebration begins at 6:00 PM. Demo invitation from Sealed & Sweet.",
-  "location": "Arizona Grand Resort, 8000 S Arizona Grand Pkwy, Phoenix, AZ 85044",
-  "detailsIntro": "Mass at four, then dinner and Isabella's first dance.",
+  "artSrc": "/art/premium/quince-plate.webp",
+  "welcomeSign": true,
+  "startISO": "2027-09-19T00:00:00.000Z",
+  "endISO": "2027-09-19T05:00:00.000Z",
+  "calendarTitle": "Isabella Vega Quinceañera",
+  "calendarDetails": "Mass at 5, reception at 7.",
+  "location": "St. Mary's Basilica, 231 N 3rd St, Phoenix, AZ 85004",
+  "detailsIntro": "Mass at five. Dinner and dancing follow.",
+  "inviteFoot": "Formal attire.",
   "events": [
     {
       "title": "The Mass",
       "when": "Saturday, September 18, 2027",
-      "time": "4:00 in the afternoon",
-      "venue": "St. Catherine of Siena",
-      "room": "Main Church",
-      "addr": "6401 S Central Ave, Phoenix, AZ 85042",
-      "maps": "St. Catherine of Siena 6401 S Central Ave Phoenix AZ 85042"
+      "time": "Five in the afternoon",
+      "venue": "St. Mary's Basilica",
+      "room": "Nave",
+      "addr": "231 N 3rd St, Phoenix, AZ 85004",
+      "maps": "St Marys Basilica Phoenix AZ"
     },
     {
       "title": "The Reception",
       "when": "Saturday, September 18, 2027",
-      "time": "6:00 in the evening",
-      "venue": "Arizona Grand Resort",
+      "time": "Seven in the evening",
+      "venue": "Arizona Biltmore",
       "room": "Grand Ballroom",
-      "addr": "8000 S Arizona Grand Pkwy, Phoenix, AZ 85044",
-      "maps": "Arizona Grand Resort 8000 S Arizona Grand Pkwy Phoenix AZ 85044"
+      "addr": "2400 E Missouri Ave, Phoenix, AZ 85016",
+      "maps": "Arizona Biltmore Phoenix AZ"
     }
   ],
-  "verse": "Today she walks forward with the people who raised her.",
-  "cite": "Lucia and Rafael",
+  "verse": "She is clothed with strength and dignity.",
+  "cite": "Proverbs 31:25",
   "rsvpBy": "Saturday, August 28, 2027",
-  "thanks": "Thank you for celebrating Isabella with our family.",
-  "sign": "Lucia & Rafael",
-  "musicScale": [
-    277.18,
-    311.13,
-    349.23,
-    415.3,
-    466.16,
-    554.37
-  ],
-  "musicWave": "triangle",
-  "musicTempo": 700,
-  "decor": "<div class=\"deco tiara\" data-art=\"tiara\" style=\"left:50%;top:18px;margin-left:-54px\"></div>",
-  "demo": true,
-  "shopName": "Sealed & Sweet",
-  "colors": {
-    "ink": "#6B3A45",
-    "accent": "#C48B7A",
-    "page": "#FBEDEA",
-    "envelope": "#E0A898"
+  "thanks": "Thank you for blessing Isabella on this day.",
+  "sign": "Marisol & Andrés",
+  "defaultColor": "pink",
+  "colorways": {
+    "pink": {
+      "label": "Pink and gold",
+      "paper": "#E7B7C4",
+      "seal": "#C6A24A",
+      "ink": "#5A3040",
+      "accent": "#A86B62",
+      "page": "#FBF3F0",
+      "card": "#FFF9F7",
+      "inkSoft": "#8A5460",
+      "line": "#A86B62",
+      "btn": "#5A3040",
+      "btnText": "#FBF3F0",
+      "liner": "#FFF8F6"
+    },
+    "burgundy": {
+      "label": "Burgundy and gold",
+      "paper": "#5A2430",
+      "seal": "#C6A24A",
+      "ink": "#F6E6D8",
+      "accent": "#D4AF77",
+      "page": "#1A0E12",
+      "card": "#2A1418",
+      "inkSoft": "#D4AF77",
+      "line": "#D4AF77",
+      "btn": "#D4AF77",
+      "btnText": "#14110C",
+      "liner": "#3A1C22",
+      "accents": [
+        {
+          "src": "/art/premium/quince-crest.webp"
+        },
+        {
+          "src": "/art/premium/quince-roses-emerald.webp"
+        }
+      ],
+      "artSrc": "/art/premium/quince-plate-emerald.webp"
+    },
+    "rose": {
+      "label": "Rose",
+      "paper": "#E7C4BC",
+      "seal": "#E4C0B0",
+      "ink": "#6A3E48",
+      "accent": "#A86B62",
+      "page": "#FBF3F0",
+      "card": "#FFF9F7",
+      "inkSoft": "#A86B62",
+      "line": "#A86B62",
+      "btn": "#6A3E48",
+      "btnText": "#FBF3F0",
+      "liner": "#FFF8F6"
+    },
+    "ivory": {
+      "label": "Ivory",
+      "paper": "#F3EBDD",
+      "seal": "#C6B48A",
+      "ink": "#3E3428",
+      "accent": "#8A7760",
+      "page": "#FBF7F1",
+      "card": "#FFFDF9",
+      "inkSoft": "#8A7760",
+      "line": "#8A7760",
+      "btn": "#3E3428",
+      "btnText": "#FBF7F1",
+      "liner": "#FFFDF9"
+    },
+    "midnight": {
+      "label": "Midnight",
+      "paper": "#241C28",
+      "seal": "#D4B48A",
+      "ink": "#F6EDE4",
+      "accent": "#D4B48A",
+      "page": "#161218",
+      "card": "#221C24",
+      "inkSoft": "#D4B48A",
+      "line": "#D4B48A",
+      "btn": "#D4B48A",
+      "btnText": "#14110C",
+      "liner": "#2C2430",
+      "accents": [
+        {
+          "src": "/art/premium/quince-crest.webp"
+        },
+        {
+          "src": "/art/premium/quince-roses-emerald.webp"
+        }
+      ],
+      "artSrc": "/art/premium/quince-plate-emerald.webp"
+    },
+    "emerald": {
+      "label": "Emerald and gold",
+      "paper": "#1C3A30",
+      "seal": "#C6A24A",
+      "ink": "#F4EFE4",
+      "accent": "#D4AF77",
+      "page": "#101814",
+      "card": "#1A2820",
+      "inkSoft": "#D4AF77",
+      "line": "#D4AF77",
+      "btn": "#D4AF77",
+      "btnText": "#14110C",
+      "liner": "#24382C",
+      "accents": [
+        {
+          "src": "/art/premium/quince-crest.webp"
+        },
+        {
+          "src": "/art/premium/quince-roses-emerald.webp"
+        }
+      ],
+      "artSrc": "/art/premium/quince-plate-emerald.webp"
+    },
+    "navy": {
+      "label": "Navy and gold",
+      "paper": "#1C2838",
+      "seal": "#C6A24A",
+      "ink": "#F4EFE4",
+      "accent": "#D4AF77",
+      "page": "#121820",
+      "card": "#1C2432",
+      "inkSoft": "#D4AF77",
+      "line": "#D4AF77",
+      "btn": "#D4AF77",
+      "btnText": "#14110C",
+      "liner": "#243044",
+      "accents": [
+        {
+          "src": "/art/premium/quince-crest.webp"
+        },
+        {
+          "src": "/art/premium/quince-roses-emerald.webp"
+        }
+      ],
+      "artSrc": "/art/premium/quince-plate-emerald.webp"
+    },
+    "gold": {
+      "label": "Gold",
+      "paper": "#C6A24A",
+      "seal": "#8A6A22",
+      "ink": "#2A2010",
+      "accent": "#6A5220",
+      "page": "#FBF6EC",
+      "card": "#FFF9F0",
+      "inkSoft": "#6A5220",
+      "line": "#6A5220",
+      "btn": "#2A2010",
+      "btnText": "#FBF6EC",
+      "liner": "#F6EBD2"
+    }
   },
-  "guestListEnv": "QUINCEANERA_GUEST_LIST",
-  "inviteFoot": "Please arrive in time for Mass.",
-  "nameLines": [
-    "Isabella",
-    "Marisol Vega"
+  "colors": {
+    "ink": "#5A3040",
+    "accent": "#A86B62",
+    "page": "#FBF3F0"
+  },
+  "accents": [
+    {
+      "src": "/art/premium/quince-crest.webp"
+    },
+    {
+      "src": "/art/premium/quince-roses-pink.webp"
+    }
   ]
 }
