@@ -1,0 +1,102 @@
+:root {
+  --paper-image: url("/stationery/graduation-architecture-blueprint-paper.webp");
+  --ink: #E8F1FA;
+  --ink-soft: #B7D3EA;
+  --accent: #9EC4E6;
+  --line: #9EC4E6;
+  --card: #123556;
+  --page: #0E2A4A;
+  --page-bg: #0E2A4A;
+  --serif: "IBM Plex Serif", Georgia, serif;
+  --script: "IBM Plex Serif", Georgia, serif;
+  --label: "Share Tech Mono", monospace;
+  --liner: #0F3158;
+  --liner-pattern: url("/stationery/graduation-architecture-blueprint-paper.webp");
+  --btn: #E8F1FA;
+  --btn-text: #0E2A4A;
+  --input-bg: transparent;
+  --choice-on: #1A446C;
+  --tab-bg: #0E2A4A;
+}
+
+body.theme-graduation-architecture #cover,
+body.opened.theme-graduation-architecture {
+  background-color: #0E2A4A;
+  background-image:
+    linear-gradient(rgba(14, 42, 74, 0.28), rgba(14, 42, 74, 0.42)),
+    url("/stationery/graduation-architecture-surface.webp");
+  background-size: cover;
+}
+
+.theme-graduation-architecture .card,
+.theme-graduation-architecture form.rsvp,
+.theme-graduation-architecture .rsvp-head {
+  background-color: #123556;
+  background-image:
+    linear-gradient(rgba(18, 53, 86, 0.88), rgba(18, 53, 86, 0.92)),
+    repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(158, 196, 230, 0.16) 24px),
+    repeating-linear-gradient(90deg, transparent, transparent 23px, rgba(158, 196, 230, 0.16) 24px);
+  border: 1px solid rgba(158, 196, 230, 0.55);
+  color: #E8F1FA;
+  box-shadow: none;
+}
+
+.theme-graduation-architecture .sheet-kicker {
+  margin: 0 0 10px;
+  font-family: var(--label);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #9EC4E6;
+}
+
+.theme-graduation-architecture .architecture-portrait {
+  width: min(52%, 168px);
+  margin: 8px auto 14px;
+  padding: 8px;
+  border: 1px solid rgba(158, 196, 230, 0.7);
+  background: #0E2A4A;
+}
+
+.theme-graduation-architecture .architecture-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.theme-graduation-architecture .title-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-top: 18px;
+  border: 1px solid rgba(158, 196, 230, 0.7);
+}
+
+.theme-graduation-architecture .title-block div {
+  padding: 8px 10px;
+  border-top: 1px solid rgba(158, 196, 230, 0.35);
+  border-right: 1px solid rgba(158, 196, 230, 0.35);
+}
+
+.theme-graduation-architecture .title-block span {
+  display: block;
+  font-family: var(--label);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9EC4E6;
+}
+
+.theme-graduation-architecture .title-block strong {
+  display: block;
+  margin-top: 3px;
+  font-weight: 500;
+  font-size: 13px;
+}
+
+.theme-graduation-architecture .invite-name {
+  font-size: clamp(34px, 9vw, 46px);
+  letter-spacing: 0.04em;
+}
+
+.theme-graduation-architecture .letter { color: #123A68; }

@@ -21,7 +21,7 @@
   "group": "baby-shower",
   "groupLabel": "Baby shower",
   "galleryName": "Claire Whitaker",
-  "galleryNote": "Sage gingham, a honey moon seal, and a note from Claire\u2019s sisters.",
+  "galleryNote": "Sage gingham, a sage seal, and a note from Claire’s sisters.",
   "type": "modern",
   "layout": "left",
   "envelope": "point",
@@ -41,7 +41,7 @@
     "Whitaker"
   ],
   "kicker": "Baby Shower",
-  "dateLine": "Sunday, May 9, 2027",
+  "dateLine": "Sunday, May 16, 2027",
   "artSrc": "/art/painted/olive.webp",
   "sprig": "/art/painted/olive.webp",
   "accents": [
@@ -49,27 +49,28 @@
       "src": "/art/painted/olive.webp"
     }
   ],
-  "startISO": "2027-05-09T18:00:00.000Z",
-  "endISO": "2027-05-09T21:00:00.000Z",
+  "startISO": "2027-05-16T19:00:00.000Z",
+  "endISO": "2027-05-16T22:00:00.000Z",
   "calendarTitle": "Whitaker Baby Shower",
-  "calendarDetails": "Shower at noon.",
+  "calendarDetails": "Shower at 12:00 PM.",
   "location": "The Newton, 100 W Clarendon Ave, Phoenix, AZ 85013",
-  "detailsIntro": "Lunch at noon, then cake in the courtyard.",
-  "inviteFoot": "A small gift is welcome, presence more so.",
+  "detailsIntro": "Lunch begins at 12:00 PM.",
+  "inviteFoot": "Your presence is requested. A small gift is welcome.",
   "events": [
     {
       "title": "The Shower",
-      "when": "Sunday, May 9, 2027",
-      "time": "Noon",
+      "when": "Sunday, May 16, 2027",
+      "time": "12:00 PM",
       "venue": "The Newton",
       "room": "Courtyard",
       "addr": "100 W Clarendon Ave, Phoenix, AZ 85013",
-      "maps": "The Newton 100 W Clarendon Ave Phoenix AZ 85013"
+      "maps": "The Newton 100 W Clarendon Ave Phoenix AZ 85013",
+      "timeNote": "Lunch will be served in the courtyard."
     }
   ],
   "verse": "Children are a heritage from the Lord.",
   "cite": "Psalm 127:3",
-  "rsvpBy": "Sunday, April 25, 2027",
+  "rsvpBy": "Sunday, May 2, 2027",
   "thanks": "Thank you for welcoming this little one with us.",
   "sign": "The Whitakers",
   "defaultColor": "sage",
@@ -150,8 +151,8 @@
     "accent": "#6E826C",
     "page": "#F6F2E9"
   },
-  "parentNote": "Claire asked us to keep this small. Come for lunch, stay for the stories, and help us welcome the baby in May.",
-  "registryNote": "Presence is the gift. A registry is listed for those who asked.",
+  "parentNote": "Claire’s sisters would be glad to have you with us as we celebrate the little one on the way.",
+  "registryNote": "Your presence is the greatest gift. A registry is listed for those who wish to give.",
   "registry": [
     {
       "label": "Crate & Kids",
@@ -163,5 +164,8 @@
       "href": "https://bookshop.org",
       "note": "Board books for the first shelf"
     }
-  ]
+  ],
+  "hostContactName": "Claire's sisters",
+  "hostEmail": "whitaker.shower@example.com",
+  "hostPhone": "(602) 555-0133"
 }

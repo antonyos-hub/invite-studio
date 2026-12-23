@@ -14,9 +14,9 @@
 
   /* ---------- Envelope ---------- */
   function finishOpen() {
-    body.classList.remove("locked", "breaking", "opening", "lifting", "revealing");
+    body.classList.remove("locked", "breaking", "peeling", "opening", "lifting", "revealing", "holding");
     body.classList.add("opened");
-    if (!muted && !audio) startMusic();
+    if (!muted) startMusic();
     if (cover) cover.style.display = "none";
     window.scrollTo({ top: 0, behavior: "auto" });
     const first = (cfg.pages && cfg.pages[0]) || "invite";
@@ -24,6 +24,11 @@
     if (invite && cfg.nav !== "swipe") invite.scrollIntoView({ block: "start" });
     if (window.__showJourneyPage) window.__showJourneyPage(0);
     if (window.__revealOpened) window.__revealOpened();
+    const hint = document.querySelector(".journey-hint");
+    if (hint) {
+      hint.classList.remove("gone");
+      window.setTimeout(() => hint.classList.add("gone"), 2200);
+    }
   }
 
   function openInvite() {
@@ -35,18 +40,18 @@
       return;
     }
     askTilt();
-    body.classList.add("pressed", "breaking");
-    crackSeal();
+    body.classList.add("pressed", "peeling");
     playSealSound();
-    if (navigator.vibrate) navigator.vibrate([12, 36, 18]);
+    if (navigator.vibrate) navigator.vibrate(10);
     setTimeout(() => {
       body.classList.add("opening");
       playPaperSound();
       if (navigator.vibrate) navigator.vibrate(8);
-    }, 980);
-    setTimeout(() => body.classList.add("lifting"), 2360);
-    setTimeout(() => body.classList.add("revealing"), 4680);
-    setTimeout(finishOpen, 6200);
+    }, 720);
+    setTimeout(() => body.classList.add("lifting"), 1880);
+    setTimeout(() => body.classList.add("revealing"), 3180);
+    setTimeout(() => body.classList.add("holding"), 3920);
+    setTimeout(finishOpen, 4200);
   }
 
   if (env) {
@@ -282,6 +287,8 @@
   const googleBtn = $("calGoogle");
   if (appleBtn) appleBtn.addEventListener("click", downloadICS);
   if (googleBtn) googleBtn.setAttribute("href", googleCalUrl());
+  document.querySelectorAll("[data-cal=apple]").forEach((btn) => btn.addEventListener("click", downloadICS));
+  document.querySelectorAll("[data-cal=google]").forEach((btn) => btn.setAttribute("href", googleCalUrl()));
 
   /* ---------- Maps ---------- */
   document.querySelectorAll("[data-maps]").forEach((el) => {
@@ -297,14 +304,24 @@
   /* ---------- RSVP ---------- */
   const form = $("rsvpForm");
   if (form) {
+    const guestParam = new URLSearchParams(window.location.search).get("guest");
+    if (guestParam && $("guestName") && !$("guestName").value) {
+      $("guestName").value = guestParam.trim().slice(0, 80);
+    }
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = $("guestName").value.trim();
-      const guestCount = $("guestCount").value;
+      const adults = Number(($("adultCount") && $("adultCount").value) || 1);
+      const children = Number(($("childCount") && $("childCount").value) || 0);
+      const guestCount = adults + children;
       const note = $("note").value.trim();
       const attend = form.querySelector("input[name=attend]:checked");
       const mealEl = $("meal");
       const meal = mealEl ? mealEl.value : "";
+      const dietary = $("dietary") ? $("dietary").value.trim() : "";
+      const giftNote = $("giftNote") ? $("giftNote").value.trim() : "";
+      const party = form.querySelector("input[name=party]:checked");
+      const little = form.querySelector("input[name=little]:checked");
       const fName = $("f-name");
       const fAt = $("f-attend");
       const fMeal = $("f-meal");
@@ -318,6 +335,20 @@
         (!name ? fName : !attend ? fAt : fMeal).scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
+      const extras = [];
+      if (attend.value === "yes") extras.push("Adults: " + adults + ". Children: " + children + ".");
+      if (meal) extras.push("Meal: " + meal + ".");
+      if (dietary) extras.push("Dietary notes: " + dietary + ".");
+      if (party) extras.push(party.value === "yes" ? "Staying for the party." : "Ceremony only.");
+      if (little) extras.push(little.value === "yes" ? "Bringing a little one." : "Not bringing a little one.");
+      if (giftNote) extras.push("Gift note: " + giftNote + ".");
+      const godparents = $("godparents") ? $("godparents").value.trim() : "";
+      const song = $("songRequest") ? $("songRequest").value.trim() : "";
+      const recipe = $("recipeNote") ? $("recipeNote").value.trim() : "";
+      if (godparents) extras.push("Godparents: " + godparents + ".");
+      if (song) extras.push("Song request: " + song + ".");
+      if (recipe) extras.push("Recipe: " + recipe + ".");
+      if (note) extras.push(note);
       const submit = form.querySelector("button[type=submit]");
       if (submit) submit.disabled = true;
       try {
@@ -328,8 +359,8 @@
             slug: cfg.slug,
             name,
             attending: attend.value === "yes",
-            guestCount: attend.value === "yes" ? Number(guestCount) : 0,
-            message: meal ? ("Meal: " + meal + (note ? ". " + note : "")) : note,
+            guestCount: attend.value === "yes" ? guestCount : 0,
+            message: extras.join(" "),
           }),
         });
         const data = await res.json().catch(() => ({}));
@@ -339,7 +370,7 @@
         }
         const who = name.split(" ")[0];
         const line = attend.value === "yes"
-          ? "Thank you, " + who + ". Your reply for " + guestCount + " guest" + (guestCount === "1" ? "" : "s") + " is confirmed."
+          ? "Thank you, " + who + ". Your reply for " + guestCount + " guest" + (guestCount === 1 ? "" : "s") + " is confirmed."
           : "Thank you for letting us know, " + who + ". Your reply is confirmed.";
         $("thanksText").textContent = line;
         form.style.display = "none";
@@ -384,7 +415,13 @@
     }
     const shown = pages[pageIndex];
     if (shown) shown.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+    pages.forEach((page, i) => page.classList.toggle("is-current", i === pageIndex));
     markNav(id);
+    const counter = $("pageCount");
+    if (counter) counter.textContent = `${pageIndex + 1} of ${pages.length}`;
+    document.querySelectorAll(".page-dots i").forEach((dot, dotIndex) => {
+      dot.classList.toggle("on", dotIndex === pageIndex);
+    });
   }
   window.__showJourneyPage = showJourneyPage;
 
@@ -442,7 +479,16 @@
         pages.forEach((page) => {
           if (page.getBoundingClientRect().top < window.innerHeight * 0.4) current = page;
         });
-        if (current) markNav(current.id);
+        if (current) {
+          markNav(current.id);
+          pages.forEach((page) => page.classList.toggle("is-current", page === current));
+          const counter = $("pageCount");
+          const index = pages.indexOf(current);
+          if (counter && index >= 0) counter.textContent = `${index + 1} of ${pages.length}`;
+          document.querySelectorAll(".page-dots i").forEach((dot, dotIndex) => {
+            dot.classList.toggle("on", dotIndex === index);
+          });
+        }
       };
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
@@ -549,84 +595,27 @@
     noiseBurst(ctx, now + 0.22, 0.34, 0.02, 640);
   }
 
-  /* ---------- Synthesized music (no copyrighted tracks) ---------- */
+  /* ---------- Optional original music, off until the guest taps play ---------- */
+  const musicEl = document.getElementById("inviteMusic");
   function startMusic() {
-    if (audio) return;
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!Ctx) return;
-    const ctx = new Ctx();
-    const master = ctx.createGain();
-    master.gain.value = 0.045;
-    master.connect(ctx.destination);
-
-    const scale = cfg.musicScale || [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
-    const pattern = cfg.musicPattern || [0, 2, 4, 2, 5, 4, 2, 0];
-    let step = 0;
-    let timer = null;
-
-    function note(freq, when, dur) {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = cfg.musicWave || "sine";
-      osc.frequency.value = freq;
-      g.gain.setValueAtTime(0.0001, when);
-      g.gain.exponentialRampToValueAtTime(0.9, when + 0.04);
-      g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
-      osc.connect(g);
-      g.connect(master);
-      osc.start(when);
-      osc.stop(when + dur + 0.02);
-
-      const harm = ctx.createOscillator();
-      const hg = ctx.createGain();
-      harm.type = "triangle";
-      harm.frequency.value = freq * 2;
-      hg.gain.setValueAtTime(0.0001, when);
-      hg.gain.exponentialRampToValueAtTime(0.18, when + 0.05);
-      hg.gain.exponentialRampToValueAtTime(0.0001, when + dur * 0.8);
-      harm.connect(hg);
-      hg.connect(master);
-      harm.start(when);
-      harm.stop(when + dur);
-    }
-
-    function loop() {
-      if (muted) return;
-      const now = ctx.currentTime;
-      const idx = pattern[step % pattern.length];
-      note(scale[idx], now, 0.85);
-      if (step % 4 === 0) note(scale[0] / 2, now, 1.4);
-      step += 1;
-    }
-
-    function play() {
-      if (ctx.state === "suspended") ctx.resume();
-      loop();
-      timer = setInterval(loop, cfg.musicTempo || 720);
-    }
-
-    audio = {
-      ctx,
-      master,
-      play,
-      setMuted(v) {
-        muted = v;
-        master.gain.setTargetAtTime(v ? 0 : 0.045, ctx.currentTime, 0.05);
-        if (!v && !timer) play();
-      },
-    };
-    play();
+    if (!musicEl) return;
+    musicEl.volume = 0.42;
+    const play = musicEl.play();
+    if (play && play.catch) play.catch(() => {});
+  }
+  function stopMusic() {
+    if (!musicEl) return;
+    musicEl.pause();
   }
 
   if (musicBtn) {
     musicBtn.addEventListener("click", () => {
       muted = !muted;
-      musicBtn.setAttribute("aria-pressed", muted ? "true" : "false");
-      musicBtn.setAttribute("aria-label", muted ? "Play sound" : "Mute sound");
-      if (!muted) soundContext();
+      musicBtn.setAttribute("aria-pressed", muted ? "false" : "true");
+      musicBtn.setAttribute("aria-label", muted ? "Play music" : "Mute music");
       musicBtn.innerHTML = muted ? muteIcon() : soundIcon();
-      if (audio) audio.setMuted(muted);
-      else if (!muted && body.classList.contains("opened")) startMusic();
+      if (muted) stopMusic();
+      else startMusic();
     });
   }
 
@@ -637,8 +626,84 @@
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 10l5 5M21 10l-5 5"/></svg>';
   }
   if (musicBtn) {
-    musicBtn.setAttribute("aria-pressed", "true");
-    musicBtn.setAttribute("aria-label", "Play sound");
+    musicBtn.setAttribute("aria-pressed", "false");
+    musicBtn.setAttribute("aria-label", "Play music");
     musicBtn.innerHTML = muteIcon();
+  }
+
+  const langToggle = $("langToggle");
+  if (langToggle) {
+    const spanish = {
+      Invite: "Invitación",
+      Details: "Detalles",
+      Court: "Corte",
+      RSVP: "RSVP",
+      "With joy we invite you to celebrate": "Con alegría te invitamos a celebrar",
+      "Until we gather": "Hasta reunirnos",
+      "The particulars": "Los detalles",
+      "Tap a row to expand": "Toca una fila para ver más",
+      Date: "Fecha",
+      Time: "Hora",
+      Location: "Lugar",
+      Dress: "Vestimenta",
+      Reception: "Recepción",
+      Gifts: "Regalos",
+      "Court of honor": "Corte de honor",
+      "Isabella is honored to present her court.": "Isabella se honra en presentar a su corte.",
+      Damas: "Damas",
+      Chambelanes: "Chambelanes",
+      Padrinos: "Padrinos",
+      "Full name": "Nombre completo",
+      "Will you attend?": "¿Asistirás?",
+      "Joyfully accept": "Acepto con alegría",
+      "Regretfully decline": "No podré asistir",
+      Adults: "Adultos",
+      Children: "Niños",
+      "Meal selection": "Selección de platillo",
+      "Dietary notes": "Notas de dieta",
+      "Song request": "Canción",
+      Message: "Mensaje",
+      "Send RSVP": "Enviar RSVP",
+      "Apple Calendar": "Calendario Apple",
+      "Google Calendar": "Calendario Google",
+      "Google Maps": "Google Maps",
+      "Apple Maps": "Apple Maps",
+      "Save the day to your calendar.": "Guarda la fecha en tu calendario.",
+      "Please be seated before Mass begins.": "Por favor tomen asiento antes de que comience la Misa.",
+      "Your presence is the gift. If you wish to give, a card or envelope is welcome.": "Tu presencia es el regalo. Si deseas obsequiar, una tarjeta o un sobre es bienvenido.",
+      "A short ride follows Mass. Dinner and dancing begin at 7:00 PM.": "Después de la Misa hay un breve trayecto. La cena y el baile comienzan a las 7:00 PM.",
+    };
+    const originals = new WeakMap();
+    const apply = (on) => {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach((node) => {
+        const text = node.nodeValue.trim();
+        if (!text) return;
+        if (!originals.has(node)) originals.set(node, node.nodeValue);
+        const source = originals.get(node).trim();
+        if (spanish[source]) {
+          node.nodeValue = on ? originals.get(node).replace(source, spanish[source]) : originals.get(node);
+          return;
+        }
+        if (source.startsWith("RSVP by ")) {
+          node.nodeValue = on ? originals.get(node).replace("RSVP by ", "Confirmar antes del ") : originals.get(node);
+        } else if (source.startsWith("The favor of a reply is requested by ")) {
+          node.nodeValue = on ? originals.get(node).replace("The favor of a reply is requested by ", "Se solicita confirmar antes del ") : originals.get(node);
+        }
+      });
+      document.querySelectorAll("[placeholder]").forEach((el) => {
+        if (!el.dataset.ph) el.dataset.ph = el.getAttribute("placeholder") || "";
+        const source = el.dataset.ph;
+        el.setAttribute("placeholder", on && spanish[source] ? spanish[source] : source);
+      });
+      langToggle.textContent = on ? "English" : "Español";
+      langToggle.setAttribute("aria-pressed", on ? "true" : "false");
+      document.documentElement.lang = on ? "es" : "en";
+    };
+    langToggle.addEventListener("click", () => {
+      apply(langToggle.getAttribute("aria-pressed") !== "true");
+    });
   }
 })();

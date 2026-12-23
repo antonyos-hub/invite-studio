@@ -18,7 +18,7 @@
   --env-pocket: #D49272;
   --env-fold: rgba(255,255,255,.32);
   --liner: #FFF8F4;
-  --liner-pattern: radial-gradient(circle, #F6D5DC 1.2px, transparent 1.4px);
+  --liner-pattern: url("/art/premium/liner-birthday.webp");
   --letter-bg: #FFFcfb;
   --seal-bg: #E2C07A;
   --seal-hi: #F8E7BE;
@@ -42,4 +42,4 @@
 .card { border-radius: 2px; transform: rotate(-0.4deg); }
 #invite .card { transform: rotate(0.5deg); }
 .balloon { width: 78px; }
-.liner, .env-liner { background-size: 14px 14px; }
+.liner, .env-liner { background-size: 160px auto; background-repeat: repeat; }

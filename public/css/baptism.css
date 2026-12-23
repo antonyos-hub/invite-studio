@@ -1,5 +1,5 @@
 :root {
-  --paper-image: url("/stationery/baptism-dusty-paper.webp?v=cotton3");
+  --paper-image: url("/stationery/baptism-dusty-paper.webp?v=cotton5");
   --ink: #24344C;
   --ink-soft: #3E5168;
   --accent: #8A97A6;
@@ -11,7 +11,7 @@
   --script: "Italianno", cursive;
   --label: "Cinzel", serif;
   --liner: #F7FBFE;
-  --liner-pattern: url("/art/premium/paper-fiber.webp");
+  --liner-pattern: url("/art/premium/baptism-toile.webp");
   --btn: #24344C;
   --btn-text: #F8FBFD;
   --input-bg: transparent;
