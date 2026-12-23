@@ -255,6 +255,38 @@ body.nav-notes .page.on .card {
     url("/art/premium/deckled-paper.webp");
 }
 
+/* Guest inner pages: full-size cards, vertically centered. */
+body.opened.nav-notes .page.on,
+body.opened.nav-stack .page.on,
+body.opened.nav-menu .page.on {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100dvh - 118px);
+}
+body.opened.nav-notes .page.on .card,
+body.opened.nav-stack .page.on .card,
+body.opened.nav-menu .page.on .card,
+body.opened.nav-notes .page.on form.rsvp,
+body.opened.nav-stack .page.on form.rsvp,
+body.opened.nav-menu .page.on form.rsvp {
+  width: 100%;
+}
+body.opened.nav-notes .page.on .card,
+body.opened.nav-stack .page.on .card,
+body.opened.nav-menu .page.on .card {
+  min-height: min(68dvh, 560px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+body.opened.nav-menu .tea-menu {
+  padding-right: calc(58px + env(safe-area-inset-right));
+}
+body.opened.nav-menu .page {
+  padding-top: 86px;
+}
+
 @media (min-width: 760px) {
   body.opened.nav-rail .chapter-rail { left: calc(50% - 250px); }
 }
