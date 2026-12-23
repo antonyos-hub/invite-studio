@@ -18,7 +18,7 @@
   --choice-on: #1C1812;
   --tab-bg: #0C0B09;
 }
-body::after { mix-blend-mode: soft-light; opacity: 0.16; }
+body::after { mix-blend-mode: multiply; opacity: 0.1; }
 .card, form.rsvp, .thanks {
   border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   background-color: var(--card);
