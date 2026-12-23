@@ -1,15 +1,16 @@
 import { getInvite, resolveColorway } from "../../../lib/invites.js";
 import { listRsvps } from "../../../lib/rsvp.js";
 import {
+  CLIENT_FAILURE_LIMIT,
+  claimGuestAttempt,
   clearGuestFailures,
   clientHash,
   guestCookieValid,
   guestListSecret,
-  guestLockState,
+  lockGuestClient,
   makeGuestCookie,
   passwordMatches,
   readCookie,
-  recordGuestFailure,
   sameOriginOk,
 } from "../../../lib/guest-auth.js";
 import { renderGuestGate, renderGuestList } from "../../../lib/guest-page.js";
@@ -84,14 +85,15 @@ export async function POST(request, { params }) {
   const hash = clientHash(request, slug);
   const form = new URLSearchParams(raw);
   const password = String(form.get("password") || "");
-  const locked = (await guestLockState(slug, hash)).locked;
-  if (locked && !(await passwordMatches(slug, password))) {
-    return html(renderGuestGate(invite, "Too many attempts. Please wait and try again."), 429);
-  }
-  if (!(await passwordMatches(slug, password))) {
-    const failed = await recordGuestFailure(slug, hash);
-    const message = failed.locked ? "Too many attempts. Please wait and try again." : "That password did not match.";
-    return html(renderGuestGate(invite, message), failed.locked ? 429 : 401);
+  const claim = await claimGuestAttempt(slug, hash);
+  const matches = await passwordMatches(slug, password);
+  if (!claim.allowed) {
+    if (!matches) return html(renderGuestGate(invite, "Too many attempts. Please wait and try again."), 429);
+  } else if (!matches) {
+    const locked = claim.failures >= CLIENT_FAILURE_LIMIT;
+    if (locked) await lockGuestClient(slug, hash);
+    const message = locked ? "Too many attempts. Please wait and try again." : "That password did not match.";
+    return html(renderGuestGate(invite, message), locked ? 429 : 401);
   }
   await clearGuestFailures(slug, hash);
   const cookie = await makeGuestCookie(slug);
