@@ -13,18 +13,19 @@
   ],
   "guestListEnv": "BABY_SHOWER_GUEST_LIST",
   "themeCss": "/css/baby-shower.css",
-  "fonts": "family=Outfit:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Fraunces:ital,opsz,wght@1,9..144,400",
+  "fonts": "family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Fraunces:ital,opsz,wght@1,9..144,400",
   "serif": "\"Source Serif 4\", Georgia, serif",
   "script": "\"Fraunces\", Georgia, serif",
-  "label": "\"Outfit\", sans-serif",
+  "label": "\"Source Serif 4\", Georgia, serif",
   "slug": "baby-shower",
   "group": "baby-shower",
   "groupLabel": "Baby shower",
   "galleryName": "Claire Whitaker",
-  "galleryNote": "Sage cotton, olive wax, a square flap",
+  "galleryNote": "Sage gingham, a honey moon seal, and a note from Claire\u2019s sisters.",
   "type": "modern",
   "layout": "left",
-  "envelope": "square",
+  "envelope": "point",
+  "surfaceImage": "/stationery/baby-shower-surface.webp",
   "title": "Claire's Baby Shower",
   "ogTitle": "Whitaker Baby Shower",
   "ogDesc": "A sage baby shower invitation.",
@@ -43,6 +44,11 @@
   "dateLine": "Sunday, May 9, 2027",
   "artSrc": "/art/painted/olive.webp",
   "sprig": "/art/painted/olive.webp",
+  "accents": [
+    {
+      "src": "/art/painted/olive.webp"
+    }
+  ],
   "startISO": "2027-05-09T18:00:00.000Z",
   "endISO": "2027-05-09T21:00:00.000Z",
   "calendarTitle": "Whitaker Baby Shower",
@@ -76,7 +82,7 @@
       "accent": "#6E826C",
       "page": "#F6F2E9",
       "card": "#FBF8F2",
-      "inkSoft": "#6E826C",
+      "inkSoft": "#3F5344",
       "line": "#6E826C",
       "btn": "#314036",
       "btnText": "#F6F2E9",
@@ -143,5 +149,19 @@
     "ink": "#314036",
     "accent": "#6E826C",
     "page": "#F6F2E9"
-  }
+  },
+  "parentNote": "Claire asked us to keep this small. Come for lunch, stay for the stories, and help us welcome the baby in May.",
+  "registryNote": "Presence is the gift. A registry is listed for those who asked.",
+  "registry": [
+    {
+      "label": "Crate & Kids",
+      "href": "https://www.crateandbarrel.com",
+      "note": "Crib sheets and a small dresser"
+    },
+    {
+      "label": "Bookshop.org",
+      "href": "https://bookshop.org",
+      "note": "Board books for the first shelf"
+    }
+  ]
 }

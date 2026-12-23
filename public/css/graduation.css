@@ -1,0 +1,47 @@
+:root {
+  --paper-image: url("/stationery/graduation-navy-paper.webp?v=cotton3");
+  --ink: #F4EFE4;
+  --ink-soft: #D4AF37;
+  --accent: #D4AF37;
+  --line: #D4AF37;
+  --card: #1C2432;
+  --page: #121820;
+  --page-bg: #121820;
+  --serif: "Libre Baskerville", Georgia, serif;
+  --script: "Libre Baskerville", Georgia, serif;
+  --label: "Oswald", sans-serif;
+  --liner: #243044;
+  --liner-pattern: url("/art/premium/liner-graduation.webp");
+  --btn: #D4AF37;
+  --btn-text: #14110C;
+  --input-bg: transparent;
+  --choice-on: #243044;
+  --tab-bg: #121820;
+}
+.theme-graduation .card {
+  background-color: var(--card);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  outline-offset: -8px;
+  padding: 36px 20px 30px;
+}
+.theme-graduation .invite-name { font-size: clamp(36px, 10vw, 48px); letter-spacing: 0.02em; }
+.theme-graduation .grad-photo {
+  width: min(100%, 280px);
+  margin: 12px auto;
+  padding: 6px;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--card) 78%, #000);
+}
+.theme-graduation .grad-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center 18%;
+}
+.theme-graduation .letter { color: #1C2A40; }
+.theme-graduation .field input,
+.theme-graduation .field select,
+.theme-graduation .field textarea,
+.theme-graduation .choice span { color: var(--ink); }

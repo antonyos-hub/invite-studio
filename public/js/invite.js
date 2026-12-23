@@ -19,8 +19,11 @@
     if (!muted && !audio) startMusic();
     if (cover) cover.style.display = "none";
     window.scrollTo({ top: 0, behavior: "auto" });
-    const invite = $("invite");
-    if (invite) invite.scrollIntoView({ block: "start" });
+    const first = (cfg.pages && cfg.pages[0]) || "invite";
+    const invite = $(first) || $("invite");
+    if (invite && cfg.nav !== "swipe") invite.scrollIntoView({ block: "start" });
+    if (window.__showJourneyPage) window.__showJourneyPage(0);
+    if (window.__revealOpened) window.__revealOpened();
   }
 
   function openInvite() {
@@ -31,18 +34,25 @@
       finishOpen();
       return;
     }
-    body.classList.add("breaking");
+    askTilt();
+    body.classList.add("pressed", "breaking");
+    crackSeal();
     playSealSound();
+    if (navigator.vibrate) navigator.vibrate([12, 36, 18]);
     setTimeout(() => {
       body.classList.add("opening");
       playPaperSound();
-    }, 940);
-    setTimeout(() => body.classList.add("lifting"), 2140);
-    setTimeout(() => body.classList.add("revealing"), 3540);
-    setTimeout(finishOpen, 4300);
+      if (navigator.vibrate) navigator.vibrate(8);
+    }, 980);
+    setTimeout(() => body.classList.add("lifting"), 2360);
+    setTimeout(() => body.classList.add("revealing"), 4680);
+    setTimeout(finishOpen, 6200);
   }
 
   if (env) {
+    env.addEventListener("pointerdown", () => {
+      if (!opened) body.classList.add("pressed");
+    });
     env.addEventListener("click", openInvite);
     env.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
@@ -50,6 +60,145 @@
         openInvite();
       }
     });
+    startTilt(env);
+  }
+
+  function startTilt(wrap) {
+    const setTilt = (x, y) => {
+      wrap.style.setProperty("--tilt-x", x.toFixed(2) + "deg");
+      wrap.style.setProperty("--tilt-y", y.toFixed(2) + "deg");
+      wrap.style.setProperty("--shine-x", (32 + x * 1.4).toFixed(1) + "%");
+      wrap.style.setProperty("--shine-y", (28 + y * 1.6).toFixed(1) + "%");
+    };
+    let gyro = false;
+    window.addEventListener("deviceorientation", (e) => {
+      if (opened || e.gamma == null) return;
+      gyro = true;
+      const x = Math.max(-6, Math.min(6, e.gamma / 8));
+      const y = Math.max(-4, Math.min(4, ((e.beta || 45) - 45) / 14));
+      setTilt(x, y);
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (opened || gyro) return;
+      if (e.pointerType === "touch") return;
+      const x = ((e.clientX / window.innerWidth) - 0.5) * 5;
+      const y = ((e.clientY / window.innerHeight) - 0.5) * -3.5;
+      setTilt(x, y);
+    });
+    wrap.addEventListener("pointerdown", askTilt, { once: true });
+  }
+
+  function askTilt() {
+    const DOE = window.DeviceOrientationEvent;
+    if (DOE && typeof DOE.requestPermission === "function") {
+      DOE.requestPermission().catch(() => {});
+    }
+  }
+
+  function crackSeal() {
+    const seal = document.querySelector(".seal");
+    const img = seal && seal.querySelector("img");
+    const bits = seal && seal.querySelector(".seal-bits");
+    if (!seal || !img || !bits) return;
+    const draw = () => {
+      const w = img.naturalWidth || 320;
+      const h = img.naturalHeight || 320;
+      const cuts = [
+        [[0.04, 0.08], [0.46, 0.0], [0.52, 0.34], [0.38, 0.52], [0.0, 0.42]],
+        [[0.46, 0.0], [0.96, 0.1], [1.0, 0.46], [0.62, 0.4], [0.52, 0.34]],
+        [[0.0, 0.42], [0.38, 0.52], [0.34, 0.78], [0.08, 0.96], [0.0, 0.7]],
+        [[0.62, 0.4], [1.0, 0.46], [0.94, 0.82], [0.66, 0.98], [0.5, 0.7]],
+        [[0.38, 0.52], [0.62, 0.4], [0.5, 0.7], [0.34, 0.78]],
+        [[0.34, 0.78], [0.5, 0.7], [0.66, 0.98], [0.42, 1.0], [0.08, 0.96]],
+      ];
+      const moves = [
+        { x: -22, y: 8, r: -28, rx: 46, ry: -18 },
+        { x: 24, y: 6, r: 26, rx: -42, ry: 16 },
+        { x: -28, y: 22, r: -36, rx: 52, ry: -22 },
+        { x: 30, y: 24, r: 34, rx: -50, ry: 20 },
+        { x: 3, y: 14, r: 14, rx: 58, ry: 8 },
+        { x: -4, y: 28, r: -16, rx: 40, ry: -10 },
+      ];
+      const crack = seal.querySelector(".seal-crack");
+      if (crack) crack.style.opacity = "1";
+      cuts.forEach((poly, i) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        canvas.className = "seal-piece";
+        const ctx = canvas.getContext("2d");
+        ctx.beginPath();
+        poly.forEach(([x, y], n) => {
+          const px = x * w;
+          const py = y * h;
+          if (n === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+        ctx.clip();
+        ctx.drawImage(img, 0, 0, w, h);
+        seal.appendChild(canvas);
+        const move = moves[i];
+        canvas.animate(
+          [
+            { transform: "translate(0, 0) rotate(0deg) rotateX(0deg) rotateY(0deg)", opacity: 1 },
+            { transform: `translate(${move.x * 0.12}px, ${move.y * 0.08}px) rotate(${move.r * 0.12}deg) rotateX(${move.rx * 0.18}deg) rotateY(${move.ry * 0.2}deg)`, opacity: 1, offset: 0.16 },
+            { transform: `translate(${move.x * 0.55}px, ${move.y * 0.7}px) rotate(${move.r * 0.55}deg) rotateX(${move.rx * 0.7}deg) rotateY(${move.ry * 0.7}deg)`, opacity: 1, offset: 0.48 },
+            { transform: `translate(${move.x}px, ${move.y + 18}px) rotate(${move.r}deg) rotateX(${move.rx}deg) rotateY(${move.ry}deg)`, opacity: 1, offset: 0.78 },
+            { transform: `translate(${move.x * 1.05}px, ${move.y + 28}px) rotate(${move.r}deg) rotateX(${move.rx}deg) rotateY(${move.ry}deg)`, opacity: 1 },
+          ],
+          { duration: 1100, delay: 40 + i * 16, easing: "cubic-bezier(.2, .62, .24, 1)", fill: "forwards" }
+        );
+      });
+      img.style.opacity = "0";
+      if (crack) {
+        crack.style.opacity = "1";
+        setTimeout(() => { crack.style.opacity = "0"; }, 180);
+      }
+      const crumbColor = getComputedStyle(img).getPropertyValue("--seal-crumb")
+        || averageSeal(img)
+        || "#8aa0b4";
+      for (let i = 0; i < 14; i += 1) {
+        const crumb = document.createElement("span");
+        crumb.className = "seal-crumb";
+        const size = 1.5 + (i % 4);
+        crumb.style.width = size + "px";
+        crumb.style.height = Math.max(1.5, size - 0.6) + "px";
+        crumb.style.left = 42 + ((i * 5) % 22) + "%";
+        crumb.style.top = 48 + (i % 5) * 4 + "%";
+        crumb.style.background = crumbColor;
+        seal.appendChild(crumb);
+        crumb.animate(
+          [
+            { transform: "translate(0, 0) rotate(0deg)", opacity: 0.95 },
+            { transform: `translate(${(i - 7) * 4}px, ${16 + (i % 5) * 6}px) rotate(${(i - 7) * 18}deg)`, opacity: 0.85 },
+          ],
+          { duration: 900 + i * 24, delay: 80, easing: "cubic-bezier(.25, .5, .3, 1)", fill: "forwards" }
+        );
+      }
+    };
+    if (img.complete) draw();
+    else img.addEventListener("load", draw, { once: true });
+  }
+
+  function averageSeal(img) {
+    try {
+      const c = document.createElement("canvas");
+      c.width = 8;
+      c.height = 8;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(img, 0, 0, 8, 8);
+      const d = ctx.getImageData(2, 2, 4, 4).data;
+      let r = 0, g = 0, b = 0, n = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 40) continue;
+        r += d[i]; g += d[i + 1]; b += d[i + 2]; n += 1;
+      }
+      if (!n) return "";
+      return `rgb(${Math.round(r / n)}, ${Math.round(g / n)}, ${Math.round(b / n)})`;
+    } catch {
+      return "";
+    }
   }
 
   /* ---------- Countdown ---------- */
@@ -154,14 +303,19 @@
       const guestCount = $("guestCount").value;
       const note = $("note").value.trim();
       const attend = form.querySelector("input[name=attend]:checked");
+      const mealEl = $("meal");
+      const meal = mealEl ? mealEl.value : "";
       const fName = $("f-name");
       const fAt = $("f-attend");
+      const fMeal = $("f-meal");
       const formErr = $("formErr");
+      const needsMeal = Boolean(mealEl && attend && attend.value === "yes" && (cfg.meals || []).length);
       fName.classList.toggle("error", !name);
       fAt.classList.toggle("error", !attend);
+      if (fMeal) fMeal.classList.toggle("error", needsMeal && !meal);
       if (formErr) formErr.textContent = "";
-      if (!name || !attend) {
-        (!name ? fName : fAt).scrollIntoView({ behavior: "smooth", block: "center" });
+      if (!name || !attend || (needsMeal && !meal)) {
+        (!name ? fName : !attend ? fAt : fMeal).scrollIntoView({ behavior: "smooth", block: "center" });
         return;
       }
       const submit = form.querySelector("button[type=submit]");
@@ -175,7 +329,7 @@
             name,
             attending: attend.value === "yes",
             guestCount: attend.value === "yes" ? Number(guestCount) : 0,
-            message: note,
+            message: meal ? ("Meal: " + meal + (note ? ". " + note : "")) : note,
           }),
         });
         const data = await res.json().catch(() => ({}));
@@ -204,10 +358,101 @@
     });
   }
 
+  /* ---------- Journey navigation ---------- */
+  const pageIds = cfg.pages || [];
+  const pages = pageIds.map((id) => $(id)).filter(Boolean);
+  let pageIndex = 0;
+
+  function markNav(id) {
+    document.querySelectorAll("[data-tab]").forEach((el) => {
+      el.classList.toggle("on", el.dataset.tab === id);
+    });
+  }
+
+  function showJourneyPage(index) {
+    if (!pages.length) return;
+    pageIndex = Math.max(0, Math.min(pages.length - 1, index));
+    const id = pages[pageIndex].id;
+    const mode = cfg.nav || "tabs";
+    if (mode === "swipe") {
+      const track = document.querySelector(".content.journey");
+      if (track) track.scrollTo({ left: pages[pageIndex].offsetLeft, behavior: "smooth" });
+    } else if (mode === "scroll") {
+      pages[pageIndex].scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      pages.forEach((page, i) => page.classList.toggle("on", i === pageIndex));
+    }
+    const shown = pages[pageIndex];
+    if (shown) shown.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+    markNav(id);
+  }
+  window.__showJourneyPage = showJourneyPage;
+
+  if (pages.length && cfg.nav && cfg.nav !== "tabs" || (pages.length && body.classList.contains("journey"))) {
+    if (cfg.nav !== "scroll" && cfg.nav !== "swipe") showJourneyPage(0);
+    document.querySelectorAll("[data-tab]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        const id = el.dataset.tab;
+        const index = pageIds.indexOf(id);
+        if (index < 0) return;
+        e.preventDefault();
+        showJourneyPage(index);
+      });
+    });
+    document.querySelectorAll("[data-dir]").forEach((btn) => {
+      btn.addEventListener("click", () => showJourneyPage(pageIndex + Number(btn.dataset.dir)));
+    });
+    if (cfg.nav === "swipe") {
+      const track = document.querySelector(".content.journey");
+      if (track) {
+        track.addEventListener("scroll", () => {
+          const width = track.clientWidth || 1;
+          const index = Math.round(track.scrollLeft / width);
+          if (index !== pageIndex && pages[index]) {
+            pageIndex = index;
+            markNav(pages[index].id);
+          }
+        }, { passive: true });
+      }
+    }
+    if (cfg.nav === "stack" || cfg.nav === "notes") {
+      let startX = 0;
+      const stage = document.querySelector(".content.journey");
+      if (stage) {
+        stage.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+        stage.addEventListener("pointerup", (e) => {
+          const dx = e.clientX - startX;
+          if (Math.abs(dx) < 40) {
+            if (cfg.nav === "notes" && e.target.closest(".card") && !e.target.closest("a, button, input, select, textarea, label")) {
+              showJourneyPage(pageIndex + 1);
+            }
+            return;
+          }
+          showJourneyPage(pageIndex + (dx < 0 ? 1 : -1));
+        });
+      }
+    }
+    if (cfg.nav === "scroll") {
+      const bar = document.querySelector(".story-progress i");
+      const onScroll = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+        if (bar) bar.style.width = pct + "%";
+        let current = pages[0];
+        pages.forEach((page) => {
+          if (page.getBoundingClientRect().top < window.innerHeight * 0.4) current = page;
+        });
+        if (current) markNav(current.id);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+  }
+
   /* ---------- Tabs ---------- */
   const tabLinks = [...document.querySelectorAll(".tabs a")];
   const secs = tabLinks.map((a) => $(a.dataset.tab)).filter(Boolean);
-  if (secs.length) {
+  if (secs.length && !body.classList.contains("journey")) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((en) => {
@@ -219,6 +464,8 @@
       { rootMargin: "-45% 0px -50% 0px" }
     );
     secs.forEach((s) => io.observe(s));
+  } else if (secs.length && cfg.nav === "tabs") {
+    showJourneyPage(0);
   }
 
   /* ---------- Reveal on scroll ---------- */
@@ -234,6 +481,18 @@
     { threshold: 0.12 }
   );
   targets.forEach((t) => revealObs.observe(t));
+  window.__revealOpened = () => {
+    targets.forEach((t) => {
+      const rect = t.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < window.innerHeight) t.classList.add("in");
+    });
+    requestAnimationFrame(() => {
+      targets.forEach((t) => {
+        const rect = t.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < window.innerHeight) t.classList.add("in");
+      });
+    });
+  };
 
   /* ---------- Soft paper and wax, muted until the guest asks ---------- */
   let soundCtx = null;
@@ -276,8 +535,9 @@
     const ctx = soundContext();
     if (!ctx) return;
     const now = ctx.currentTime;
-    noiseBurst(ctx, now, 0.09, 0.045, 1800);
-    noiseBurst(ctx, now + 0.07, 0.16, 0.03, 720);
+    noiseBurst(ctx, now, 0.05, 0.05, 2400);
+    noiseBurst(ctx, now + 0.04, 0.08, 0.035, 1400);
+    noiseBurst(ctx, now + 0.09, 0.12, 0.022, 680);
   }
 
   function playPaperSound() {

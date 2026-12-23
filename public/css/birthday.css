@@ -1,21 +1,21 @@
 :root {
-  --paper-image: url("/stationery/birthday-paper.webp");
-  --ink: #4A3A42;
-  --ink-soft: #7A6570;
-  --accent: #C9848E;
-  --line: #F0D5D8;
-  --card: #FFFCFB;
-  --page: #FFF8F6;
+  --paper-image: url("/stationery/first-birthday-terracotta-paper.webp?v=cotton3");
+  --ink: #4A2C22;
+  --ink-soft: #7A4A32;
+  --accent: #C4922A;
+  --line: #E7C9A4;
+  --card: #FFF9F2;
+  --page: #FFF6EC;
   --page-bg:
-    radial-gradient(circle at 12% 8%, #FFE8EE 0, transparent 32%),
-    radial-gradient(circle at 90% 18%, #E7F4FB 0, transparent 28%),
-    #FFF8F6;
-  --serif: "Nunito Sans", sans-serif;
-  --script: "Fraunces", Georgia, serif;
-  --label: "Nunito Sans", sans-serif;
-  --env-body: #F6D5DC;
-  --env-flap: #FBE4E9;
-  --env-pocket: #EFC4CD;
+    radial-gradient(circle at 12% 8%, #F6D7B8 0, transparent 32%),
+    radial-gradient(circle at 90% 18%, #F3E0A8 0, transparent 28%),
+    #FFF6EC;
+  --serif: "Nunito", sans-serif;
+  --script: "Fredoka", sans-serif;
+  --label: "Nunito", sans-serif;
+  --env-body: #E7B39A;
+  --env-flap: #F0C8B0;
+  --env-pocket: #D49272;
   --env-fold: rgba(255,255,255,.32);
   --liner: #FFF8F4;
   --liner-pattern: radial-gradient(circle, #F6D5DC 1.2px, transparent 1.4px);
@@ -23,15 +23,15 @@
   --seal-bg: #E2C07A;
   --seal-hi: #F8E7BE;
   --seal-deep: #C49A4A;
-  --btn: #C9848E;
+  --btn: #C4653A;
   --btn-text: #fff;
-  --input-bg: #FFF8F8;
-  --choice-on: #FBEAEE;
-  --tab-bg: #FFF8F6;
+  --input-bg: #FFF9F2;
+  --choice-on: #F6E4D4;
+  --tab-bg: #FFF6EC;
 }
 .cover-title, .invite-name, .heading-script, .thank-script, .script {
-  font-family: "Fraunces", Georgia, serif;
-  font-style: italic;
+  font-family: "Fredoka", sans-serif;
+  font-style: normal;
 }
 .card { border-radius: 2px; transform: rotate(-0.4deg); }
 #invite .card { transform: rotate(0.5deg); }

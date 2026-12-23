@@ -21,13 +21,13 @@
   "group": "baptism",
   "groupLabel": "Baptism",
   "galleryName": "Elena Rose Navarro",
-  "galleryNote": "Pink toile, dusty-blue cross seal, hydrangea, dove, and painted cross",
+  "galleryNote": "Dusty blue linen, a soft blue bow, and toile, for the morning Elena is blessed.",
   "type": "formal",
   "layout": "left",
   "envelope": "point",
   "title": "Elena's Baptism",
   "ogTitle": "Elena's Baptism",
-  "ogDesc": "A pink toile baptism invitation.",
+  "ogDesc": "A dusty blue baptism invitation.",
   "letter": "Elena",
   "addressee": "The Navarros",
   "stamp": "April",
@@ -77,7 +77,7 @@
   "rsvpBy": "Sunday, March 28, 2027",
   "thanks": "Thank you for standing with us at the font.",
   "sign": "Sofia & Mateo",
-  "defaultColor": "pink",
+  "defaultColor": "dusty",
   "colorways": {
     "pink": {
       "label": "Pink toile",
@@ -87,7 +87,7 @@
       "accent": "#8A5A68",
       "page": "#FBF6F5",
       "card": "#FFFCFB",
-      "inkSoft": "#8A5A68",
+      "inkSoft": "#5C3A46",
       "line": "#8A5A68",
       "btn": "#4A3040",
       "btnText": "#FBF6F5",
@@ -224,5 +224,6 @@
     {
       "src": "/art/premium/baptism-florals.webp"
     }
-  ]
+  ],
+  "receptionNote": "Lunch follows in the Garden Room. Stay as long as you like."
 }

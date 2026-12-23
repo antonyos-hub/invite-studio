@@ -13,22 +13,22 @@
   ],
   "guestListEnv": "WEDDING_GUEST_LIST",
   "themeCss": "/css/wedding.css",
-  "fonts": "family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italianno",
+  "fonts": "family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500",
   "serif": "\"Cormorant Garamond\", Georgia, serif",
-  "script": "\"Italianno\", cursive",
+  "script": "\"Cormorant Garamond\", Georgia, serif",
   "label": "\"Cinzel\", serif",
   "slug": "wedding",
   "group": "wedding",
   "groupLabel": "Wedding",
   "galleryName": "Amelia Hart & Julian Crowe",
-  "galleryNote": "Black cotton, gold laurel seal, ivory garland, and A · J crest",
+  "galleryNote": "Dark marble, gold foil, and an A\u00b7J monogram seal, opened for Amelia and Julian.",
   "type": "quiet",
   "layout": "center",
   "envelope": "point",
   "title": "Amelia & Julian",
   "ogTitle": "Amelia & Julian",
   "ogDesc": "A black-and-gold wedding invitation.",
-  "letter": "A · J",
+  "letter": "A \u00b7 J",
   "addressee": "Amelia Hart",
   "stamp": "October",
   "stampImage": "/stationery/wedding-stamp.webp",
@@ -51,7 +51,7 @@
   "calendarDetails": "Ceremony at 4:30 PM.",
   "location": "The Phoenician, 6000 E Camelback Rd, Scottsdale, AZ 85251",
   "detailsIntro": "Vows on the Camelback Lawn at half past four.",
-  "inviteFoot": "Black tie. The evening runs late.",
+  "inviteFoot": "The evening runs late.",
   "events": [
     {
       "title": "The Ceremony",
@@ -98,10 +98,10 @@
       "paper": "#F3EBDD",
       "seal": "#C6B48A",
       "ink": "#3E3428",
-      "accent": "#8A7760",
+      "accent": "#6B5A42",
       "page": "#FBF7F1",
       "card": "#FFFDF9",
-      "inkSoft": "#8A7760",
+      "inkSoft": "#6B5A42",
       "line": "#8A7760",
       "btn": "#3E3428",
       "btnText": "#FBF7F1",
@@ -137,9 +137,6 @@
       "accents": [
         {
           "src": "/art/premium/wedding-garland-burgundy.webp"
-        },
-        {
-          "src": "/art/premium/wedding-monogram.webp"
         }
       ],
       "artSrc": "/art/premium/wedding-plate-burgundy.webp"
@@ -181,9 +178,57 @@
   "accents": [
     {
       "src": "/art/premium/wedding-garland-green.webp"
+    }
+  ],
+  "story": [
+    {
+      "year": "2019",
+      "title": "A borrowed umbrella",
+      "text": "They met in the rain outside a lecture hall and shared one umbrella all the way to Central."
     },
     {
-      "src": "/art/premium/wedding-monogram.webp"
+      "year": "2023",
+      "title": "The long way home",
+      "text": "Julian asked on the Camelback trail at dusk, with the city lights coming on below them."
+    },
+    {
+      "year": "2027",
+      "title": "The evening itself",
+      "text": "Vows on the lawn, then supper and dancing until the last candle."
     }
+  ],
+  "schedule": [
+    {
+      "time": "4:00 PM",
+      "title": "Guests seated",
+      "note": "Camelback Lawn"
+    },
+    {
+      "time": "4:30 PM",
+      "title": "Ceremony",
+      "note": "Vows at half past four"
+    },
+    {
+      "time": "6:00 PM",
+      "title": "Reception",
+      "note": "Grand Ballroom"
+    },
+    {
+      "time": "7:00 PM",
+      "title": "Supper",
+      "note": "Please choose a plate when you reply"
+    },
+    {
+      "time": "9:00 PM",
+      "title": "Dancing",
+      "note": "The evening runs late"
+    }
+  ],
+  "dress": "Black tie",
+  "dressNote": "Dinner jackets and evening gowns. The lawn is grass, so a lower heel is kinder.",
+  "meals": [
+    "Filet of beef",
+    "Roasted sea bass",
+    "Garden plate"
   ]
 }

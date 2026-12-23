@@ -1,7 +1,7 @@
 :root {
-  --paper-image: url("/stationery/bridal-paper.webp");
+  --paper-image: url("/stationery/bridal-shower-blush-paper.webp?v=cotton3");
   --ink: #5A3C42;
-  --ink-soft: #8A666C;
+  --ink-soft: #5C3E44;
   --accent: #B76E79;
   --line: #E7D0CC;
   --card: #FFF9F7;
@@ -20,13 +20,17 @@
   --seal-bg: #D7B48A;
   --seal-hi: #F3E0C4;
   --seal-deep: #A78458;
-  --btn: #B76E79;
-  --btn-text: #fff;
+  --btn: #C9899A;
+  --btn-text: #FFF9F7;
   --input-bg: transparent;
   --choice-on: #F8EBE8;
   --tab-bg: #FBF6F3;
 }
-.card { border: 0; background: transparent; }
+.card {
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  background: color-mix(in srgb, var(--card) 94%, white);
+  box-shadow: 0 12px 28px rgba(90, 60, 66, 0.08);
+}
 #invite .card { text-align: left; }
 #invite .art-frame { margin-left: auto; margin-right: 0; width: 52%; }
 .garden { width: 150px; }
