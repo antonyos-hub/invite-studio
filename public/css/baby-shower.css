@@ -34,10 +34,15 @@ body { font-weight: 400; }
 }
 .card, form.rsvp, .thanks {
   border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
-  background: color-mix(in srgb, var(--card) 94%, white);
+  background-color: color-mix(in srgb, var(--card) 94%, white);
+  background-image:
+    linear-gradient(rgba(251, 248, 242, 0.88), rgba(251, 248, 242, 0.92)),
+    url("/art/premium/paper-fiber.webp");
+  background-size: cover;
   text-align: left;
   padding-left: 18px;
   box-shadow: 0 12px 28px rgba(49, 64, 54, 0.08);
+  font-family: "Source Serif 4", Georgia, serif;
 }
 .art-frame { margin-left: 0; width: 42%; }
 #cover { align-items: center; text-align: center; }

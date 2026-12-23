@@ -187,7 +187,10 @@ body.nav-notes .stack-nav { display: none; }
 /* Tabs: quinceañera */
 body.journey.nav-tabs .page { display: none; padding-bottom: 124px; }
 body.theme-quinceanera.journey.nav-tabs .page {
-  padding-bottom: calc(176px + env(safe-area-inset-bottom));
+  padding-bottom: calc(248px + env(safe-area-inset-bottom));
+}
+body.theme-quinceanera.journey.nav-tabs #mass .card {
+  margin-bottom: 28px;
 }
 body.opened.theme-baptism.nav-scroll #blessing.page {
   min-height: calc(100dvh - 108px);

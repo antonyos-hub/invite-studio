@@ -2919,7 +2919,7 @@ body.envelope-fold .letter { top: 12%; height: 58%; }
   top: 18px;
   left: 16px;
 }
-.theme-bridal-shower .cover-florals { display: none; }
+.theme-bridal-shower .cover-florals { display: block; }
 .theme-wedding.flagship .wedding-motif,
 .theme-wedding .wedding-motif {
   filter: drop-shadow(0 0 0.4px #f3e6c4) drop-shadow(0 1px 0 #8a6a22);
@@ -3008,7 +3008,7 @@ body.opened.theme-bridal-shower,
 .theme-bridal-shower .card {
   background-color: #fff9f7;
   background-image: none;
-  border: 1px solid #e4c8c4;
+  border: 1px solid #d7b4b0;
   outline: 1px solid #f0ddd8;
   outline-offset: 5px;
   box-shadow: 0 14px 28px rgba(90, 60, 66, 0.12);
@@ -3097,7 +3097,7 @@ body.theme-first-birthday .milestone-list { width: 100%; text-align: left; }
     inset 0 0 0 1px rgba(224, 192, 128, 0.28);
 }
 body.theme-quinceanera.nav-tabs .page {
-  padding-bottom: calc(148px + env(safe-area-inset-bottom));
+  padding-bottom: calc(248px + env(safe-area-inset-bottom));
 }
 body.theme-quinceanera.opened .tabs {
   grid-template-columns: repeat(5, 1fr);
@@ -3110,4 +3110,206 @@ body.theme-graduation .tabs a {
   font-size: 9px;
   letter-spacing: 0.08em;
   padding: 10px 1px;
+}
+
+/* Pass-4: pointed flap, quieter papers, stationery line art. */
+body.flagship .flap,
+body.flagship.envelope-point .flap { height: 58%; }
+body.flagship .flap-a,
+body.flagship.envelope-point .flap-a,
+body.flagship.envelope-fold .flap-a {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+body.flagship .env-front,
+body.flagship.envelope-point .env-front,
+body.flagship.envelope-fold .env-front {
+  height: 62%;
+  clip-path: polygon(0 18%, 50% 0, 100% 18%, 100% 100%, 0 100%);
+  border-radius: 0;
+}
+body.flagship .seal,
+body.flagship.envelope-point .seal,
+body.flagship.envelope-fold .seal { top: 58%; }
+.theme-baptism .cover-florals .corner {
+  width: min(28vw, 108px);
+  opacity: 0.78;
+}
+.theme-baptism .cover-florals .corner-tl { top: 10px; left: -8px; transform: rotate(-16deg); }
+.theme-baptism .cover-florals .corner-br { right: -6px; bottom: 118px; transform: rotate(164deg); }
+.theme-baptism .baptism-cross-line {
+  width: 22px;
+  display: block;
+  margin: 0 auto 10px;
+}
+.theme-first-birthday,
+.theme-first-birthday .card,
+.theme-first-birthday form.rsvp {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+.theme-first-birthday .caps,
+.theme-first-birthday .heading-serif,
+.theme-first-birthday .btn,
+.theme-first-birthday label,
+.theme-first-birthday .lbl {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.14em;
+}
+.theme-first-birthday .milestone-list li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.theme-first-birthday .milestone-mark {
+  width: 32px;
+  height: 32px;
+  margin-top: 2px;
+}
+.theme-quinceanera .opening-line {
+  width: min(78%, 220px);
+  display: block;
+  margin: 0 auto 12px;
+}
+.theme-quinceanera #cover,
+.theme-quinceanera.flagship #cover,
+body.opened.theme-quinceanera {
+  background-image:
+    linear-gradient(rgba(42, 8, 22, 0.94), rgba(28, 6, 16, 0.93)),
+    url("/stationery/quinceanera-surface.webp");
+}
+body.opened.theme-bridal-shower {
+  background-color: #f8f1ee;
+  background-image:
+    linear-gradient(rgba(255, 250, 248, 0.55), rgba(248, 241, 238, 0.62)),
+    repeating-linear-gradient(0deg, rgba(214, 176, 176, 0.1) 0 20px, transparent 20px 40px),
+    repeating-linear-gradient(90deg, rgba(214, 176, 176, 0.1) 0 20px, transparent 20px 40px);
+  background-size: auto, 40px 40px, 40px 40px;
+}
+.theme-bridal-shower .cover-florals .corner { width: min(32vw, 124px); opacity: 0.92; }
+.theme-bridal-shower .floral-frame {
+  position: relative;
+  padding: 36px 22px 30px;
+}
+.theme-bridal-shower .frame-corner {
+  position: absolute;
+  width: 54px;
+  height: 54px;
+  pointer-events: none;
+}
+.theme-bridal-shower .frame-tl { top: 8px; left: 8px; }
+.theme-bridal-shower .frame-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+.theme-bridal-shower .frame-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+.theme-bridal-shower .frame-br { bottom: 8px; right: 8px; transform: scale(-1); }
+.theme-bridal-shower .rsvp-frame { position: relative; }
+body.opened.theme-baby-shower {
+  background-color: #e8eee4;
+  background-image:
+    linear-gradient(rgba(246, 248, 242, 0.78), rgba(232, 238, 226, 0.8)),
+    url("/stationery/baby-shower-surface.webp");
+}
+.theme-baby-shower #cover {
+  background-image:
+    linear-gradient(rgba(246, 248, 242, 0.52), rgba(228, 236, 222, 0.48)),
+    url("/stationery/baby-shower-surface.webp");
+}
+body.opened.theme-baby-shower .card,
+body.opened.theme-baby-shower form.rsvp {
+  background-color: #fbf8f2;
+  background-image:
+    linear-gradient(rgba(251, 248, 242, 0.86), rgba(251, 248, 242, 0.9)),
+    url("/art/premium/paper-fiber.webp");
+  background-size: cover;
+  font-family: "Source Serif 4", Georgia, serif;
+  letter-spacing: 0.01em;
+}
+.theme-baby-shower .invite-name,
+.theme-baby-shower .script {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+}
+.theme-wedding.flagship #cover,
+body.opened.theme-wedding {
+  background-color: #161310;
+  background-image:
+    linear-gradient(rgba(18, 16, 14, 0.9), rgba(14, 12, 11, 0.88)),
+    url("/art/premium/paper-fiber.webp"),
+    var(--cover-surface, url("/stationery/wedding-surface.webp"));
+  background-blend-mode: multiply, overlay, luminosity;
+  background-size: cover, 140px 140px, cover;
+}
+body.opened.theme-wedding .card,
+body.opened.theme-wedding form.rsvp {
+  background-color: #161310;
+  background-image:
+    linear-gradient(rgba(22, 19, 16, 0.9), rgba(18, 16, 14, 0.92)),
+    url("/art/premium/paper-fiber.webp");
+  background-size: cover;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow:
+    inset 0 0 0 1px rgba(243, 230, 196, 0.08),
+    0 0 0 7px rgba(20, 18, 16, 0.55),
+    0 16px 28px rgba(0, 0, 0, 0.28);
+}
+.theme-graduation .illustrated-portrait img {
+  background: #f4efe4;
+}
+.theme-graduation .program-line {
+  width: min(70%, 180px);
+  display: block;
+  margin: 0 auto 10px;
+}
+.theme-graduation .page .btn,
+.theme-graduation .page .btn.ghost {
+  background: transparent;
+  color: #f4efe4;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  box-shadow: none;
+  letter-spacing: 0.08em;
+}
+.theme-graduation .countdown-quiet { opacity: 0.9; }
+
+/* Pass-4 follow-up: matte wedding paper, calmer checks, readable portrait. */
+.theme-wedding.flagship .env-back,
+.theme-wedding.flagship .env-front,
+.theme-wedding.flagship .flap-face,
+.theme-wedding.flagship svg.flap-face,
+.theme-wedding.flagship svg.flap-under {
+  filter: contrast(0.58) saturate(0.22) brightness(0.94) !important;
+}
+.theme-wedding.flagship .env-front,
+.theme-wedding.flagship .flap-face {
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.2);
+}
+.theme-wedding.flagship #cover,
+body.opened.theme-wedding {
+  background-color: #141210;
+  background-image:
+    linear-gradient(rgba(16, 14, 12, 0.88), rgba(12, 11, 10, 0.9)),
+    url("/art/premium/paper-fiber.webp"),
+    url("/stationery/wedding-surface.webp");
+  background-blend-mode: multiply, soft-light, luminosity;
+  background-size: cover, 150px 150px, cover;
+}
+.theme-bridal-shower #cover,
+.theme-bridal-shower.flagship #cover {
+  background-color: #f8f1ee;
+  background-image:
+    linear-gradient(rgba(255, 250, 248, 0.74), rgba(248, 240, 236, 0.7)),
+    url("/stationery/bridal-shower-surface.webp");
+  background-size: cover;
+}
+.theme-baby-shower #cover,
+.theme-baby-shower.flagship #cover {
+  background-image:
+    linear-gradient(rgba(246, 248, 242, 0.7), rgba(232, 238, 226, 0.66)),
+    url("/stationery/baby-shower-surface.webp");
+}
+body.opened.theme-baby-shower {
+  background-image:
+    linear-gradient(rgba(246, 248, 242, 0.88), rgba(232, 238, 226, 0.9)),
+    url("/stationery/baby-shower-surface.webp");
+}
+.theme-graduation .illustrated-portrait img {
+  background: #f4efe4;
+  filter: none;
 }

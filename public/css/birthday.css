@@ -10,9 +10,9 @@
     radial-gradient(circle at 12% 8%, #F6D7B8 0, transparent 32%),
     radial-gradient(circle at 90% 18%, #F3E0A8 0, transparent 28%),
     #FFF6EC;
-  --serif: "Nunito", sans-serif;
-  --script: "Fredoka", sans-serif;
-  --label: "Nunito", sans-serif;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Italianno", cursive;
+  --label: "Cormorant Garamond", Georgia, serif;
   --env-body: #E7B39A;
   --env-flap: #F0C8B0;
   --env-pocket: #D49272;
