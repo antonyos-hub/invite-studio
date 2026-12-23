@@ -30,8 +30,14 @@
   --tab-bg: #FFF6EC;
 }
 .cover-title, .invite-name, .heading-script, .thank-script, .script {
-  font-family: "Fredoka", sans-serif;
+  font-family: "Italianno", cursive;
   font-style: normal;
+  font-weight: 400;
+}
+.theme-first-birthday.flagship .cover-title .nm {
+  font-family: "Italianno", cursive;
+  font-size: clamp(64px, 18vw, 92px);
+  line-height: 0.86;
 }
 .card { border-radius: 2px; transform: rotate(-0.4deg); }
 #invite .card { transform: rotate(0.5deg); }

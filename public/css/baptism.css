@@ -11,7 +11,7 @@
   --script: "Italianno", cursive;
   --label: "Cinzel", serif;
   --liner: #F7FBFE;
-  --liner-pattern: url("/art/premium/baptism-toile.webp");
+  --liner-pattern: url("/art/premium/paper-fiber.webp");
   --btn: #24344C;
   --btn-text: #F8FBFD;
   --input-bg: transparent;
@@ -24,8 +24,7 @@
   outline-offset: 6px;
   background-color: var(--card);
   background-image:
-    linear-gradient(color-mix(in srgb, var(--card) 78%, transparent), color-mix(in srgb, var(--card) 84%, transparent)),
-    url("/stationery/flagship-card.webp");
+    linear-gradient(180deg, #ffffff, #f7fafc);
   background-size: cover;
   padding: 42px 22px 36px;
   box-shadow: 0 10px 24px rgba(36, 52, 76, 0.08);
