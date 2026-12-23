@@ -1,7 +1,7 @@
 :root {
-  --paper-image: url("/stationery/baby-shower-paper.webp");
+  --paper-image: url("/stationery/baby-shower-sage-paper.webp?v=cotton3");
   --ink: #314036;
-  --ink-soft: #6A776C;
+  --ink-soft: #3E4C42;
   --accent: #7C8F78;
   --line: #D9E0D4;
   --card: #FBF8F2;
@@ -9,7 +9,7 @@
   --page-bg: linear-gradient(180deg, #F8F5EE, #F3EEE4);
   --serif: "Source Serif 4", Georgia, serif;
   --script: "Fraunces", Georgia, serif;
-  --label: "Outfit", sans-serif;
+  --label: "Source Serif 4", Georgia, serif;
   --env-body: #E4EBDD;
   --env-flap: #EEF3E8;
   --env-pocket: #D5DFCE;
@@ -32,7 +32,13 @@ body { font-weight: 400; }
   font-style: italic;
   font-weight: 400;
 }
-.card, form.rsvp, .thanks { border: 0; background: transparent; text-align: left; padding-left: 4px; }
+.card, form.rsvp, .thanks {
+  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  background: color-mix(in srgb, var(--card) 94%, white);
+  text-align: left;
+  padding-left: 18px;
+  box-shadow: 0 12px 28px rgba(49, 64, 54, 0.08);
+}
 .art-frame { margin-left: 0; width: 42%; }
 #cover { align-items: center; text-align: center; }
 .olive { width: 92px; }

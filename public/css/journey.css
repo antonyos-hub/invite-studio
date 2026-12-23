@@ -1,0 +1,259 @@
+/* Distinct guest journeys. Envelope mechanics stay in invite.css. */
+
+body.journey .tabs { display: none; }
+body.journey.opened .content { display: block; }
+body.journey .demo-banner { display: none; }
+body.journey .page { min-height: calc(100dvh - 88px); }
+body.journey .page .card,
+body.journey .page form.rsvp,
+body.journey .page .rsvp-head { text-align: left; }
+
+.journey-hint {
+  margin: 0;
+  text-align: center;
+  font-family: var(--label);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.monogram-mark {
+  margin: 8px 0 4px;
+  font-family: var(--label);
+  letter-spacing: 0.28em;
+  font-size: 28px;
+  color: var(--accent);
+}
+.story-bit { margin: 18px 0 0; }
+.story-bit h3 { font-family: var(--serif); font-size: 22px; font-weight: 500; }
+.story-bit p { color: var(--ink-soft); }
+.schedule-list { list-style: none; margin-top: 18px; }
+.schedule-list li {
+  display: grid;
+  gap: 2px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.schedule-list span { font-family: var(--label); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.schedule-list em { font-style: italic; color: var(--ink-soft); }
+.dress-line {
+  margin: 10px 0 6px;
+  font-family: var(--label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.court-list, .honor-list, .milestone-list, .registry-list { list-style: none; margin-top: 12px; }
+.court-list li, .honor-list li, .milestone-list li, .registry-list li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.court-list span, .milestone-list span, .registry-list span { display: block; color: var(--ink-soft); }
+.registry-list a { color: var(--ink); }
+.parent-note { margin: 14px 0; font-size: 18px; }
+
+.photo-reveal {
+  margin: 0;
+  min-height: calc(100dvh - 120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #f6e4d4;
+}
+.photo-reveal img {
+  width: 100%;
+  height: min(68dvh, 520px);
+  object-fit: cover;
+  object-position: center 18%;
+}
+.photo-reveal figcaption { padding: 18px 22px 28px; text-align: center; }
+
+/* Scroll story: baptism */
+body.nav-scroll .content.journey { padding-bottom: 128px; }
+body.opened.nav-scroll .blessing-tabs { display: grid; }
+body.nav-scroll .journey-hint { display: none; }
+body.nav-scroll .page { padding-top: 36px; }
+body.opened.nav-scroll .story-progress {
+  display: block;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  z-index: 30;
+  background: color-mix(in srgb, var(--line) 50%, transparent);
+}
+body.nav-scroll .story-progress { display: none; }
+body.nav-scroll .story-progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+}
+body.opened.nav-scroll .journey-hint {
+  position: fixed;
+  left: 0; right: 0; bottom: calc(10px + env(safe-area-inset-bottom));
+  z-index: 20;
+}
+
+/* Swipe pages: wedding */
+body.opened.nav-swipe .content.journey {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  height: 100dvh;
+  padding-bottom: 0;
+  -webkit-overflow-scrolling: touch;
+}
+body.nav-swipe .page {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100dvh;
+  overflow-y: auto;
+  scroll-snap-align: start;
+  padding: 36px 22px 108px;
+}
+body.nav-swipe .phone { padding-bottom: 0; overflow: hidden; }
+body.opened.nav-swipe .swipe-nav {
+  display: grid;
+  grid-template-columns: 64px 1fr 64px;
+  align-items: center;
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  margin: 0 auto;
+  max-width: 430px;
+  z-index: 20;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: var(--tab-bg);
+  border-top: 1px solid var(--line);
+}
+body.nav-swipe .swipe-nav { display: none; }
+.swipe-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--label);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  min-height: 44px;
+}
+.swipe-dots { display: flex; justify-content: center; gap: 8px; }
+.swipe-dots button {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: transparent;
+  padding: 0;
+}
+.swipe-dots button.on { background: var(--accent); }
+
+/* Card stack: first birthday */
+body.opened.nav-stack .content.journey,
+body.opened.nav-notes .content.journey {
+  position: relative;
+  min-height: 100dvh;
+  padding-bottom: 132px;
+}
+body.nav-stack .page,
+body.nav-notes .page {
+  display: none;
+  padding: 28px 18px 24px;
+}
+body.nav-stack .page.on,
+body.nav-notes .page.on { display: block; }
+body.nav-stack .page.on .card,
+body.nav-notes .page.on .card {
+  transform: rotate(-0.6deg);
+  box-shadow: 0 18px 30px rgba(74, 42, 28, 0.16);
+}
+body.opened.nav-stack .stack-nav,
+body.opened.nav-notes .stack-nav {
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  align-items: center;
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  margin: 0 auto;
+  max-width: 430px;
+  z-index: 20;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  background: var(--tab-bg);
+  border-top: 1px solid var(--line);
+}
+body.nav-stack .stack-nav,
+body.nav-notes .stack-nav { display: none; }
+
+/* Tabs: quinceañera */
+body.journey.nav-tabs .page { display: none; padding-bottom: 124px; }
+body.journey.nav-tabs .page.on { display: block; }
+body.opened.nav-tabs .tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Chapter rail: graduation */
+body.nav-rail .page { display: none; padding-left: 64px; padding-bottom: 96px; }
+body.nav-rail .card-mark { display: none; }
+body.nav-rail .page.on { display: block; }
+body.opened.nav-rail .chapter-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: fixed;
+  top: 72px;
+  left: max(8px, calc(50% - 215px));
+  z-index: 20;
+}
+body.nav-rail .chapter-rail { display: none; }
+.chapter-rail a {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-family: var(--label);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 8px 4px;
+  border-left: 1px solid var(--line);
+}
+.chapter-rail a.on { color: var(--accent); border-left-color: var(--accent); }
+
+/* Tea menu: bridal shower */
+body.nav-menu .page { display: none; padding-top: 78px; padding-bottom: 112px; }
+body.nav-menu .page.on { display: block; }
+body.opened.nav-menu .tea-menu {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  margin: 0 auto;
+  max-width: 430px;
+  z-index: 20;
+  background: var(--tab-bg);
+  border-bottom: 1px solid var(--line);
+  padding: calc(8px + env(safe-area-inset-top)) 6px 8px;
+}
+body.nav-menu .tea-menu { display: none; }
+.tea-menu a {
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-family: var(--label);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 2px;
+}
+.tea-menu a.on { color: var(--ink); border-bottom: 1px solid var(--accent); }
+
+body.nav-notes .page.on .card {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--card) 78%, transparent), color-mix(in srgb, var(--card) 86%, transparent)),
+    url("/art/premium/deckled-paper.webp");
+}
+
+@media (min-width: 760px) {
+  body.opened.nav-rail .chapter-rail { left: calc(50% - 250px); }
+}

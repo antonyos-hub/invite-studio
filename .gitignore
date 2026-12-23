@@ -9,3 +9,5 @@ public/wedding/
 public/bridal-shower/
 public/quinceanera/
 artifacts/
+scripts/__pycache__/
+public/art/premium/*-check.jpg

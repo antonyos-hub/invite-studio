@@ -1,5 +1,5 @@
 :root {
-  --paper-image: url("/stationery/wedding-noir-paper.webp");
+  --paper-image: url("/stationery/wedding-noir-paper.webp?v=cotton3");
   --ink: #F3E6C4;
   --ink-soft: #CDB98A;
   --accent: #D4AF37;
@@ -8,10 +8,10 @@
   --page: #0C0B09;
   --page-bg: #0C0B09;
   --serif: "Cormorant Garamond", Georgia, serif;
-  --script: "Italianno", cursive;
+  --script: "Cormorant Garamond", Georgia, serif;
   --label: "Cinzel", serif;
   --liner: #1C1812;
-  --liner-pattern: repeating-linear-gradient(45deg, #1C1812 0 10px, #241F16 10px 11px);
+  --liner-pattern: url("/art/premium/liner-wedding.webp");
   --btn: #D4AF37;
   --btn-text: #14110C;
   --input-bg: transparent;
@@ -34,7 +34,9 @@ body::after { mix-blend-mode: soft-light; opacity: 0.16; }
   outline-offset: -10px;
 }
 #invite .art-frame { width: 78%; max-width: 280px; }
-#invite .invite-name { letter-spacing: 0.04em; font-size: clamp(40px, 11vw, 54px); }
+#invite .invite-name { letter-spacing: 0.02em; font-size: clamp(32px, 8.6vw, 46px); }
+.theme-wedding .invite-name span,
+body.theme-wedding .invite-name span { white-space: normal; }
 #blessing .card { padding-top: 48px; padding-bottom: 44px; }
 .letter { color: #2A2418; }
 .field input, .field select, .field textarea, .choice span { color: var(--ink); }

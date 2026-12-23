@@ -13,41 +13,41 @@
   ],
   "guestListEnv": "QUINCEANERA_GUEST_LIST",
   "themeCss": "/css/quince.css",
-  "fonts": "family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script",
-  "serif": "\"Cormorant Garamond\", Georgia, serif",
-  "script": "\"Pinyon Script\", cursive",
-  "label": "\"Cinzel\", serif",
+  "fonts": "family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400",
+  "serif": "\"Libre Baskerville\", Georgia, serif",
+  "script": "\"Great Vibes\", cursive",
+  "label": "\"Playfair Display\", serif",
   "slug": "quinceanera",
   "group": "quinceanera",
-  "groupLabel": "Quinceañera",
+  "groupLabel": "Quincea\u00f1era",
   "galleryName": "Isabella Marisol Vega",
-  "galleryNote": "Pink and gold, rose-gold tiara seal, crest, and roses",
+  "galleryNote": "Deep fuchsia damask and a gold tiara, for Isabella\u2019s fifteenth year.",
   "type": "romantic",
   "layout": "center",
-  "envelope": "ribbon",
-  "title": "Isabella's Quinceañera",
-  "ogTitle": "Isabella's Quinceañera",
-  "ogDesc": "A pink and gold quinceañera invitation.",
+  "envelope": "point",
+  "title": "Isabella's Quincea\u00f1era",
+  "ogTitle": "Isabella's Quincea\u00f1era",
+  "ogDesc": "A fuchsia and gold quincea\u00f1era invitation.",
   "letter": "Isabella",
   "addressee": "Isabella Vega",
   "stamp": "September",
   "stampImage": "/stationery/quinceanera-stamp.webp",
   "surfaceImage": "/stationery/quinceanera-surface.webp",
   "monogram": "I",
-  "hosts": "Marisol and Andrés Vega",
+  "hosts": "Marisol and Andr\u00e9s Vega",
   "formal": "With joy we invite you to celebrate",
   "name": "Isabella Marisol Vega",
   "nameLines": [
     "Isabella Marisol",
     "Vega"
   ],
-  "kicker": "Quinceañera",
+  "kicker": "Quincea\u00f1era",
   "dateLine": "Saturday, September 18, 2027",
   "artSrc": "/art/premium/quince-plate.webp",
   "welcomeSign": true,
   "startISO": "2027-09-19T00:00:00.000Z",
   "endISO": "2027-09-19T05:00:00.000Z",
-  "calendarTitle": "Isabella Vega Quinceañera",
+  "calendarTitle": "Isabella Vega Quincea\u00f1era",
   "calendarDetails": "Mass at 5, reception at 7.",
   "location": "St. Mary's Basilica, 231 N 3rd St, Phoenix, AZ 85004",
   "detailsIntro": "Mass at five. Dinner and dancing follow.",
@@ -76,8 +76,8 @@
   "cite": "Proverbs 31:25",
   "rsvpBy": "Saturday, August 28, 2027",
   "thanks": "Thank you for blessing Isabella on this day.",
-  "sign": "Marisol & Andrés",
-  "defaultColor": "pink",
+  "sign": "Marisol & Andr\u00e9s",
+  "defaultColor": "fuchsia",
   "colorways": {
     "pink": {
       "label": "Pink and gold",
@@ -226,12 +226,26 @@
       "btn": "#2A2010",
       "btnText": "#FBF6EC",
       "liner": "#F6EBD2"
+    },
+    "fuchsia": {
+      "label": "Fuchsia and gold",
+      "paper": "#8A1848",
+      "seal": "#C2185B",
+      "ink": "#F8E8D8",
+      "accent": "#E0C080",
+      "page": "#3A0A22",
+      "card": "#4A102C",
+      "inkSoft": "#E0C080",
+      "line": "#E0C080",
+      "btn": "#E0C080",
+      "btnText": "#3A0A22",
+      "liner": "#6B1038"
     }
   },
   "colors": {
-    "ink": "#5A3040",
-    "accent": "#A86B62",
-    "page": "#FBF3F0"
+    "ink": "#F8E8D8",
+    "accent": "#E0C080",
+    "page": "#3A0A22"
   },
   "accents": [
     {
@@ -239,6 +253,34 @@
     },
     {
       "src": "/art/premium/quince-roses-pink.webp"
+    }
+  ],
+  "dress": "Formal attire",
+  "court": [
+    "Camila Vega",
+    "Lucia Herrera",
+    "Sofia Marin",
+    "Elena Ruiz",
+    "Mateo Alvarez",
+    "Diego Santos",
+    "Andres Pena"
+  ],
+  "padrinos": [
+    {
+      "gift": "Tiara",
+      "names": "Rosa and Luis Vega"
+    },
+    {
+      "gift": "Bouquet",
+      "names": "Carmen Herrera"
+    },
+    {
+      "gift": "Last doll",
+      "names": "Elena and Marco Ruiz"
+    },
+    {
+      "gift": "Shoes",
+      "names": "Patricia and James Cole"
     }
   ]
 }

@@ -13,15 +13,15 @@
   ],
   "guestListEnv": "FIRST_BIRTHDAY_GUEST_LIST",
   "themeCss": "/css/birthday.css",
-  "fonts": "family=Outfit:wght@400;500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Fraunces:ital,opsz,wght@1,9..144,400",
-  "serif": "\"Source Serif 4\", Georgia, serif",
-  "script": "\"Fraunces\", Georgia, serif",
-  "label": "\"Outfit\", sans-serif",
+  "fonts": "family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600&family=Fraunces:ital,opsz,wght@1,9..144,400",
+  "serif": "\"Nunito\", sans-serif",
+  "script": "\"Fredoka\", sans-serif",
+  "label": "\"Nunito\", sans-serif",
   "slug": "first-birthday",
   "group": "first-birthday",
   "groupLabel": "First birthday",
   "galleryName": "Milo James Harper",
-  "galleryNote": "Painted balloons and a soft wax seal",
+  "galleryNote": "Terracotta paper, mustard balloons, and Milo\u2019s first portrait.",
   "type": "modern",
   "layout": "center",
   "envelope": "point",
@@ -39,9 +39,22 @@
     "Milo James",
     "Harper"
   ],
-  "kicker": "First Birthday",
+  "kicker": "Turns One",
+  "coverMark": "ONE",
   "dateLine": "Saturday, June 12, 2027",
-  "artSrc": "/art/painted/balloons.webp",
+  "artSrc": "/art/premium/birthday-cake.svg",
+  "surfaceImage": "/stationery/first-birthday-surface.webp",
+  "accents": [
+    {
+      "src": "/art/premium/birthday-balloons.svg"
+    },
+    {
+      "src": "/art/premium/birthday-one.svg"
+    },
+    {
+      "src": "/art/premium/birthday-cake.svg"
+    }
+  ],
   "startISO": "2027-06-12T23:00:00.000Z",
   "endISO": "2027-06-13T02:00:00.000Z",
   "calendarTitle": "Milo Turns One",
@@ -65,7 +78,7 @@
   "rsvpBy": "Saturday, May 29, 2027",
   "thanks": "Thank you for celebrating his first year.",
   "sign": "Anne & James",
-  "defaultColor": "rose",
+  "defaultColor": "terracotta",
   "colorways": {
     "rose": {
       "label": "Rose",
@@ -75,7 +88,7 @@
       "accent": "#C9848E",
       "page": "#FFF8F6",
       "card": "#FFFCFB",
-      "inkSoft": "#C9848E",
+      "inkSoft": "#5C4650",
       "line": "#C9848E",
       "btn": "#4A3A42",
       "btnText": "#FFF8F6",
@@ -89,7 +102,7 @@
       "accent": "#6E93A8",
       "page": "#F5FAFC",
       "card": "#FBFEFF",
-      "inkSoft": "#6E93A8",
+      "inkSoft": "#3E5564",
       "line": "#6E93A8",
       "btn": "#2C4250",
       "btnText": "#F5FAFC",
@@ -103,7 +116,7 @@
       "accent": "#A88840",
       "page": "#FFF9EE",
       "card": "#FFFDF8",
-      "inkSoft": "#A88840",
+      "inkSoft": "#5C4A2C",
       "line": "#A88840",
       "btn": "#4A3E28",
       "btnText": "#FFF9EE",
@@ -117,7 +130,7 @@
       "accent": "#6E826C",
       "page": "#F6F8F3",
       "card": "#FBFCF9",
-      "inkSoft": "#6E826C",
+      "inkSoft": "#3E5244",
       "line": "#6E826C",
       "btn": "#314036",
       "btnText": "#F6F8F3",
@@ -131,16 +144,50 @@
       "accent": "#8A7A9C",
       "page": "#F8F5FB",
       "card": "#FDFBFE",
-      "inkSoft": "#8A7A9C",
+      "inkSoft": "#4E4460",
       "line": "#8A7A9C",
       "btn": "#3E3450",
       "btnText": "#F8F5FB",
       "liner": "#FDFBFE"
+    },
+    "terracotta": {
+      "label": "Terracotta",
+      "paper": "#E7B39A",
+      "seal": "#C4653A",
+      "ink": "#4A2C22",
+      "accent": "#C4922A",
+      "page": "#FFF6EC",
+      "card": "#FFF9F2",
+      "inkSoft": "#7A4A32",
+      "line": "#C4922A",
+      "btn": "#C4653A",
+      "btnText": "#FFF6EC",
+      "liner": "#F6E4D4"
     }
   },
   "colors": {
-    "ink": "#4A3A42",
-    "accent": "#C9848E",
-    "page": "#FFF8F6"
-  }
+    "ink": "#4A2C22",
+    "accent": "#C4922A",
+    "page": "#FFF6EC"
+  },
+  "photoSrc": "/art/premium/birthday-portrait.webp",
+  "photoAlt": "A painted portrait of Milo",
+  "milestones": [
+    {
+      "title": "First word",
+      "text": "More, said to the dog and the cake."
+    },
+    {
+      "title": "First steps",
+      "text": "Four of them, then a very proud sit."
+    },
+    {
+      "title": "Favorite song",
+      "text": "The one with the clapping, every night."
+    },
+    {
+      "title": "Best trick",
+      "text": "Hiding spoons in the plant."
+    }
+  ]
 }

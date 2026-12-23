@@ -12,23 +12,32 @@
     523.25
   ],
   "guestListEnv": "GRADUATION_GUEST_LIST",
-  "themeCss": "/css/theme.css",
-  "fonts": "family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italianno",
-  "serif": "\"Cormorant Garamond\", Georgia, serif",
-  "script": "\"Italianno\", cursive",
-  "label": "\"Cinzel\", serif",
+  "themeCss": "/css/graduation.css",
+  "fonts": "family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500",
+  "serif": "\"Libre Baskerville\", Georgia, serif",
+  "script": "\"Libre Baskerville\", Georgia, serif",
+  "label": "\"Oswald\", sans-serif",
   "type": "quiet",
   "layout": "left",
-  "envelope": "square",
+  "envelope": "point",
   "events": [
     {
-      "title": "The Gathering",
+      "title": "The Ceremony",
       "when": "Friday, May 21, 2027",
       "time": "Six in the evening",
       "venue": "Desert Financial Arena",
       "room": "Main Floor",
       "addr": "600 E Veterans Way, Tempe, AZ 85281",
       "maps": "600 E Veterans Way, Tempe, AZ 85281"
+    },
+    {
+      "title": "The Party",
+      "when": "Friday, May 21, 2027",
+      "time": "Half past eight",
+      "venue": "The Ellis House",
+      "room": "Garden",
+      "addr": "1842 E Palmcroft Dr, Tempe, AZ 85282",
+      "maps": "1842 E Palmcroft Dr Tempe AZ"
     }
   ],
   "verse": "Whatever you do, work at it with all your heart.",
@@ -42,7 +51,7 @@
   "group": "graduation",
   "groupLabel": "Graduation",
   "galleryName": "Jonah Ellis, Class of 2027",
-  "galleryNote": "Navy cotton, gold cap seal, mortarboard, diploma, and Class of 2027",
+  "galleryNote": "Navy cotton and a gold cap, for Jonah\u2019s commencement evening.",
   "title": "Jonah's Graduation",
   "ogTitle": "Jonah Ellis, Class of 2027",
   "ogDesc": "A graduation invitation.",
@@ -61,7 +70,7 @@
   ],
   "kicker": "Class of 2027",
   "dateLine": "Friday, May 21, 2027",
-  "artSrc": "/art/premium/graduation-plate.webp",
+  "artSrc": "/art/photo/graduation-diploma.webp",
   "photoSrc": "/art/photo/graduation-portrait.webp",
   "photoAlt": "Jonah Ellis in cap and gown",
   "classYear": "2027",
@@ -176,8 +185,14 @@
       "src": "/art/premium/graduation-cap.webp"
     },
     {
-      "src": "/art/premium/graduation-diploma.webp"
+      "src": "/art/photo/graduation-diploma.webp"
     }
   ],
-  "coverMarkImage": "/art/premium/graduation-class-gold.webp"
+  "coverMarkImage": "/art/premium/graduation-class-gold.webp",
+  "achievements": [
+    "Summa cum laude, Barrett Honors",
+    "Captain, ASU rowing",
+    "Thesis on desert water"
+  ],
+  "partyNote": "Supper and cake at the house after the recessional. Come as you are."
 }
