@@ -22,12 +22,12 @@
   border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   outline: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   outline-offset: 6px;
-  background-color: var(--card);
-  background-image:
-    linear-gradient(180deg, #ffffff, #f7fafc);
-  background-size: cover;
+  background-color: #fffefb;
+  background-image: none;
   padding: 42px 22px 36px;
-  box-shadow: 0 10px 24px rgba(36, 52, 76, 0.08);
+  box-shadow:
+    0 16px 30px rgba(36, 52, 76, 0.12),
+    0 1px 0 rgba(255, 255, 255, 0.85) inset;
 }
 #invite .card { text-align: left; padding-left: 18px; }
 #invite .art-frame { margin-left: 0; width: 78%; max-width: 280px; }

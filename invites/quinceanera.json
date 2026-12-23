@@ -256,11 +256,13 @@
     }
   ],
   "dress": "Formal attire",
-  "court": [
+  "damas": [
     "Camila Vega",
     "Lucia Herrera",
     "Sofia Marin",
-    "Elena Ruiz",
+    "Elena Ruiz"
+  ],
+  "chambelanes": [
     "Mateo Alvarez",
     "Diego Santos",
     "Andres Pena"
