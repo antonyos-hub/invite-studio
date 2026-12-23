@@ -21,18 +21,18 @@
   "group": "wedding",
   "groupLabel": "Wedding",
   "galleryName": "Amelia Hart & Julian Crowe",
-  "galleryNote": "Black cotton, gold rings seal, rose and wedding bands",
+  "galleryNote": "Black cotton, gold laurel seal, ivory garland, and A · J crest",
   "type": "quiet",
   "layout": "center",
   "envelope": "point",
   "title": "Amelia & Julian",
   "ogTitle": "Amelia & Julian",
   "ogDesc": "A black-and-gold wedding invitation.",
-  "letter": "A \u00b7 J",
+  "letter": "A · J",
   "addressee": "Amelia Hart",
   "stamp": "October",
-  "stampImage": "/stationery/wedding-stamp.png",
-  "surfaceImage": "/stationery/wedding-surface.jpg",
+  "stampImage": "/stationery/wedding-stamp.webp",
+  "surfaceImage": "/stationery/wedding-surface.webp",
   "monogram": "A",
   "hosts": "Hart & Crowe",
   "formal": "Together with their families",
@@ -43,7 +43,7 @@
   ],
   "kicker": "Black Tie Celebration",
   "dateLine": "Saturday, October 16, 2027",
-  "artSrc": "/art/photo/wedding-plate.png",
+  "artSrc": "/art/premium/wedding-plate.webp",
   "welcomeSign": true,
   "startISO": "2027-10-16T23:30:00.000Z",
   "endISO": "2027-10-17T05:00:00.000Z",
@@ -94,7 +94,7 @@
       "liner": "#1C1812"
     },
     "ivory": {
-      "label": "Ivory",
+      "label": "Ivory monogram",
       "paper": "#F3EBDD",
       "seal": "#C6B48A",
       "ink": "#3E3428",
@@ -108,7 +108,7 @@
       "liner": "#FFFDF9"
     },
     "navy": {
-      "label": "Navy",
+      "label": "Midnight navy",
       "paper": "#1C2838",
       "seal": "#C6B48A",
       "ink": "#F4EFE4",
@@ -122,7 +122,7 @@
       "liner": "#243044"
     },
     "burgundy": {
-      "label": "Burgundy",
+      "label": "Burgundy and gold",
       "paper": "#4A1C24",
       "seal": "#C6A24A",
       "ink": "#F6E6D4",
@@ -133,7 +133,30 @@
       "line": "#D4AF77",
       "btn": "#D4AF77",
       "btnText": "#14110C",
-      "liner": "#3A1C22"
+      "liner": "#3A1C22",
+      "accents": [
+        {
+          "src": "/art/premium/wedding-garland-burgundy.webp"
+        },
+        {
+          "src": "/art/premium/wedding-monogram.webp"
+        }
+      ],
+      "artSrc": "/art/premium/wedding-plate-burgundy.webp"
+    },
+    "olive": {
+      "label": "Olive",
+      "paper": "#3E4630",
+      "seal": "#C6A24A",
+      "ink": "#F4EFE4",
+      "accent": "#D4C48A",
+      "page": "#161810",
+      "card": "#22261C",
+      "inkSoft": "#D4C48A",
+      "line": "#D4C48A",
+      "btn": "#D4C48A",
+      "btnText": "#14110C",
+      "liner": "#2C3224"
     },
     "champagne": {
       "label": "Champagne",
@@ -157,10 +180,10 @@
   },
   "accents": [
     {
-      "src": "/art/photo/wedding-rose.png"
+      "src": "/art/premium/wedding-garland-green.webp"
     },
     {
-      "src": "/art/photo/wedding-rings.png"
+      "src": "/art/premium/wedding-monogram.webp"
     }
   ]
 }

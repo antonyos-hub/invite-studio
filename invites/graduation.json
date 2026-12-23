@@ -42,15 +42,15 @@
   "group": "graduation",
   "groupLabel": "Graduation",
   "galleryName": "Jonah Ellis, Class of 2027",
-  "galleryNote": "Navy cotton, gold 2027 seal, cap, tassel, and diploma",
+  "galleryNote": "Navy cotton, gold cap seal, mortarboard, diploma, and Class of 2027",
   "title": "Jonah's Graduation",
   "ogTitle": "Jonah Ellis, Class of 2027",
   "ogDesc": "A graduation invitation.",
   "letter": "Jonah",
   "addressee": "Jonah Ellis",
   "stamp": "May",
-  "stampImage": "/stationery/graduation-stamp.png",
-  "surfaceImage": "/stationery/graduation-surface.jpg",
+  "stampImage": "/stationery/graduation-stamp.webp",
+  "surfaceImage": "/stationery/graduation-surface.webp",
   "monogram": "J",
   "hosts": "The Ellis family",
   "formal": "Please join us to celebrate the graduation of",
@@ -61,8 +61,8 @@
   ],
   "kicker": "Class of 2027",
   "dateLine": "Friday, May 21, 2027",
-  "artSrc": "/art/photo/graduation-plate.png",
-  "photoSrc": "/art/photo/graduation-portrait.jpg",
+  "artSrc": "/art/premium/graduation-plate.webp",
+  "photoSrc": "/art/photo/graduation-portrait.webp",
   "photoAlt": "Jonah Ellis in cap and gown",
   "classYear": "2027",
   "welcomeSign": true,
@@ -117,21 +117,23 @@
       "line": "#E0C080",
       "btn": "#E0C080",
       "btnText": "#14110C",
-      "liner": "#3A1C22"
+      "liner": "#3A1C22",
+      "coverMarkImage": "/art/premium/graduation-class-gold.webp"
     },
     "crimson": {
       "label": "Crimson",
-      "paper": "#5A1E28",
+      "paper": "#8C1D2C",
       "seal": "#C6A24A",
       "ink": "#F8E8E4",
       "accent": "#E0C080",
-      "page": "#1A0C10",
-      "card": "#2A1418",
+      "page": "#1C0A0E",
+      "card": "#2C1218",
       "inkSoft": "#E0C080",
       "line": "#E0C080",
       "btn": "#E0C080",
       "btnText": "#14110C",
-      "liner": "#3A1C22"
+      "liner": "#4A1820",
+      "coverMarkImage": "/art/premium/graduation-class-gold.webp"
     },
     "forest": {
       "label": "Forest",
@@ -159,7 +161,8 @@
       "line": "#2E5470",
       "btn": "#1E3A4C",
       "btnText": "#F4F9FC",
-      "liner": "#E7F2F8"
+      "liner": "#E7F2F8",
+      "coverMarkImage": "/art/premium/graduation-class-burgundy.webp"
     }
   },
   "colors": {
@@ -170,10 +173,11 @@
   "coverMark": "Class of 2027",
   "accents": [
     {
-      "src": "/art/photo/graduation-cap.png"
+      "src": "/art/premium/graduation-cap.webp"
     },
     {
-      "src": "/art/photo/graduation-diploma.png"
+      "src": "/art/premium/graduation-diploma.webp"
     }
-  ]
+  ],
+  "coverMarkImage": "/art/premium/graduation-class-gold.webp"
 }

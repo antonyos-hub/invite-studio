@@ -66,7 +66,7 @@ section > * { position: relative; z-index: 1; }
   position: relative;
   overflow: hidden;
   background-color: #cbbba4;
-  background-image: var(--cover-surface, url("/stationery/table.jpg"));
+  background-image: var(--cover-surface, url("/stationery/table.webp"));
   background-size: cover;
   background-position: 46% 42%;
 }
@@ -193,7 +193,7 @@ body.breaking .env-liner { opacity: 1; }
   top: 16%;
   height: 58%;
   background-color: #f7f3ea;
-  background-image: url("/stationery/card.jpg");
+  background-image: url("/stationery/card.webp");
   background-size: cover;
   box-shadow: 0 1px 0 rgba(255,255,255,.7) inset;
   z-index: 1;
@@ -213,7 +213,7 @@ body.breaking .env-liner { opacity: 1; }
 .theme-wedding .letter,
 .theme-graduation .letter,
 .theme-quinceanera .letter {
-  background-image: url("/stationery/flagship-card.jpg");
+  background-image: url("/stationery/flagship-card.webp");
 }
 
 .letter small {
@@ -359,6 +359,14 @@ body.breaking .env-liner { opacity: 1; }
   color: var(--accent);
   pointer-events: none;
 }
+.cover-mark-image {
+  left: 8%;
+  right: 36%;
+  width: auto;
+  height: 18px;
+  object-fit: contain;
+  object-position: left center;
+}
 
 .stamp {
   position: absolute;
@@ -397,19 +405,23 @@ body.breaking .env-liner { opacity: 1; }
   pointer-events: none;
   filter: drop-shadow(0 3px 3px rgba(20, 14, 8, 0.28));
 }
-.theme-baptism .accent-0 { left: 6%; top: 26%; width: 74px; transform: rotate(-8deg); }
-.theme-baptism .accent-1 { left: 24%; top: 46%; width: 58px; transform: rotate(6deg); }
+.theme-baptism .accent-0 { left: 2%; top: 14%; width: 108px; transform: rotate(-8deg); }
+.theme-baptism .accent-1 { right: 18%; left: auto; top: 8%; width: 92px; transform: rotate(6deg); }
 .theme-baptism .addressee { bottom: 8%; }
-.theme-baptism .accent-2 { right: 18%; top: 30%; width: 42px; transform: rotate(8deg); }
-.theme-wedding .accent-0 { left: 6%; top: 24%; width: 52px; transform: rotate(-16deg); }
-.theme-wedding .accent-1 { left: 8%; top: 52%; width: 58px; transform: rotate(-6deg); }
-.theme-graduation .accent-0 { left: 8%; top: 8%; width: 128px; transform: rotate(16deg); z-index: 7; }
-.theme-graduation .accent-1 { right: 7%; left: auto; top: 64%; width: 92px; transform: rotate(-16deg); }
-.theme-graduation .envelope.square .seal { top: 46%; left: 58%; }
-.theme-graduation .cover-mark { bottom: 24%; right: 42%; }
+.theme-baptism .accent-2 { left: 6%; top: 56%; width: 48px; transform: rotate(-6deg); }
+.theme-baptism .accent-3 { right: 4%; left: auto; bottom: 14%; width: 96px; transform: rotate(-8deg); }
+.theme-wedding .accent-0 { left: 3%; top: 12%; width: 118px; transform: rotate(-12deg); }
+.theme-wedding .accent-1 { right: 7%; left: auto; top: 34%; width: 92px; transform: rotate(2deg); filter: drop-shadow(0 1px 1px rgba(0,0,0,.45)) brightness(1.28) contrast(1.12); }
+.theme-wedding.color-ivory .accent-1,
+.theme-wedding.color-champagne .accent-1 { filter: drop-shadow(0 2px 2px rgba(40, 30, 16, 0.22)); }
+.theme-graduation .accent-0 { left: 3%; top: 8%; width: 128px; transform: rotate(-6deg); z-index: 7; }
+.theme-graduation .accent-1 { right: 3%; left: auto; top: 68%; width: 100px; transform: rotate(-14deg); }
+.theme-graduation .envelope.square .seal { top: 42%; left: 52%; }
+.theme-graduation .cover-mark { bottom: 28%; right: 36%; left: 8%; height: 16px; }
 .theme-graduation .addressee { bottom: 9%; }
-.theme-quinceanera .accent-0 { left: 8%; top: 22%; width: 112px; transform: rotate(-8deg); }
-.theme-quinceanera .accent-1 { left: 8%; top: 50%; width: 64px; transform: rotate(8deg); }
+.theme-quinceanera .accent-0 { left: 3%; top: 5%; width: 78px; transform: rotate(-4deg); }
+.theme-quinceanera .accent-1 { left: 2%; top: 46%; width: 68px; transform: rotate(4deg); }
+.theme-quinceanera .addressee { left: 26%; right: 28%; bottom: 11%; }
 
 .env-belly, .env-ribbon { display: none; pointer-events: none; }
 .envelope.band .env-belly {
@@ -460,13 +472,13 @@ body.breaking .env-liner { opacity: 1; }
 }
 .colorways a.on { border-bottom-color: #5c5146; color: #3c342c; }
 .theme-wedding .colorways a,
-.theme-wedding .open-hint,
+.theme-wedding .open-hint { color: #f0e2c4; }
 .theme-quinceanera .colorways a,
-.theme-quinceanera .open-hint { color: #f0e2c4; }
+.theme-quinceanera .open-hint { color: #5A3040; }
 .theme-graduation .colorways a,
 .theme-graduation .open-hint { color: #1C2A40; }
-.theme-wedding .colorways a.on,
-.theme-quinceanera .colorways a.on { border-bottom-color: #f0e2c4; color: #fff6e4; }
+.theme-wedding .colorways a.on { border-bottom-color: #f0e2c4; color: #fff6e4; }
+.theme-quinceanera .colorways a.on { border-bottom-color: #5A3040; color: #5A3040; }
 .theme-graduation .colorways a.on { border-bottom-color: #1C2A40; color: #1C2A40; }
 .theme-baptism .colorways a,
 .theme-baptism .open-hint { color: #24344c; }
@@ -644,7 +656,87 @@ body.opened #cover { display: none; }
   background: transparent;
 }
 .art-frame img, .art-frame svg { width: 100%; height: auto; }
+.art-frame img[src$="holly.webp"],
 .art-frame img[src$="holly.png"] { mix-blend-mode: multiply; }
+
+.theme-baptism .card,
+.theme-wedding .card,
+.theme-graduation .card,
+.theme-quinceanera .card {
+  position: relative;
+  overflow: visible;
+}
+.theme-baptism .card::before,
+.theme-wedding .card::before,
+.theme-graduation .card::before,
+.theme-quinceanera .card::before,
+.theme-baptism .card::after,
+.theme-wedding .card::after,
+.theme-graduation .card::after,
+.theme-quinceanera .card::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 3;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.theme-baptism .card::before,
+.theme-wedding .card::before,
+.theme-graduation .card::before,
+.theme-quinceanera .card::before {
+  top: -7px;
+  background-image: url("/art/premium/deckled-top.webp");
+}
+.theme-baptism .card::after,
+.theme-wedding .card::after,
+.theme-graduation .card::after,
+.theme-quinceanera .card::after {
+  bottom: -7px;
+  background-image: url("/art/premium/deckled-bottom.webp");
+}
+.theme-baptism #invite .card,
+.theme-wedding #invite .card,
+.theme-graduation #invite .card,
+.theme-quinceanera #invite .card {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--card) 72%, transparent), color-mix(in srgb, var(--card) 78%, transparent)),
+    url("/art/premium/vellum.webp"),
+    url("/stationery/flagship-card.webp");
+  background-size: cover, 140% auto, cover;
+  background-position: center, center, center;
+}
+.theme-graduation .art-frame,
+.theme-wedding .art-frame {
+  background: #F6F0E4;
+  padding: 10px 8px 8px;
+  box-shadow: inset 0 0 0 1px rgba(90, 70, 30, 0.18);
+}
+.theme-wedding .art-frame { margin-left: auto; margin-right: auto; }
+.theme-baptism.color-blue #cover,
+.theme-baptism.color-pink #cover {
+  background-size: 280px auto;
+  background-repeat: repeat;
+}
+.theme-baptism.color-blue #cover {
+  background-image: linear-gradient(rgba(244, 247, 250, 0.28), rgba(244, 247, 250, 0.28)), url("/art/premium/baptism-toile.webp");
+}
+.theme-baptism.color-pink #cover {
+  background-image: linear-gradient(rgba(251, 246, 245, 0.22), rgba(251, 246, 245, 0.22)), url("/art/premium/baptism-toile-pink.webp");
+}
+.theme-baptism.color-blue .env-liner,
+.theme-baptism.color-blue .flap-liner {
+  background-image: url("/art/premium/baptism-toile.webp");
+  background-size: 160px auto;
+}
+.theme-baptism.color-pink .env-liner,
+.theme-baptism.color-pink .flap-liner {
+  background-image: url("/art/premium/baptism-toile-pink.webp");
+  background-size: 160px auto;
+}
 
 .heading-script { font-family: var(--script); font-size: clamp(42px, 12vw, 58px); line-height: 1; font-weight: 400; }
 .heading-serif {

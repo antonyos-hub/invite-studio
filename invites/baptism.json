@@ -21,18 +21,18 @@
   "group": "baptism",
   "groupLabel": "Baptism",
   "galleryName": "Elena Rose Navarro",
-  "galleryNote": "Dusty blue cotton, silver cross seal, hydrangea and rosary",
+  "galleryNote": "Pink toile, dusty-blue cross seal, hydrangea, dove, and painted cross",
   "type": "formal",
   "layout": "left",
   "envelope": "point",
   "title": "Elena's Baptism",
   "ogTitle": "Elena's Baptism",
-  "ogDesc": "A dusty-blue baptism invitation.",
+  "ogDesc": "A pink toile baptism invitation.",
   "letter": "Elena",
   "addressee": "The Navarros",
   "stamp": "April",
-  "stampImage": "/stationery/baptism-stamp.png",
-  "surfaceImage": "/stationery/baptism-surface.jpg",
+  "stampImage": "/stationery/baptism-stamp.webp",
+  "surfaceImage": "/stationery/baptism-surface.webp",
   "monogram": "E",
   "hosts": "Sofia & Mateo Navarro",
   "formal": "With grateful hearts,",
@@ -43,7 +43,7 @@
   ],
   "kicker": "Holy Baptism",
   "dateLine": "Saturday, April 17, 2027",
-  "artSrc": "/art/photo/baptism-plate.png",
+  "artSrc": "/art/premium/baptism-plate.webp",
   "welcomeSign": true,
   "startISO": "2027-04-17T18:00:00.000Z",
   "endISO": "2027-04-17T21:00:00.000Z",
@@ -77,8 +77,64 @@
   "rsvpBy": "Sunday, March 28, 2027",
   "thanks": "Thank you for standing with us at the font.",
   "sign": "Sofia & Mateo",
-  "defaultColor": "dusty",
+  "defaultColor": "pink",
   "colorways": {
+    "pink": {
+      "label": "Pink toile",
+      "paper": "#E7C8C4",
+      "seal": "#C5CED6",
+      "ink": "#4A3040",
+      "accent": "#8A5A68",
+      "page": "#FBF6F5",
+      "card": "#FFFCFB",
+      "inkSoft": "#8A5A68",
+      "line": "#8A5A68",
+      "btn": "#4A3040",
+      "btnText": "#FBF6F5",
+      "liner": "#FFF8F7",
+      "accents": [
+        {
+          "src": "/art/premium/baptism-hydrangea.webp"
+        },
+        {
+          "src": "/art/premium/baptism-dove.webp"
+        },
+        {
+          "src": "/art/premium/baptism-cross.webp"
+        },
+        {
+          "src": "/art/premium/baptism-florals.webp"
+        }
+      ]
+    },
+    "blue": {
+      "label": "Blue toile",
+      "paper": "#B7CDE0",
+      "seal": "#C5CED6",
+      "ink": "#24344C",
+      "accent": "#5E7388",
+      "page": "#F4F7FA",
+      "card": "#FBFCFD",
+      "inkSoft": "#5E7388",
+      "line": "#5E7388",
+      "btn": "#24344C",
+      "btnText": "#F4F7FA",
+      "liner": "#F7FBFE",
+      "accents": [
+        {
+          "src": "/art/premium/baptism-hydrangea.webp"
+        },
+        {
+          "src": "/art/premium/baptism-dove.webp"
+        },
+        {
+          "src": "/art/premium/baptism-cross.webp"
+        },
+        {
+          "src": "/art/premium/baptism-florals.webp"
+        }
+      ]
+    },
     "dusty": {
       "label": "Dusty blue",
       "paper": "#A8BCCB",
@@ -157,13 +213,16 @@
   },
   "accents": [
     {
-      "src": "/art/photo/baptism-sprig.png"
+      "src": "/art/premium/baptism-hydrangea.webp"
     },
     {
-      "src": "/art/photo/baptism-rosary.png"
+      "src": "/art/premium/baptism-dove.webp"
     },
     {
-      "src": "/art/photo/baptism-dove.png"
+      "src": "/art/premium/baptism-cross.webp"
+    },
+    {
+      "src": "/art/premium/baptism-florals.webp"
     }
   ]
 }

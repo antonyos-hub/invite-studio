@@ -1,5 +1,5 @@
 :root {
-  --paper-image: url("/stationery/wedding-noir-paper.jpg");
+  --paper-image: url("/stationery/wedding-noir-paper.webp");
   --ink: #F3E6C4;
   --ink-soft: #CDB98A;
   --accent: #D4AF37;
@@ -24,7 +24,7 @@ body::after { mix-blend-mode: soft-light; opacity: 0.16; }
   background-color: var(--card);
   background-image:
     linear-gradient(color-mix(in srgb, var(--card) 88%, transparent), color-mix(in srgb, var(--card) 92%, transparent)),
-    url("/stationery/flagship-card.jpg");
+    url("/stationery/flagship-card.webp");
   background-size: cover;
 }
 #invite .card {

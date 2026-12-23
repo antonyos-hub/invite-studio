@@ -1,5 +1,5 @@
 :root {
-  --paper-image: url("/stationery/quinceanera-burgundy-paper.jpg");
+  --paper-image: url("/stationery/quinceanera-pink-paper.webp");
   --ink: #F6E6D8;
   --ink-soft: #E4C4B0;
   --accent: #D4AF77;
@@ -25,7 +25,7 @@
   background-color: var(--card);
   background-image:
     linear-gradient(color-mix(in srgb, var(--card) 82%, transparent), color-mix(in srgb, var(--card) 88%, transparent)),
-    url("/stationery/flagship-card.jpg");
+    url("/stationery/flagship-card.webp");
   background-size: cover;
   padding: 44px 20px 38px;
 }
@@ -33,4 +33,12 @@
 #invite .invite-name { font-size: clamp(46px, 12vw, 62px); }
 #invite .art-frame { width: 78%; max-width: 280px; }
 .letter { color: #3A2418; }
+.color-pink .letter,
+.color-rose .letter,
+.color-ivory .letter,
+.color-gold .letter { color: #5A3040; }
+.color-pink .addressee,
+.color-rose .addressee,
+.color-ivory .addressee,
+.color-gold .addressee { color: #5A3040; }
 .field input, .field select, .field textarea, .choice span { color: var(--ink); }

@@ -19,35 +19,35 @@
   "label": "\"Cinzel\", serif",
   "slug": "quinceanera",
   "group": "quinceanera",
-  "groupLabel": "Quincea\u00f1era",
+  "groupLabel": "Quinceañera",
   "galleryName": "Isabella Marisol Vega",
-  "galleryNote": "Burgundy cotton, gold 15 seal, tiara and rose",
+  "galleryNote": "Pink and gold, rose-gold tiara seal, crest, and roses",
   "type": "romantic",
   "layout": "center",
   "envelope": "ribbon",
-  "title": "Isabella's Quincea\u00f1era",
-  "ogTitle": "Isabella's Quincea\u00f1era",
-  "ogDesc": "A rose-gold quincea\u00f1era invitation.",
+  "title": "Isabella's Quinceañera",
+  "ogTitle": "Isabella's Quinceañera",
+  "ogDesc": "A pink and gold quinceañera invitation.",
   "letter": "Isabella",
   "addressee": "Isabella Vega",
   "stamp": "September",
-  "stampImage": "/stationery/quinceanera-stamp.png",
-  "surfaceImage": "/stationery/quinceanera-surface.jpg",
+  "stampImage": "/stationery/quinceanera-stamp.webp",
+  "surfaceImage": "/stationery/quinceanera-surface.webp",
   "monogram": "I",
-  "hosts": "Marisol and Andr\u00e9s Vega",
+  "hosts": "Marisol and Andrés Vega",
   "formal": "With joy we invite you to celebrate",
   "name": "Isabella Marisol Vega",
   "nameLines": [
     "Isabella Marisol",
     "Vega"
   ],
-  "kicker": "Quincea\u00f1era",
+  "kicker": "Quinceañera",
   "dateLine": "Saturday, September 18, 2027",
-  "artSrc": "/art/photo/quinceanera-plate.png",
+  "artSrc": "/art/premium/quince-plate.webp",
   "welcomeSign": true,
   "startISO": "2027-09-19T00:00:00.000Z",
   "endISO": "2027-09-19T05:00:00.000Z",
-  "calendarTitle": "Isabella Vega Quincea\u00f1era",
+  "calendarTitle": "Isabella Vega Quinceañera",
   "calendarDetails": "Mass at 5, reception at 7.",
   "location": "St. Mary's Basilica, 231 N 3rd St, Phoenix, AZ 85004",
   "detailsIntro": "Mass at five. Dinner and dancing follow.",
@@ -76,11 +76,25 @@
   "cite": "Proverbs 31:25",
   "rsvpBy": "Saturday, August 28, 2027",
   "thanks": "Thank you for blessing Isabella on this day.",
-  "sign": "Marisol & Andr\u00e9s",
-  "defaultColor": "burgundy",
+  "sign": "Marisol & Andrés",
+  "defaultColor": "pink",
   "colorways": {
+    "pink": {
+      "label": "Pink and gold",
+      "paper": "#E7B7C4",
+      "seal": "#C6A24A",
+      "ink": "#5A3040",
+      "accent": "#A86B62",
+      "page": "#FBF3F0",
+      "card": "#FFF9F7",
+      "inkSoft": "#8A5460",
+      "line": "#A86B62",
+      "btn": "#5A3040",
+      "btnText": "#FBF3F0",
+      "liner": "#FFF8F6"
+    },
     "burgundy": {
-      "label": "Burgundy",
+      "label": "Burgundy and gold",
       "paper": "#5A2430",
       "seal": "#C6A24A",
       "ink": "#F6E6D8",
@@ -91,7 +105,16 @@
       "line": "#D4AF77",
       "btn": "#D4AF77",
       "btnText": "#14110C",
-      "liner": "#3A1C22"
+      "liner": "#3A1C22",
+      "accents": [
+        {
+          "src": "/art/premium/quince-crest.webp"
+        },
+        {
+          "src": "/art/premium/quince-roses-emerald.webp"
+        }
+      ],
+      "artSrc": "/art/premium/quince-plate-emerald.webp"
     },
     "rose": {
       "label": "Rose",
@@ -133,7 +156,62 @@
       "line": "#D4B48A",
       "btn": "#D4B48A",
       "btnText": "#14110C",
-      "liner": "#2C2430"
+      "liner": "#2C2430",
+      "accents": [
+        {
+          "src": "/art/premium/quince-crest.webp"
+        },
+        {
+          "src": "/art/premium/quince-roses-emerald.webp"
+        }
+      ],
+      "artSrc": "/art/premium/quince-plate-emerald.webp"
+    },
+    "emerald": {
+      "label": "Emerald and gold",
+      "paper": "#1C3A30",
+      "seal": "#C6A24A",
+      "ink": "#F4EFE4",
+      "accent": "#D4AF77",
+      "page": "#101814",
+      "card": "#1A2820",
+      "inkSoft": "#D4AF77",
+      "line": "#D4AF77",
+      "btn": "#D4AF77",
+      "btnText": "#14110C",
+      "liner": "#24382C",
+      "accents": [
+        {
+          "src": "/art/premium/quince-crest.webp"
+        },
+        {
+          "src": "/art/premium/quince-roses-emerald.webp"
+        }
+      ],
+      "artSrc": "/art/premium/quince-plate-emerald.webp"
+    },
+    "navy": {
+      "label": "Navy and gold",
+      "paper": "#1C2838",
+      "seal": "#C6A24A",
+      "ink": "#F4EFE4",
+      "accent": "#D4AF77",
+      "page": "#121820",
+      "card": "#1C2432",
+      "inkSoft": "#D4AF77",
+      "line": "#D4AF77",
+      "btn": "#D4AF77",
+      "btnText": "#14110C",
+      "liner": "#243044",
+      "accents": [
+        {
+          "src": "/art/premium/quince-crest.webp"
+        },
+        {
+          "src": "/art/premium/quince-roses-emerald.webp"
+        }
+      ],
+      "artSrc": "/art/premium/quince-plate-emerald.webp"
     },
     "gold": {
       "label": "Gold",
@@ -151,16 +229,16 @@
     }
   },
   "colors": {
-    "ink": "#F6E6D8",
-    "accent": "#D4AF77",
-    "page": "#1A0E12"
+    "ink": "#5A3040",
+    "accent": "#A86B62",
+    "page": "#FBF3F0"
   },
   "accents": [
     {
-      "src": "/art/photo/quinceanera-tiara.png"
+      "src": "/art/premium/quince-crest.webp"
     },
     {
-      "src": "/art/photo/quinceanera-rose.png"
+      "src": "/art/premium/quince-roses-pink.webp"
     }
   ]
 }

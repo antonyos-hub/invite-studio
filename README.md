@@ -12,7 +12,7 @@ Open `/{slug}?color=sage` or use the color names under the envelope. The default
 
 1. Copy one file in `invites/` and set `slug` to the new file name.
 2. Edit the names, dates, venues, colorways, and wording.
-3. Set `guestListEnv` to the environment variable that holds the host password. The original six demos use their own secrets. Newer demos fall back to `HOST_GUEST_LIST`.
+3. Set `guestListEnv` to the environment variable that holds that invitation's own host password. A guest list without its own secret stays locked.
 4. Open `/{slug}` and `/{slug}/guests`.
 
-Demo RSVPs are stored for the day, then cleared. Guest-list password attempts lock for 15 minutes after five failures.
+Demo RSVPs are stored for the day, then cleared. Guest-list password attempts lock for 15 minutes after five failures. Rate limits use a platform-set client address. A visitor-supplied `X-Forwarded-For` header is ignored.
