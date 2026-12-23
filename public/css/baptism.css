@@ -1,0 +1,38 @@
+:root {
+  --ink: #24344C;
+  --ink-soft: #5C6D82;
+  --accent: #7D93A8;
+  --line: #D5DDE4;
+  --card: #FBFCFD;
+  --page: #F4F7FA;
+  --page-bg:
+    linear-gradient(180deg, rgba(255,255,255,.4), transparent 28%),
+    repeating-linear-gradient(90deg, #F7FAFC 0 18px, #E7EEF4 18px 19px);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Italianno", cursive;
+  --label: "Cinzel", serif;
+  --env-body: #C5D4E2;
+  --env-flap: #D5E1EB;
+  --env-pocket: #B7C8D8;
+  --env-fold: rgba(255,255,255,.28);
+  --liner: #F7FBFE;
+  --liner-pattern: repeating-linear-gradient(135deg, #E7F0F7 0 8px, #F7FBFE 8px 16px);
+  --letter-bg: #FFFdfb;
+  --seal-bg: #C5CED6;
+  --seal-hi: #F4F7F9;
+  --seal-deep: #9AA6B0;
+  --btn: #6E879C;
+  --btn-text: #F8FBFD;
+  --input-bg: transparent;
+  --choice-on: #EAF1F6;
+  --tab-bg: #F7FAFC;
+}
+.card { border: 0; background: transparent; padding-left: 8px; padding-right: 8px; }
+#invite .card { text-align: left; }
+#invite .art-frame { margin-left: 4%; width: 64%; }
+#invite .invite-name { font-size: clamp(54px, 15vw, 78px); }
+.hydrangea { width: 168px; }
+#details .card, #blessing .card, form.rsvp, .thanks {
+  background: #FBFCFD;
+  border: 1px solid #E1E8EE;
+}

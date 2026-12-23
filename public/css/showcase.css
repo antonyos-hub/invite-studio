@@ -1,0 +1,90 @@
+:root {
+  --ink: #2C261F;
+  --soft: #6F6458;
+  --paper: #F7F2EA;
+  --line: #E4D8C8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--ink);
+  background: #F3EEE6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.wrap { width: min(1080px, calc(100% - 36px)); margin: 0 auto; }
+.hero { padding: 64px 0 28px; max-width: 640px; }
+.eyebrow {
+  font-family: "Italiana", serif;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: #8A7358;
+}
+.hero h1 {
+  font-family: "Italiana", serif;
+  font-weight: 400;
+  font-size: clamp(42px, 7vw, 72px);
+  line-height: 0.98;
+  margin-top: 12px;
+}
+.hero p {
+  margin-top: 16px;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--soft);
+  max-width: 34em;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  padding: 12px 0 56px;
+}
+.piece {
+  display: block;
+  min-height: 250px;
+  padding: 28px 26px 26px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.mini-env { display: none; }
+.piece .kicker {
+  display: block;
+  font-family: "Italiana", serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-size: 12px;
+  margin-bottom: 18px;
+}
+.piece strong {
+  display: block;
+  font-family: "Italiana", serif;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.05;
+}
+.piece em {
+  display: block;
+  margin-top: 10px;
+  font-style: italic;
+  color: var(--soft);
+  font-size: 18px;
+}
+.baptism { background: #F4F7FA; color: #24344C; }
+.shower { background: #F6F2E9; color: #314036; }
+.birthday { background: #FFF8F6; color: #4A3A42; }
+.wedding { background: #12100C; color: #F3E6C4; border-color: #6E5A2C; }
+.wedding em, .wedding .kicker { color: #CDB98A; }
+.bridal { background: #FBF6F3; color: #5A3C42; }
+.quince { background: #FBF3F0; color: #6A3E48; }
+.foot { padding: 0 0 48px; color: var(--soft); font-style: italic; }
+@media (min-width: 760px) {
+  .gallery { grid-template-columns: 1fr 1fr; gap: 22px; }
+  .piece { min-height: 240px; }
+}
+@media (min-width: 1040px) {
+  .gallery { grid-template-columns: 1fr 1fr 1fr; }
+}

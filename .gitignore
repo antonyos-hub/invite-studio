@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.pglite/
+.DS_Store
+public/baptism/
+public/baby-shower/
+public/first-birthday/
+public/wedding/
+public/bridal-shower/
+public/quinceanera/

@@ -1,0 +1,39 @@
+:root {
+  --ink: #314036;
+  --ink-soft: #6A776C;
+  --accent: #7C8F78;
+  --line: #D9E0D4;
+  --card: #FBF8F2;
+  --page: #F6F2E9;
+  --page-bg: linear-gradient(180deg, #F8F5EE, #F3EEE4);
+  --serif: "Source Serif 4", Georgia, serif;
+  --script: "Fraunces", Georgia, serif;
+  --label: "Outfit", sans-serif;
+  --env-body: #E4EBDD;
+  --env-flap: #EEF3E8;
+  --env-pocket: #D5DFCE;
+  --env-fold: rgba(255,255,255,.35);
+  --liner: #FBF8F2;
+  --liner-pattern: repeating-linear-gradient(90deg, #F4F0E6 0 10px, #FBF8F2 10px 20px);
+  --letter-bg: #FFFcf7;
+  --seal-bg: #B7C6B0;
+  --seal-hi: #E7EFE3;
+  --seal-deep: #7E9178;
+  --btn: #5F735C;
+  --btn-text: #F8F5EE;
+  --input-bg: transparent;
+  --choice-on: #E7EDE3;
+  --tab-bg: #F6F2E9;
+}
+body { font-weight: 400; }
+.cover-title, .invite-name, .heading-script, .thank-script, .script {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+.card, form.rsvp, .thanks { border: 0; background: transparent; text-align: left; padding-left: 4px; }
+.art-frame { margin-left: 0; width: 42%; }
+#cover { align-items: flex-start; text-align: left; padding-left: 28px; padding-right: 28px; }
+.envelope-wrap { margin-left: 0; }
+.open-hint, .lead, .cover-sub { text-align: left; }
+.olive { width: 92px; }

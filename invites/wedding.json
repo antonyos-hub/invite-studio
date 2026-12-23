@@ -1,0 +1,75 @@
+{
+  "slug": "wedding",
+  "theme": "wedding",
+  "fonts": "family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Italiana&display=swap",
+  "title": "Amelia & Julian",
+  "ogTitle": "Amelia & Julian · Sealed & Sweet",
+  "ogDesc": "A black-and-gold art-deco wedding invitation with a gilded seal and geometric frames.",
+  "lead": "Amelia Hart and Julian Crowe",
+  "coverTitle": "The wedding",
+  "coverSub": "October sixteenth",
+  "seal": "deco",
+  "letter": "A · J",
+  "hosts": "Hart & Crowe",
+  "formal": "Together with their families",
+  "name": "Amelia Hart & Julian Crowe",
+  "kicker": "Black Tie Celebration",
+  "dateLine": "Saturday, October 16, 2027",
+  "art": "decoFan",
+  "startISO": "2027-10-16T23:30:00.000Z",
+  "endISO": "2027-10-17T05:00:00.000Z",
+  "calendarTitle": "Hart & Crowe Wedding",
+  "calendarDetails": "Ceremony at 4:30 PM, reception to follow. Demo invitation from Sealed & Sweet.",
+  "location": "The Phoenician, 6000 E Camelback Rd, Scottsdale, AZ 85251",
+  "detailsIntro": "Vows on the Camelback Lawn at half past four. Dinner follows in the Grand Ballroom.",
+  "events": [
+    {
+      "title": "The Ceremony",
+      "when": "Saturday, October 16, 2027",
+      "time": "Half past four",
+      "venue": "The Phoenician",
+      "room": "Camelback Lawn",
+      "addr": "6000 E Camelback Rd, Scottsdale, AZ 85251",
+      "maps": "The Phoenician 6000 E Camelback Rd Scottsdale AZ 85251"
+    },
+    {
+      "title": "The Reception",
+      "when": "Saturday, October 16, 2027",
+      "time": "Six in the evening",
+      "venue": "The Phoenician",
+      "room": "Grand Ballroom",
+      "addr": "6000 E Camelback Rd, Scottsdale, AZ 85251",
+      "maps": "The Phoenician 6000 E Camelback Rd Scottsdale AZ 85251"
+    }
+  ],
+  "verse": "We would be honored to have you with us when we marry.",
+  "cite": "Amelia and Julian",
+  "rsvpBy": "Saturday, September 18, 2027",
+  "thanks": "Thank you for witnessing the start of our marriage.",
+  "sign": "Amelia & Julian",
+  "musicScale": [
+    196,
+    233.08,
+    261.63,
+    311.13,
+    349.23,
+    392
+  ],
+  "musicWave": "sine",
+  "musicTempo": 840,
+  "decor": "<div class=\"deco deco-fan\" data-art=\"decoFan\" style=\"left:50%;top:22px;margin-left:-84px\"></div>",
+  "demo": true,
+  "shopName": "Sealed & Sweet",
+  "colors": {
+    "ink": "#F4E6C3",
+    "accent": "#D4AF37",
+    "page": "#0B0907",
+    "envelope": "#241E14"
+  },
+  "guestListEnv": "WEDDING_GUEST_LIST",
+  "inviteFoot": "Black tie. The evening runs late.",
+  "nameLines": [
+    "Amelia Hart",
+    "and Julian Crowe"
+  ]
+}

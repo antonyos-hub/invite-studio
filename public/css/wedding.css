@@ -1,0 +1,41 @@
+:root {
+  --ink: #F3E6C4;
+  --ink-soft: #CDB98A;
+  --accent: #D4AF37;
+  --line: #6E5A2C;
+  --card: #100E0B;
+  --page: #0C0B09;
+  --page-bg: #0C0B09;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Italiana", "Cormorant Garamond", serif;
+  --label: "Cinzel", serif;
+  --env-body: #1A1712;
+  --env-flap: #221E17;
+  --env-pocket: #14110D;
+  --env-fold: rgba(212,175,55,.22);
+  --liner: #1C1812;
+  --liner-pattern: repeating-linear-gradient(45deg, #1C1812 0 10px, #241F16 10px 11px);
+  --letter-bg: #F6EBD2;
+  --seal-bg: #C6A24A;
+  --seal-hi: #F0D78A;
+  --seal-deep: #8A6A22;
+  --btn: #D4AF37;
+  --btn-text: #14110C;
+  --input-bg: transparent;
+  --choice-on: #1C1812;
+  --tab-bg: #0C0B09;
+}
+body::after { mix-blend-mode: soft-light; opacity: 0.16; }
+.cover-title, .invite-name, .heading-script, .thank-script, .script {
+  font-family: "Italiana", serif;
+  letter-spacing: 0.02em;
+}
+.card, form.rsvp, .thanks {
+  border-color: #6E5A2C;
+  background: #100E0B;
+}
+.letter { color: #2A2418; }
+.field input, .field select, .field textarea, .choice span { color: #F3E6C4; }
+.envelope { outline: 1px solid rgba(212,175,55,.55); }
+.invite-name { font-size: clamp(34px, 9.2vw, 48px); }
+.deco-fan { width: 168px; }

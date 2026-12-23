@@ -1,0 +1,34 @@
+:root {
+  --ink: #6A3E48;
+  --ink-soft: #946872;
+  --accent: #C48B7A;
+  --line: #E8CFC6;
+  --card: #FFF9F7;
+  --page: #FBF3F0;
+  --page-bg: linear-gradient(180deg, #FDF7F5, #F6E8E3);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Pinyon Script", cursive;
+  --label: "Cinzel", serif;
+  --env-body: #F0D0C6;
+  --env-flap: #F7E0D8;
+  --env-pocket: #E4BBAF;
+  --env-fold: rgba(255,255,255,.3);
+  --liner: #FFF8F6;
+  --liner-pattern: repeating-linear-gradient(90deg, #F8EBE6 0 7px, #FFF8F6 7px 14px);
+  --letter-bg: #FFFDFC;
+  --seal-bg: #C9897A;
+  --seal-hi: #F0D0C6;
+  --seal-deep: #A86B5C;
+  --btn: #C48B7A;
+  --btn-text: #fff;
+  --input-bg: transparent;
+  --choice-on: #FBEDEA;
+  --tab-bg: #FBF3F0;
+}
+.card {
+  border: 1px solid #E8CFC6;
+  outline: 1px solid #F6E4DE;
+  outline-offset: 5px;
+}
+.tiara { width: 108px; }
+#cover .tiara { margin: 0 auto 8px; }

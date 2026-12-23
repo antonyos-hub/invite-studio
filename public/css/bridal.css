@@ -1,0 +1,38 @@
+:root {
+  --ink: #5A3C42;
+  --ink-soft: #8A666C;
+  --accent: #B76E79;
+  --line: #E7D0CC;
+  --card: #FFF9F7;
+  --page: #F8F1EE;
+  --page-bg: linear-gradient(180deg, #FBF6F3 0%, #F4EBE4 100%);
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --script: "Pinyon Script", cursive;
+  --label: "Italiana", serif;
+  --env-body: #F0D2CE;
+  --env-flap: #F7E2DE;
+  --env-pocket: #E4BEB9;
+  --env-fold: rgba(255,255,255,.3);
+  --liner: #FFF8F6;
+  --liner-pattern: repeating-linear-gradient(120deg, #F8EBE7 0 9px, #FFF8F6 9px 18px);
+  --letter-bg: #FFFDFC;
+  --seal-bg: #D7B48A;
+  --seal-hi: #F3E0C4;
+  --seal-deep: #A78458;
+  --btn: #B76E79;
+  --btn-text: #fff;
+  --input-bg: transparent;
+  --choice-on: #F8EBE8;
+  --tab-bg: #FBF6F3;
+}
+.card { border: 0; background: transparent; }
+#invite .card { text-align: left; }
+#invite .art-frame { margin-left: auto; margin-right: 0; width: 52%; }
+.garden { width: 150px; }
+#details .card, #blessing .card, form.rsvp, .thanks {
+  background: #FFF9F7;
+  border-top: 1px solid #E7D0CC;
+  border-bottom: 1px solid #E7D0CC;
+  border-left: 0;
+  border-right: 0;
+}

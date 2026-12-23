@@ -1,0 +1,66 @@
+{
+  "slug": "baby-shower",
+  "theme": "baby-shower",
+  "fonts": "family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,500&family=Outfit:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap",
+  "title": "Whitaker Baby Shower",
+  "ogTitle": "Whitaker Baby Shower · Sealed & Sweet",
+  "ogDesc": "A sage-and-cream minimalist baby shower invitation with a quiet envelope opening.",
+  "lead": "Claire and James would love you there",
+  "coverTitle": "A baby shower",
+  "coverSub": "For the Whitakers",
+  "seal": "leaf",
+  "letter": "hello",
+  "hosts": "Claire & James Whitaker",
+  "formal": "Please come celebrate with",
+  "name": "Claire Whitaker",
+  "kicker": "Baby Shower",
+  "dateLine": "Sunday, May 9, 2027",
+  "art": "sageSprig",
+  "startISO": "2027-05-09T21:00:00.000Z",
+  "endISO": "2027-05-10T00:00:00.000Z",
+  "calendarTitle": "Whitaker Baby Shower",
+  "calendarDetails": "Afternoon gathering at 2:00 PM. Demo invitation from Sealed & Sweet.",
+  "location": "The Scott Resort, 4925 N Scottsdale Rd, Scottsdale, AZ 85251",
+  "detailsIntro": "Tea at two, cake after, and a short toast from James.",
+  "events": [
+    {
+      "title": "The Gathering",
+      "when": "Sunday, May 9, 2027",
+      "time": "2:00 in the afternoon",
+      "venue": "The Scott Resort",
+      "room": "Olive Courtyard",
+      "addr": "4925 N Scottsdale Rd, Scottsdale, AZ 85251",
+      "maps": "The Scott Resort 4925 N Scottsdale Rd Scottsdale AZ 85251"
+    }
+  ],
+  "verse": "We have been waiting to share this news with the people we love.",
+  "cite": "Claire and James",
+  "rsvpBy": "Sunday, April 25, 2027",
+  "thanks": "Thank you for welcoming this little one with us.",
+  "sign": "Claire & James",
+  "musicScale": [
+    220,
+    246.94,
+    277.18,
+    329.63,
+    369.99,
+    440
+  ],
+  "musicWave": "triangle",
+  "musicTempo": 900,
+  "decor": "<div class=\"deco olive\" data-art=\"sageSprig\" style=\"right:8px;top:28px\"></div>",
+  "demo": true,
+  "shopName": "Sealed & Sweet",
+  "colors": {
+    "ink": "#3D4A3E",
+    "accent": "#7D9178",
+    "page": "#F4F0E6",
+    "envelope": "#D5DFD0"
+  },
+  "guestListEnv": "BABY_SHOWER_GUEST_LIST",
+  "inviteFoot": "Come as you are. The afternoon is unhurried.",
+  "nameLines": [
+    "Claire",
+    "Whitaker"
+  ]
+}

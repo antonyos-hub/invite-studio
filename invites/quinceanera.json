@@ -1,0 +1,75 @@
+{
+  "slug": "quinceanera",
+  "theme": "quince",
+  "fonts": "family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap",
+  "title": "Isabella's Quinceañera",
+  "ogTitle": "Isabella's Quinceañera · Sealed & Sweet",
+  "ogDesc": "A rose-gold quinceañera invitation with a tiara motif and blush envelope.",
+  "lead": "Lucia and Rafael Vega invite you",
+  "coverTitle": "Isabella",
+  "coverSub": "Mis quince años",
+  "seal": "tiara",
+  "letter": "XV",
+  "hosts": "Lucia & Rafael Vega",
+  "formal": "With pride and joy,",
+  "name": "Isabella Marisol Vega",
+  "kicker": "Quinceañera",
+  "dateLine": "Saturday, September 18, 2027",
+  "art": "tiara",
+  "startISO": "2027-09-19T01:00:00.000Z",
+  "endISO": "2027-09-19T06:00:00.000Z",
+  "calendarTitle": "Isabella Marisol Vega Quinceañera",
+  "calendarDetails": "Celebration begins at 6:00 PM. Demo invitation from Sealed & Sweet.",
+  "location": "Arizona Grand Resort, 8000 S Arizona Grand Pkwy, Phoenix, AZ 85044",
+  "detailsIntro": "Mass at four, then dinner and Isabella's first dance.",
+  "events": [
+    {
+      "title": "The Mass",
+      "when": "Saturday, September 18, 2027",
+      "time": "4:00 in the afternoon",
+      "venue": "St. Catherine of Siena",
+      "room": "Main Church",
+      "addr": "6401 S Central Ave, Phoenix, AZ 85042",
+      "maps": "St. Catherine of Siena 6401 S Central Ave Phoenix AZ 85042"
+    },
+    {
+      "title": "The Reception",
+      "when": "Saturday, September 18, 2027",
+      "time": "6:00 in the evening",
+      "venue": "Arizona Grand Resort",
+      "room": "Grand Ballroom",
+      "addr": "8000 S Arizona Grand Pkwy, Phoenix, AZ 85044",
+      "maps": "Arizona Grand Resort 8000 S Arizona Grand Pkwy Phoenix AZ 85044"
+    }
+  ],
+  "verse": "Today she walks forward with the people who raised her.",
+  "cite": "Lucia and Rafael",
+  "rsvpBy": "Saturday, August 28, 2027",
+  "thanks": "Thank you for celebrating Isabella with our family.",
+  "sign": "Lucia & Rafael",
+  "musicScale": [
+    277.18,
+    311.13,
+    349.23,
+    415.3,
+    466.16,
+    554.37
+  ],
+  "musicWave": "triangle",
+  "musicTempo": 700,
+  "decor": "<div class=\"deco tiara\" data-art=\"tiara\" style=\"left:50%;top:18px;margin-left:-54px\"></div>",
+  "demo": true,
+  "shopName": "Sealed & Sweet",
+  "colors": {
+    "ink": "#6B3A45",
+    "accent": "#C48B7A",
+    "page": "#FBEDEA",
+    "envelope": "#E0A898"
+  },
+  "guestListEnv": "QUINCEANERA_GUEST_LIST",
+  "inviteFoot": "Please arrive in time for Mass.",
+  "nameLines": [
+    "Isabella",
+    "Marisol Vega"
+  ]
+}
