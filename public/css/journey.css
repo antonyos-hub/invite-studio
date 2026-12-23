@@ -186,25 +186,30 @@ body.nav-notes .stack-nav { display: none; }
 
 /* Tabs: quinceañera */
 body.journey.nav-tabs .page { display: none; padding-bottom: 124px; }
+body.theme-quinceanera.journey.nav-tabs .page {
+  padding-bottom: calc(176px + env(safe-area-inset-bottom));
+}
+body.opened.theme-baptism.nav-scroll #blessing.page {
+  min-height: calc(100dvh - 108px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 52px;
+  padding-bottom: 88px;
+}
 body.journey.nav-tabs .page.on { display: block; }
 body.opened.nav-tabs .tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
 }
-
-/* Chapter rail: graduation */
-body.nav-rail .page { display: none; padding-left: 64px; padding-bottom: 96px; }
-body.nav-rail .card-mark { display: none; }
-body.nav-rail .page.on { display: block; }
-body.opened.nav-rail .chapter-rail {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  position: fixed;
-  top: 72px;
-  left: max(8px, calc(50% - 215px));
-  z-index: 20;
+body.theme-quinceanera.opened.nav-tabs .tabs {
+  grid-template-columns: repeat(5, 1fr);
 }
+
+/* Chapter rail retired: graduation uses horizontal tabs. */
+body.nav-rail .page { display: none; padding-bottom: 96px; }
+body.nav-rail .page.on { display: block; }
 body.nav-rail .chapter-rail { display: none; }
 .chapter-rail a {
   writing-mode: vertical-rl;
