@@ -27,13 +27,13 @@
   "envelope": "point",
   "surfaceImage": "/stationery/baby-shower-surface.webp",
   "title": "Claire's Baby Shower",
-  "ogTitle": "Whitaker Baby Shower",
+  "ogTitle": "Claire's Baby Shower",
   "ogDesc": "A sage baby shower invitation.",
   "letter": "Claire",
   "addressee": "Claire Whitaker",
   "stamp": "May",
   "monogram": "C",
-  "hosts": "Held by her sisters",
+  "hosts": "Hosted by her sisters",
   "formal": "Please join us for a shower honoring",
   "name": "Claire Whitaker",
   "nameLines": [
@@ -51,7 +51,7 @@
   ],
   "startISO": "2027-05-16T19:00:00.000Z",
   "endISO": "2027-05-16T22:00:00.000Z",
-  "calendarTitle": "Whitaker Baby Shower",
+  "calendarTitle": "Claire's Baby Shower",
   "calendarDetails": "Shower at 12:00 PM.",
   "location": "The Newton, 100 W Clarendon Ave, Phoenix, AZ 85013",
   "detailsIntro": "Lunch begins at 12:00 PM.",
@@ -70,8 +70,10 @@
   ],
   "verse": "Children are a heritage from the Lord.",
   "cite": "Psalm 127:3",
+  "dress": "Garden casual",
+  "dressNote": "The courtyard is shaded. A light layer is welcome after lunch.",
   "rsvpBy": "Sunday, May 2, 2027",
-  "thanks": "Thank you for welcoming this little one with us.",
+  "thanks": "Thank you for celebrating this little one with us.",
   "sign": "The Whitakers",
   "defaultColor": "sage",
   "colorways": {
@@ -151,7 +153,7 @@
     "accent": "#6E826C",
     "page": "#F6F2E9"
   },
-  "parentNote": "Claire’s sisters would be glad to have you with us as we celebrate the little one on the way.",
+  "parentNote": "Claire’s sisters would be delighted to have you join them in celebrating the little one on the way.",
   "registryNote": "Your presence is the greatest gift. A registry is listed for those who wish to give.",
   "registry": [
     {
@@ -163,6 +165,16 @@
       "label": "Bookshop.org",
       "href": "https://bookshop.org",
       "note": "Board books for the first shelf"
+    },
+    {
+      "label": "Babylist",
+      "href": "https://www.babylist.com",
+      "note": "Everyday pieces for the first months"
+    },
+    {
+      "label": "Meal Train",
+      "href": "https://www.mealtrain.com",
+      "note": "A meal for the family after the baby arrives"
     }
   ],
   "hostContactName": "Claire's sisters",

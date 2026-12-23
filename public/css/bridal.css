@@ -34,10 +34,6 @@
 #invite .card { text-align: left; }
 #invite .art-frame { margin-left: auto; margin-right: 0; width: 52%; }
 .garden { width: 150px; }
-#details .card, #blessing .card, form.rsvp, .thanks {
+#details .card, #blessing .card, #rsvp .card {
   background: #FFF9F7;
-  border-top: 1px solid #E7D0CC;
-  border-bottom: 1px solid #E7D0CC;
-  border-left: 0;
-  border-right: 0;
 }

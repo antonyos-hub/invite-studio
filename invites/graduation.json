@@ -46,7 +46,7 @@
   "inviteFoot": "Ceremony at 6:00 PM. Dinner follows at home.",
   "detailsIntro": "The ceremony begins at 6:00 PM.",
   "thanks": "Thank you for celebrating Jonah with us.",
-  "sign": "The Ellis family",
+  "sign": "The Ellis Family",
   "rsvpBy": "Friday, May 7, 2027",
   "slug": "graduation",
   "group": "graduation",
@@ -62,7 +62,7 @@
   "stampImage": "/stationery/graduation-stamp.webp",
   "surfaceImage": "/stationery/graduation-surface.webp",
   "monogram": "J",
-  "hosts": "The Ellis family",
+  "hosts": "The Ellis Family",
   "formal": "Please join us to celebrate the graduation of",
   "name": "Jonah Ellis",
   "nameLines": [
@@ -192,14 +192,14 @@
   "coverMarkImage": "/art/premium/graduation-class-gold.webp",
   "achievements": [
     "Summa cum laude, Barrett Honors",
-    "Captain, Arizona State University rowing",
+    "Captain, Arizona State University rowing team",
     "A thesis on desert water systems"
   ],
-  "partyNote": "Please join us for dinner and cake at the house.",
-  "hostContactName": "the Ellis family",
+  "partyNote": "Please join us for dinner and cake at our home.",
+  "hostContactName": "The Ellis Family",
   "hostEmail": "ellis.family@example.com",
   "hostPhone": "(480) 555-0198",
-  "afterNote": "Please join us for dinner and cake at the house.",
+  "afterNote": "Please join us for dinner and cake at our home.",
   "degreeLine": "Commencement",
   "familyLine": "Four years of steady work brought him here. We hope you will celebrate with us."
 }

@@ -27,7 +27,7 @@
   "envelope": "point",
   "title": "Isabella's Quinceañera",
   "ogTitle": "Isabella's Quinceañera",
-  "ogDesc": "A fuchsia and gold quinceañera invitation.",
+  "ogDesc": "A wine and gold quinceañera invitation.",
   "letter": "Isabella",
   "addressee": "Isabella Vega",
   "stamp": "September",
@@ -76,7 +76,7 @@
   "verse": "She is clothed with strength and dignity; she can laugh at the days to come.",
   "cite": "Proverbs 31:25",
   "rsvpBy": "Saturday, August 28, 2027",
-  "thanks": "Thank you for blessing Isabella and for dancing this day in with her.",
+  "thanks": "Thank you for celebrating with Isabella and dancing the night away with her.",
   "sign": "Marisol & Andrés",
   "defaultColor": "fuchsia",
   "colorways": {
@@ -266,10 +266,10 @@
     "Camila Vega",
     "Lucía Herrera",
     "Sofía Marín",
-    "Elena Ruiz"
+    "Valeria Ruiz"
   ],
   "chambelanes": [
-    "Mateo Alvarez",
+    "Mateo Álvarez",
     "Diego Santos",
     "Andrés Peña"
   ],
@@ -283,7 +283,7 @@
       "names": "Carmen Herrera"
     },
     {
-      "gift": "Last doll",
+      "gift": "Last Doll",
       "names": "Elena and Marco Ruiz"
     },
     {
