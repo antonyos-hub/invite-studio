@@ -17,8 +17,8 @@
     if (opened) return;
     opened = true;
     body.classList.add("breaking");
-    setTimeout(() => body.classList.add("opening"), 420);
-    setTimeout(() => body.classList.add("revealing"), 1180);
+    setTimeout(() => body.classList.add("opening"), 780);
+    setTimeout(() => body.classList.add("revealing"), 2100);
     setTimeout(() => {
       body.classList.remove("locked", "breaking", "opening", "revealing");
       body.classList.add("opened");
@@ -26,7 +26,7 @@
       window.scrollTo({ top: 0, behavior: "auto" });
       const invite = $("invite");
       if (invite) invite.scrollIntoView({ block: "start" });
-    }, 1500);
+    }, 2800);
   }
 
   if (env) {

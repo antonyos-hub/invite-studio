@@ -1,4 +1,5 @@
 :root {
+  --paper-image: url("/stationery/baptism-paper.jpg");
   --ink: #24344C;
   --ink-soft: #5C6D82;
   --accent: #7D93A8;

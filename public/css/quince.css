@@ -1,4 +1,5 @@
 :root {
+  --paper-image: url("/stationery/quince-paper.jpg");
   --ink: #6A3E48;
   --ink-soft: #946872;
   --accent: #C48B7A;

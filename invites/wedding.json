@@ -1,27 +1,54 @@
 {
+  "demo": true,
+  "shopName": "Sealed & Sweet",
+  "musicWave": "sine",
+  "musicTempo": 780,
+  "musicScale": [
+    261.63,
+    293.66,
+    329.63,
+    392,
+    440,
+    523.25
+  ],
+  "guestListEnv": "WEDDING_GUEST_LIST",
+  "themeCss": "/css/wedding.css",
+  "fonts": "family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Italiana",
+  "serif": "\"Libre Baskerville\", Georgia, serif",
+  "script": "\"Italiana\", serif",
+  "label": "\"Italiana\", serif",
   "slug": "wedding",
-  "theme": "wedding",
-  "fonts": "family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Italiana&display=swap",
+  "group": "wedding",
+  "groupLabel": "Wedding",
+  "galleryName": "Amelia Hart & Julian Crowe",
+  "galleryNote": "Black cotton and a gold seal",
+  "type": "quiet",
+  "layout": "center",
+  "envelope": "point",
   "title": "Amelia & Julian",
-  "ogTitle": "Amelia & Julian · Sealed & Sweet",
-  "ogDesc": "A black-and-gold art-deco wedding invitation with a gilded seal and geometric frames.",
-  "lead": "Amelia Hart and Julian Crowe",
-  "coverTitle": "The wedding",
-  "coverSub": "October sixteenth",
-  "seal": "deco",
+  "ogTitle": "Amelia & Julian",
+  "ogDesc": "A black-and-gold wedding invitation.",
   "letter": "A · J",
+  "addressee": "Amelia Hart",
+  "stamp": "October",
+  "monogram": "A",
   "hosts": "Hart & Crowe",
   "formal": "Together with their families",
   "name": "Amelia Hart & Julian Crowe",
+  "nameLines": [
+    "Amelia Hart",
+    "and Julian Crowe"
+  ],
   "kicker": "Black Tie Celebration",
   "dateLine": "Saturday, October 16, 2027",
-  "art": "decoFan",
+  "artSrc": "/art/painted/fan.png",
   "startISO": "2027-10-16T23:30:00.000Z",
   "endISO": "2027-10-17T05:00:00.000Z",
   "calendarTitle": "Hart & Crowe Wedding",
-  "calendarDetails": "Ceremony at 4:30 PM, reception to follow. Demo invitation from Sealed & Sweet.",
+  "calendarDetails": "Ceremony at 4:30 PM.",
   "location": "The Phoenician, 6000 E Camelback Rd, Scottsdale, AZ 85251",
-  "detailsIntro": "Vows on the Camelback Lawn at half past four. Dinner follows in the Grand Ballroom.",
+  "detailsIntro": "Vows on the Camelback Lawn at half past four.",
+  "inviteFoot": "Black tie. The evening runs late.",
   "events": [
     {
       "title": "The Ceremony",
@@ -30,7 +57,7 @@
       "venue": "The Phoenician",
       "room": "Camelback Lawn",
       "addr": "6000 E Camelback Rd, Scottsdale, AZ 85251",
-      "maps": "The Phoenician 6000 E Camelback Rd Scottsdale AZ 85251"
+      "maps": "The Phoenician Scottsdale AZ"
     },
     {
       "title": "The Reception",
@@ -39,7 +66,7 @@
       "venue": "The Phoenician",
       "room": "Grand Ballroom",
       "addr": "6000 E Camelback Rd, Scottsdale, AZ 85251",
-      "maps": "The Phoenician 6000 E Camelback Rd Scottsdale AZ 85251"
+      "maps": "The Phoenician Scottsdale AZ"
     }
   ],
   "verse": "We would be honored to have you with us when we marry.",
@@ -47,29 +74,82 @@
   "rsvpBy": "Saturday, September 18, 2027",
   "thanks": "Thank you for witnessing the start of our marriage.",
   "sign": "Amelia & Julian",
-  "musicScale": [
-    196,
-    233.08,
-    261.63,
-    311.13,
-    349.23,
-    392
-  ],
-  "musicWave": "sine",
-  "musicTempo": 840,
-  "decor": "<div class=\"deco deco-fan\" data-art=\"decoFan\" style=\"left:50%;top:22px;margin-left:-84px\"></div>",
-  "demo": true,
-  "shopName": "Sealed & Sweet",
-  "colors": {
-    "ink": "#F4E6C3",
-    "accent": "#D4AF37",
-    "page": "#0B0907",
-    "envelope": "#241E14"
+  "defaultColor": "noir",
+  "colorways": {
+    "noir": {
+      "label": "Black and gold",
+      "paper": "#1C1914",
+      "seal": "#C6A24A",
+      "ink": "#F3E6C4",
+      "accent": "#D4AF37",
+      "page": "#0C0B09",
+      "card": "#100E0B",
+      "inkSoft": "#D4AF37",
+      "line": "#D4AF37",
+      "btn": "#F3E6C4",
+      "btnText": "#0C0B09",
+      "liner": "#100E0B"
+    },
+    "ivory": {
+      "label": "Ivory",
+      "paper": "#F3EBDD",
+      "seal": "#C6B49A",
+      "ink": "#3E3428",
+      "accent": "#8A7760",
+      "page": "#FBF7F1",
+      "card": "#FFFDF9",
+      "inkSoft": "#8A7760",
+      "line": "#8A7760",
+      "btn": "#3E3428",
+      "btnText": "#FBF7F1",
+      "liner": "#FFFDF9"
+    },
+    "sage": {
+      "label": "Sage",
+      "paper": "#D7E0D4",
+      "seal": "#7E917C",
+      "ink": "#2C3A30",
+      "accent": "#6E826C",
+      "page": "#F4F7F2",
+      "card": "#FBFCFA",
+      "inkSoft": "#6E826C",
+      "line": "#6E826C",
+      "btn": "#2C3A30",
+      "btnText": "#F4F7F2",
+      "liner": "#FBFCFA"
+    },
+    "blush": {
+      "label": "Blush",
+      "paper": "#F0DDD8",
+      "seal": "#C4A09A",
+      "ink": "#5A3C42",
+      "accent": "#A7847C",
+      "page": "#FBF6F4",
+      "card": "#FFFCFB",
+      "inkSoft": "#A7847C",
+      "line": "#A7847C",
+      "btn": "#5A3C42",
+      "btnText": "#FBF6F4",
+      "liner": "#FFFCFB"
+    },
+    "navy": {
+      "label": "Navy",
+      "paper": "#243044",
+      "seal": "#C6B48A",
+      "ink": "#F4EFE4",
+      "accent": "#D4C4A0",
+      "page": "#161C28",
+      "card": "#1C2432",
+      "inkSoft": "#D4C4A0",
+      "line": "#D4C4A0",
+      "btn": "#F4EFE4",
+      "btnText": "#161C28",
+      "liner": "#1C2432"
+    }
   },
-  "guestListEnv": "WEDDING_GUEST_LIST",
-  "inviteFoot": "Black tie. The evening runs late.",
-  "nameLines": [
-    "Amelia Hart",
-    "and Julian Crowe"
-  ]
+  "colors": {
+    "ink": "#F3E6C4",
+    "accent": "#D4AF37",
+    "page": "#0C0B09"
+  }
 }

@@ -1,0 +1,9 @@
+/* Shared layout for catalog invitations. Tokens are injected by the renderer. */
+.layout-left #invite .card,
+.layout-left #details .card,
+.layout-left #blessing .card { text-align: left; }
+.layout-left #invite .art-frame { margin-left: 0; }
+.layout-right #invite .card { text-align: right; }
+.layout-right #invite .art-frame { margin-left: auto; margin-right: 0; }
+.layout-center #invite .card { text-align: center; }
+.card { background: var(--card); }

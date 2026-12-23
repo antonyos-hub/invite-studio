@@ -1,4 +1,5 @@
 :root {
+  --paper-image: url("/stationery/birthday-paper.jpg");
   --ink: #4A3A42;
   --ink-soft: #7A6570;
   --accent: #C9848E;
