@@ -21,7 +21,7 @@
   "group": "baby-shower",
   "groupLabel": "Baby shower",
   "galleryName": "Claire Whitaker",
-  "galleryNote": "Sage gingham, a sage seal, and a note from Claire’s sisters.",
+  "galleryNote": "Sage gingham, a sage seal, and a note from the Whitakers.",
   "type": "modern",
   "layout": "left",
   "envelope": "point",
@@ -33,7 +33,7 @@
   "addressee": "Claire Whitaker",
   "stamp": "May",
   "monogram": "C",
-  "hosts": "Hosted by her sisters",
+  "hosts": "Hosted by the Whitakers",
   "formal": "Please join us for a shower honoring",
   "name": "Claire Whitaker",
   "nameLines": [
@@ -42,11 +42,11 @@
   ],
   "kicker": "Baby Shower",
   "dateLine": "Sunday, May 16, 2027",
-  "artSrc": "/art/painted/olive.webp",
-  "sprig": "/art/painted/olive.webp",
+  "artSrc": "/art/premium/olive-sprig.webp",
+  "sprig": "/art/premium/olive-sprig.webp",
   "accents": [
     {
-      "src": "/art/painted/olive.webp"
+      "src": "/art/premium/olive-sprig.webp"
     }
   ],
   "startISO": "2027-05-16T19:00:00.000Z",
@@ -153,7 +153,7 @@
     "accent": "#6E826C",
     "page": "#F6F2E9"
   },
-  "parentNote": "Claire’s sisters would be delighted to have you join them in celebrating the little one on the way.",
+  "parentNote": "The Whitakers would be delighted to have you join them in celebrating the little one on the way.",
   "registryNote": "Your presence is the greatest gift. A registry is listed for those who wish to give.",
   "registry": [
     {
@@ -177,7 +177,7 @@
       "note": "A meal for the family after the baby arrives"
     }
   ],
-  "hostContactName": "Claire's sisters",
+  "hostContactName": "the Whitakers",
   "hostEmail": "whitaker.shower@example.com",
   "hostPhone": "(602) 555-0133"
 }

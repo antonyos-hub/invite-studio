@@ -37,3 +37,12 @@
 #details .card, #blessing .card, #rsvp .card {
   background: #FFF9F7;
 }
+#rsvp .card form.rsvp,
+#rsvp .card .rsvp-head,
+#rsvp .card .thank-sub,
+#rsvp .card .sign,
+#rsvp .card .host-contact {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
