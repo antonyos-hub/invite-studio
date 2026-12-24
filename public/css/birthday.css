@@ -40,6 +40,9 @@
   line-height: 0.86;
 }
 .card { border-radius: 2px; transform: rotate(-0.4deg); }
+.theme-first-birthday .detail-summary { column-gap: 10px; }
+.theme-first-birthday #details .card,
+.theme-first-birthday #year .card { padding: 22px 16px 18px; }
 #invite .card { transform: rotate(0.5deg); }
 .balloon { width: 78px; }
 .liner, .env-liner { background-size: 160px auto; background-repeat: repeat; }
