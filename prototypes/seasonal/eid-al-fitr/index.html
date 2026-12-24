@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-mode="dual">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Eid Mubarak — Eid al-Fitr Celebration · دعوة عيد الفطر المبارك</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232E5947'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23E8CA82' stroke-width='2'/%3E%3Cpolygon points='16,9 18,14 23,16 18,18 16,23 14,18 9,16 14,14' fill='%23E8CA82'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <style>
+    :root {
+      /* Morning of Shawwal Palette */
+      --alabaster-50: #FDFBF6;
+      --alabaster-100: #F7F1E5;
+      --alabaster-200: #EDE3D0;
+      --sage-900: #1D3B2F;
+      --sage-800: #295040;
+      --sage-700: #366652;
+      --sage-100: #E6F0EB;
+      --sage-200: #CEE0D7;
+      --rose-600: #A5503E;
+      --rose-500: #BE6450;
+      --rose-100: #F8EAE5;
+      --gold-300: #EBD190;
+      --gold-400: #D2AA59;
+      --gold-500: #B38634;
+      --gold-600: #8B6420;
+      --ink-900: #1B2B24;
+      --ink-700: #41554C;
+      --ink-500: #667870;
+
+      --font-ar-display: 'Aref Ruqaa', 'Amiri', serif;
+      --font-ar-classic: 'Amiri', serif;
+      --font-ar-ui: 'Noto Naskh Arabic', 'Amiri', serif;
+      --font-en-display: 'Cormorant Garamond', Georgia, serif;
+      --font-en-caps: 'Cinzel', Georgia, serif;
+
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-paper: 0 22px 60px rgba(29, 59, 47, 0.12), 0 3px 10px rgba(29, 59, 47, 0.05);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--alabaster-100);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 90% 420px at 50% -60px, rgba(235, 209, 144, 0.25) 0%, transparent 70%),
+        var(--alabaster-100);
+      color: var(--ink-900);
+      font-family: var(--font-en-display);
+      overflow-x: clip;
+    }
+
+    body.cover-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* Language visibility */
+    [data-mode="en"] .ar-only,
+    [data-mode="en"] .dual-ar,
+    [data-mode="dual"] .ar-only { display: none !important; }
+
+    [data-mode="ar"] .en-only,
+    [data-mode="ar"] .dual-en { display: none !important; }
+
+    [data-mode="ar"] body,
+    html[dir="rtl"] body {
+      font-family: var(--font-ar-ui);
+    }
+
+    .ar-text { font-family: var(--font-ar-ui); direction: rtl; unicode-bidi: isolate; }
+    .ar-classic { font-family: var(--font-ar-classic); direction: rtl; unicode-bidi: isolate; }
+    .ar-display { font-family: var(--font-ar-display); direction: rtl; unicode-bidi: isolate; }
+    .ltr-num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+    /* ============================================================
+       OPENING COVER: SUNLIT COTTON CARD + SILK RIBBON & ROSETTE
+       ============================================================ */
+    .ribbon-cover {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: max(14px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(circle at 50% 45%, #FFFDF8 0%, #F4ECE0 62%, #E8DDCA 100%);
+      transition: opacity 0.7s ease 0.55s, transform 0.85s var(--ease-out-expo) 0.5s;
+      overflow: hidden;
+    }
+
+    .ribbon-cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23B38634' stroke-width='0.55' stroke-opacity='0.14'%3E%3Ccircle cx='40' cy='40' r='26'/%3E%3Ccircle cx='40' cy='0' r='26'/%3E%3Ccircle cx='40' cy='80' r='26'/%3E%3Ccircle cx='0' cy='40' r='26'/%3E%3Ccircle cx='80' cy='40' r='26'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 80px 80px;
+      pointer-events: none;
+    }
+
+    .ribbon-cover.is-untying {
+      pointer-events: none;
+    }
+
+    .ribbon-cover.is-opening {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .ribbon-cover.is-gone {
+      display: none;
+    }
+
+    .cover-topbar {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(41, 80, 64, 0.22);
+      background: rgba(253, 251, 246, 0.92);
+      box-shadow: 0 2px 10px rgba(29, 59, 47, 0.06);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-700);
+      font-family: var(--font-en-caps);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      padding: 5px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-btn[data-lang="ar"] {
+      font-family: var(--font-ar-ui);
+      font-size: 12px;
+      letter-spacing: 0;
+    }
+
+    .lang-btn.is-active {
+      background: var(--sage-800);
+      color: var(--alabaster-50);
+      font-weight: 600;
+    }
+
+    /* Main Sunlit Keepsake Cover Card */
+    .keepsake-cover-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 356px;
+      flex: 1;
+      max-height: 670px;
+      margin: 10px 0 6px;
+      border-radius: 26px;
+      background: var(--alabaster-50);
+      border: 1px solid rgba(179, 134, 52, 0.32);
+      box-shadow:
+        inset 0 0 0 8px var(--alabaster-50),
+        inset 0 0 0 9px rgba(41, 80, 64, 0.16),
+        0 26px 65px rgba(29, 59, 47, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 22px 26px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .cover-top-copy {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cover-kicker-ar {
+      font-family: var(--font-ar-classic);
+      font-size: 15px;
+      color: var(--sage-800);
+    }
+
+    .cover-kicker-en {
+      font-family: var(--font-en-caps);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--rose-600);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .cover-botanical-svg {
+      width: 170px;
+      height: 36px;
+      margin-top: 4px;
+    }
+
+    /* Silk Ribbon + Andalusian Rosette Centerpiece */
+    .ribbon-stage {
+      position: relative;
+      width: calc(100% + 44px);
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px -22px;
+    }
+
+    .silk-band {
+      position: absolute;
+      top: 50%;
+      height: 58px;
+      width: 52%;
+      margin-top: -29px;
+      background: linear-gradient(180deg, #3D735D 0%, #2B5544 50%, #214335 100%);
+      border-top: 1.5px solid rgba(235, 209, 144, 0.72);
+      border-bottom: 1.5px solid rgba(235, 209, 144, 0.72);
+      box-shadow: 0 8px 22px rgba(29, 59, 47, 0.24);
+      transition: transform 1.05s var(--ease-out-expo), opacity 0.8s ease;
+    }
+
+    .silk-band--left { left: 0; }
+    .silk-band--right { right: 0; }
+
+    .ribbon-cover.is-untying .silk-band--left {
+      transform: translateX(-115%);
+      opacity: 0.2;
+    }
+
+    .ribbon-cover.is-untying .silk-band--right {
+      transform: translateX(115%);
+      opacity: 0.2;
+    }
+
+    .rosette-medallion {
+      position: relative;
+      z-index: 4;
+      width: 168px;
+      height: 168px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      transition: transform 1.05s var(--ease-out-expo), opacity 0.75s ease;
+    }
+
+    .rosette-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 22px rgba(29, 59, 47, 0.22));
+      transition: transform 0.9s var(--ease-out-expo);
+    }
+
+    .rosette-inner-text {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      pointer-events: none;
+    }
+
+    .rosette-ar {
+      font-family: var(--font-ar-display);
+      font-size: 28px;
+      line-height: 1.15;
+      color: var(--sage-900);
+    }
+
+    .rosette-en {
+      font-family: var(--font-en-display);
+      font-size: 17px;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--rose-600);
+      line-height: 1.1;
+    }
+
+    .ribbon-cover.is-untying .rosette-medallion {
+      transform: scale(1.18);
+      opacity: 0;
+    }
+
+    .ribbon-cover.is-untying .rosette-svg {
+      transform: rotate(45deg);
+    }
+
+    .cover-bottom-copy {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cover-host-en {
+      margin: 0;
+      font-family: var(--font-en-caps);
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      color: var(--sage-900);
+      font-weight: 600;
+    }
+
+    .cover-host-ar {
+      margin: 0;
+      font-family: var(--font-ar-display);
+      font-size: 23px;
+      color: var(--gold-600);
+      line-height: 1.25;
+    }
+
+    .cover-date-small {
+      margin: 2px 0 0;
+      font-size: 15px;
+      color: var(--ink-700);
+    }
+
+    .untie-btn {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--sage-800);
+      background: var(--sage-800);
+      color: var(--alabaster-50);
+      font-family: var(--font-en-caps);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(29, 59, 47, 0.22);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .untie-btn:hover { background: var(--sage-900); transform: translateY(-1px); }
+    .untie-btn .ar-text { font-size: 13.5px; letter-spacing: 0; text-transform: none; color: var(--gold-300); }
+
+    .cover-footer-hint {
+      position: relative;
+      z-index: 3;
+      margin: 4px 0 0;
+      font-family: var(--font-en-caps);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--ink-500);
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* ============================================================
+       OPENED KEEPSAKE BOOKLET (4-CARD STORY STEPPER)
+       ============================================================ */
+    .booklet-shell {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease 0.25s, transform 0.75s var(--ease-out-expo) 0.25s;
+    }
+
+    .booklet-shell.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Top Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(253, 251, 246, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(41, 80, 64, 0.14);
+      padding: 10px 12px;
+    }
+
+    .top-bar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-en-caps);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--sage-900);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .brand-mark .ar-display { font-size: 17px; letter-spacing: 0; font-weight: 400; }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .retie-btn {
+      border: 1px solid rgba(41, 80, 64, 0.26);
+      background: var(--alabaster-50);
+      color: var(--sage-900);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-family: var(--font-en-caps);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .retie-btn .ar-text { font-size: 12px; letter-spacing: 0; }
+
+    /* Booklet Stage Container */
+    .booklet-main {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 14px 14px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Step Pills Bar */
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .step-pill {
+      border: 1px solid rgba(41, 80, 64, 0.18);
+      background: rgba(253, 251, 246, 0.85);
+      color: var(--ink-700);
+      border-radius: 12px;
+      padding: 8px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      font-family: var(--font-en-caps);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+
+    [data-mode="ar"] .step-pill {
+      font-family: var(--font-ar-ui);
+      font-size: 12px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .step-pill-num {
+      font-family: var(--font-en-caps);
+      font-size: 9px;
+      color: var(--rose-600);
+      font-weight: 600;
+    }
+
+    .step-pill.is-active {
+      background: var(--sage-800);
+      border-color: var(--sage-800);
+      color: var(--alabaster-50);
+      box-shadow: 0 6px 16px rgba(29, 59, 47, 0.18);
+    }
+
+    .step-pill.is-active .step-pill-num {
+      color: var(--gold-300);
+    }
+
+    /* Story Cards */
+    .story-card {
+      display: none;
+      position: relative;
+      background: var(--alabaster-50);
+      border: 1px solid rgba(179, 134, 52, 0.3);
+      border-radius: 24px;
+      padding: 26px 20px 24px;
+      box-shadow: var(--shadow-paper);
+      animation: cardFade 0.4s var(--ease-out-expo);
+    }
+
+    .story-card.is-active { display: block; }
+
+    .story-card::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(41, 80, 64, 0.12);
+      border-radius: 17px;
+      pointer-events: none;
+    }
+
+    @keyframes cardFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card 1: Eid Greeting */
+    .card-center { text-align: center; }
+
+    .scallop-top {
+      width: 180px;
+      height: 30px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .bismillah-ar {
+      margin: 0;
+      font-family: var(--font-ar-classic);
+      font-size: 23px;
+      line-height: 1.7;
+      color: var(--sage-900);
+    }
+
+    .bismillah-en {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--ink-500);
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(179, 134, 52, 0.2);
+    }
+
+    .eid-title-ar {
+      margin: 2px 0 0;
+      font-family: var(--font-ar-display);
+      font-size: 46px;
+      line-height: 1.22;
+      font-weight: 400;
+      color: var(--sage-900);
+    }
+
+    .eid-title-en {
+      margin: 0;
+      font-family: var(--font-en-display);
+      font-size: 36px;
+      font-style: italic;
+      font-weight: 500;
+      color: var(--rose-600);
+      line-height: 1.1;
+    }
+
+    .host-line {
+      margin: 12px 0 8px;
+    }
+
+    .host-lead-ar {
+      margin: 0 0 6px;
+      font-family: var(--font-ar-classic);
+      font-size: 18px;
+      line-height: 1.75;
+      color: var(--ink-900);
+    }
+
+    .host-lead-en {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--ink-700);
+    }
+
+    .host-family-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 12px 0;
+      padding: 10px 22px;
+      border-radius: 14px;
+      background: var(--sage-100);
+      border: 1px solid var(--sage-200);
+    }
+
+    .host-family-en {
+      font-family: var(--font-en-caps);
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      color: var(--sage-900);
+      font-weight: 600;
+    }
+
+    .host-family-ar {
+      font-family: var(--font-ar-display);
+      font-size: 24px;
+      color: var(--gold-600);
+      line-height: 1.25;
+    }
+
+    .taqabbal-box {
+      margin: 14px 0;
+      padding: 14px 14px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(190, 100, 80, 0.08), rgba(210, 170, 89, 0.08));
+      border: 1px solid rgba(190, 100, 80, 0.22);
+    }
+
+    .taqabbal-ar {
+      margin: 0;
+      font-family: var(--font-ar-classic);
+      font-size: 22px;
+      color: var(--sage-900);
+      line-height: 1.6;
+    }
+
+    .taqabbal-en {
+      margin: 4px 0 0;
+      font-size: 14.5px;
+      font-style: italic;
+      color: var(--rose-600);
+    }
+
+    /* Sunlit Celadon Countdown Strip */
+    .countdown-strip {
+      margin-top: 14px;
+      padding: 14px 12px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--sage-900), var(--sage-700));
+      color: var(--alabaster-50);
+    }
+
+    .cd-heading {
+      margin: 0 0 8px;
+      font-family: var(--font-en-caps);
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      color: var(--gold-300);
+      text-transform: uppercase;
+    }
+    .cd-heading .ar-text { font-size: 12.5px; letter-spacing: 0; text-transform: none; }
+
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      direction: ltr;
+    }
+
+    .cd-cell {
+      padding: 8px 4px;
+      border-radius: 10px;
+      background: rgba(253, 251, 246, 0.1);
+      border: 1px solid rgba(235, 209, 144, 0.24);
+    }
+
+    .cd-val {
+      display: block;
+      font-family: var(--font-en-display);
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--gold-300);
+      line-height: 1.05;
+    }
+    [data-mode="ar"] .cd-val { font-family: var(--font-ar-classic); }
+
+    .cd-unit {
+      display: block;
+      font-family: var(--font-en-caps);
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      color: rgba(253, 251, 246, 0.85);
+      margin-top: 2px;
+    }
+    .cd-unit-ar {
+      display: block;
+      font-family: var(--font-ar-ui);
+      font-size: 10.5px;
+      color: var(--gold-300);
+    }
+
+    /* Section Headings */
+    .sec-eyebrow {
+      margin: 0 0 4px;
+      font-family: var(--font-en-caps);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--rose-600);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .sec-title-ar {
+      margin: 0;
+      font-family: var(--font-ar-display);
+      font-size: 31px;
+      font-weight: 400;
+      color: var(--sage-900);
+      line-height: 1.25;
+    }
+
+    .sec-title-en {
+      margin: 0;
+      font-family: var(--font-en-display);
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--sage-900);
+      line-height: 1.15;
+    }
+
+    /* Card 2: Festivities Grid */
+    .fest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 16px;
+    }
+
+    .fest-item {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--alabaster-100);
+      border: 1px solid rgba(41, 80, 64, 0.14);
+      border-inline-start: 3.5px solid var(--sage-700);
+    }
+
+    .fest-item--rose {
+      background: var(--rose-100);
+      border-color: rgba(190, 100, 80, 0.24);
+      border-inline-start-color: var(--rose-500);
+    }
+
+    .fest-time {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-family: var(--font-en-caps);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--rose-600);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .fest-time .ar-text { font-size: 13px; letter-spacing: 0; }
+
+    .fest-title-en {
+      margin: 0;
+      font-family: var(--font-en-display);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--sage-900);
+    }
+
+    .fest-title-ar {
+      margin: 1px 0 0;
+      font-family: var(--font-ar-classic);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold-600);
+    }
+
+    .fest-desc {
+      margin: 4px 0 0;
+      font-size: 14.5px;
+      line-height: 1.46;
+      color: var(--ink-700);
+    }
+
+    .fest-desc-ar {
+      margin: 2px 0 0;
+      font-family: var(--font-ar-ui);
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-700);
+    }
+
+    /* Card 3: Garden Venue & Attire */
+    .venue-panel {
+      margin-top: 16px;
+      padding: 18px 16px;
+      border-radius: 16px;
+      background: var(--sage-100);
+      border: 1px solid var(--sage-200);
+      text-align: center;
+    }
+
+    .venue-name-en {
+      margin: 0;
+      font-family: var(--font-en-display);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--sage-900);
+    }
+
+    .venue-name-ar {
+      margin: 3px 0 0;
+      font-family: var(--font-ar-classic);
+      font-size: 19px;
+      color: var(--gold-600);
+    }
+
+    .venue-addr {
+      margin: 8px 0 0;
+      font-size: 15px;
+      color: var(--ink-700);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-sage, .btn-outline {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 11px 10px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-family: var(--font-en-caps);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-sage {
+      border: 1px solid var(--sage-800);
+      background: var(--sage-800);
+      color: var(--alabaster-50);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(41, 80, 64, 0.34);
+      background: var(--alabaster-50);
+      color: var(--sage-900);
+    }
+
+    .btn-sage .ar-text, .btn-outline .ar-text { font-size: 12.5px; letter-spacing: 0; text-transform: none; }
+
+    .attire-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .info-chip {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--alabaster-100);
+      border: 1px solid rgba(179, 134, 52, 0.24);
+    }
+
+    .info-chip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .info-chip-en {
+      font-family: var(--font-en-caps);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--rose-600);
+      font-weight: 600;
+    }
+
+    .info-chip-ar {
+      font-family: var(--font-ar-ui);
+      font-size: 13px;
+      color: var(--sage-800);
+      font-weight: 600;
+    }
+
+    /* Card 4: Sample RSVP */
+    .sample-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--rose-100);
+      border: 1px solid rgba(190, 100, 80, 0.3);
+      color: var(--rose-600);
+      font-family: var(--font-en-caps);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+    }
+    .sample-pill .ar-text { font-size: 12px; letter-spacing: 0; }
+
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .rsvp-form.is-hidden { display: none; }
+
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--sage-900);
+    }
+
+    .field-label .ar-text { font-size: 13.5px; color: var(--gold-600); }
+
+    .field-helper {
+      margin: 0;
+      font-size: 12.5px;
+      font-style: italic;
+      color: var(--rose-600);
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(41, 80, 64, 0.25);
+      background: #FFFFFF;
+      color: var(--ink-900);
+      font-family: var(--font-en-display);
+      font-size: 16px;
+    }
+
+    [data-mode="ar"] .field-input,
+    [data-mode="ar"] .field-select,
+    [data-mode="ar"] .field-textarea {
+      font-family: var(--font-ar-ui);
+      font-size: 14.5px;
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      outline: none;
+      border-color: var(--sage-700);
+      box-shadow: 0 0 0 3px rgba(41, 80, 64, 0.14);
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .choice-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(41, 80, 64, 0.25);
+      background: #FFFFFF;
+      color: var(--sage-900);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-family: var(--font-en-caps);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+    }
+    .choice-btn .ar-text { font-size: 13px; letter-spacing: 0; }
+    .choice-btn.is-selected {
+      background: var(--sage-800);
+      border-color: var(--sage-800);
+      color: var(--alabaster-50);
+    }
+    .choice-btn.is-selected .ar-text { color: var(--gold-300); }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--sage-800), var(--sage-700));
+      color: var(--alabaster-50);
+      font-family: var(--font-en-caps);
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 22px rgba(29, 59, 47, 0.22);
+    }
+    .submit-btn .ar-text { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--gold-300); }
+
+    .demo-caption {
+      margin: 2px 0 0;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-500);
+    }
+
+    .rsvp-confirmed {
+      display: none;
+      text-align: center;
+      padding: 10px 4px;
+    }
+    .rsvp-confirmed.is-shown { display: block; }
+
+    .confirm-badge {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sage-800), var(--rose-500));
+      color: var(--gold-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .confirm-summary {
+      margin: 12px 0;
+      padding: 13px;
+      border-radius: 12px;
+      background: var(--sage-100);
+      border: 1px solid var(--sage-200);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink-900);
+    }
+
+    /* Card Stepper Footer Controls */
+    .stepper-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 4px 0;
+    }
+
+    .step-nav-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(41, 80, 64, 0.28);
+      background: var(--alabaster-50);
+      color: var(--sage-900);
+      font-family: var(--font-en-caps);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .step-nav-btn--next {
+      background: var(--sage-800);
+      border-color: var(--sage-800);
+      color: var(--alabaster-50);
+    }
+    .step-nav-btn:disabled { opacity: 0.35; cursor: default; }
+    .step-nav-btn .ar-text { font-size: 13px; letter-spacing: 0; text-transform: none; }
+
+    .step-counter {
+      font-family: var(--font-en-caps);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--ink-500);
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 10px 12px 8px;
+      font-size: 12px;
+      color: var(--ink-500);
+    }
+
+    @media (min-width: 768px) {
+      .keepsake-cover-card {
+        max-width: 410px;
+        padding: 34px 30px 30px;
+      }
+      .story-card {
+        padding: 34px 32px 30px;
+      }
+      .attire-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ribbon-cover, .silk-band, .rosette-medallion, .rosette-svg, .booklet-shell {
+        transition-duration: 0.01ms !important;
+      }
+      .story-card { animation: none; }
+    }
+
+    /* Critique pass: Hijri approximation + sample-time small print, wrap and contrast fixes */
+    .fine-note {
+      margin: 8px auto 0;
+      max-width: 34em;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #4f6259;
+      text-align: center;
+    }
+    .fine-note .fn-ar {
+      display: block;
+      font-family: var(--font-ar-ui);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .fine-note .fn-en { display: block; font-style: italic; }
+    .fine-note--schedule {
+      margin: 18px 0 0;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(179, 134, 52, 0.45);
+    }
+    .nw { white-space: nowrap; }
+    .cover-footer-hint { color: #4f6259; }
+
+    /* Critique pass: inline RSVP validation message */
+    .field-error {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #A5503E;
+      font-weight: 600;
+    }
+    .field-error .ar-text { display: block; font-family: var(--font-ar-ui); font-weight: 500; }
+    .field-input.is-invalid { border-color: #A5503E; box-shadow: 0 0 0 3px rgba(158, 75, 34, 0.12); }
+  </style>
+</head>
+<body class="cover-locked">
+
+  <!-- ============================================================
+       OPENING COVER: SUNLIT COTTON PAPER + SILK RIBBON & ROSETTE
+       ============================================================ -->
+  <section class="ribbon-cover" id="ribbonCover" aria-label="Eid al-Fitr Invitation Cover">
+    <div class="cover-topbar">
+      <div class="lang-switch" role="group" aria-label="Language mode">
+        <button type="button" class="lang-btn is-active" data-lang="dual"><!-- NATIVE-REVIEW -->EN / عربي</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ar"><!-- NATIVE-REVIEW -->العربية</button>
+      </div>
+    </div>
+
+    <div class="keepsake-cover-card">
+      <div class="cover-top-copy">
+        <!-- NATIVE-REVIEW -->
+        <span class="cover-kicker-ar ar-classic dual-ar">دعوة احتفال عيد الفطر المبارك · ١٤٤٨ هـ</span>
+        <span class="cover-kicker-en dual-en">Eid al-Fitr 1448 · Shawwal Celebration</span>
+        <svg class="cover-botanical-svg" viewBox="0 0 180 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 28 Q52 28 90 12 Q128 28 168 28" stroke="#B38634" stroke-width="1.1" opacity="0.72" />
+          <path d="M93 5 A7 7 0 1 0 93 18 A5.4 5.4 0 1 1 93 5 Z" fill="#295040" />
+          <circle cx="52" cy="23" r="2.2" fill="#BE6450" opacity="0.75" />
+          <circle cx="128" cy="23" r="2.2" fill="#BE6450" opacity="0.75" />
+        </svg>
+      </div>
+
+      <!-- Horizontal Sage-Silk Ribbon & 12-Petal Andalusian Star Rosette -->
+      <div class="ribbon-stage">
+        <div class="silk-band silk-band--left" aria-hidden="true"></div>
+        <div class="silk-band silk-band--right" aria-hidden="true"></div>
+        <button type="button" class="rosette-medallion" id="rosetteBtn" aria-label="Untie the ribbon and open Eid invitation">
+          <svg class="rosette-svg" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldFoil" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F2DC9F" />
+                <stop offset="50%" stop-color="#C89D46" />
+                <stop offset="100%" stop-color="#9A7126" />
+              </linearGradient>
+            </defs>
+            <!-- Outer 12-point Andalusian star-rosette -->
+            <g transform="translate(90 90)">
+              <rect x="-56" y="-56" width="112" height="112" rx="8" fill="#FDFBF6" stroke="url(#goldFoil)" stroke-width="2" />
+              <rect x="-56" y="-56" width="112" height="112" rx="8" fill="#FDFBF6" stroke="url(#goldFoil)" stroke-width="2" transform="rotate(30)" />
+              <rect x="-56" y="-56" width="112" height="112" rx="8" fill="#FDFBF6" stroke="url(#goldFoil)" stroke-width="2" transform="rotate(60)" />
+              <circle cx="0" cy="0" r="64" fill="#FDFBF6" stroke="url(#goldFoil)" stroke-width="1.6" />
+              <circle cx="0" cy="0" r="57" fill="none" stroke="#295040" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.55" />
+            </g>
+          </svg>
+          <span class="rosette-inner-text">
+            <!-- NATIVE-REVIEW -->
+            <span class="rosette-ar ar-display dual-ar">عِيد مُبَارَك</span>
+            <span class="rosette-en dual-en">Eid Mubarak</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="cover-bottom-copy">
+        <p class="cover-host-en dual-en">THE NASSAR FAMILY</p>
+        <!-- NATIVE-REVIEW -->
+        <p class="cover-host-ar ar-display dual-ar">عائلة نصّار</p>
+        <p class="cover-date-small">
+          <span class="dual-en">Tuesday, March 9, 2027 · Eid Brunch</span>
+          <!-- NATIVE-REVIEW -->
+          <span class="ar-only ar-text">الثلاثاء ١ شوّال ١٤٤٨ هـ · فطور وغداء العيد</span>
+        </p>
+
+        <button type="button" class="untie-btn" id="untieBtn">
+          <span class="dual-en">Untie the Ribbon</span>
+          <span class="dual-en dual-ar" aria-hidden="true">·</span>
+          <!-- NATIVE-REVIEW -->
+          <span class="ar-text dual-ar">افتح الدعوة</span>
+        </button>
+      </div>
+    </div>
+
+    <p class="cover-footer-hint">
+      <span class="dual-en">Paradise Valley, Arizona · 1 Shawwal 1448 AH</span>
+      <!-- NATIVE-REVIEW -->
+      <span class="ar-only ar-text">بارادايس فالي، أريزونا · ١ شوّال ١٤٤٨ هـ</span>
+    </p>
+  </section>
+
+  <!-- ============================================================
+       OPENED KEEPSAKE BOOKLET (4 INTERACTIVE STORY CARDS)
+       ============================================================ -->
+  <div class="booklet-shell" id="bookletShell" aria-hidden="true">
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <div class="brand-mark">
+          <span class="dual-en">NASSAR EID</span>
+          <!-- NATIVE-REVIEW -->
+          <span class="ar-only ar-display">عيد عائلة نصّار</span>
+        </div>
+        <div class="top-actions">
+          <div class="lang-switch" role="group" aria-label="Language mode">
+            <button type="button" class="lang-btn is-active" data-lang="dual"><!-- NATIVE-REVIEW -->EN / عربي</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ar"><!-- NATIVE-REVIEW -->العربية</button>
+          </div>
+          <button type="button" class="retie-btn" id="retieBtn">
+            <span class="dual-en">Cover</span>
+            <!-- NATIVE-REVIEW -->
+            <span class="ar-only ar-text">الغلاف</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="booklet-main">
+      <!-- 4-Step Interactive Card Switcher -->
+      <nav class="step-strip" aria-label="Invitation cards">
+        <button type="button" class="step-pill is-active" data-step="0">
+          <span class="step-pill-num ltr-num" dir="ltr">01</span>
+          <span class="dual-en">Greeting</span>
+          <!-- NATIVE-REVIEW -->
+          <span class="ar-only ar-text">التهنئة</span>
+        </button>
+        <button type="button" class="step-pill" data-step="1">
+          <span class="step-pill-num ltr-num" dir="ltr">02</span>
+          <span class="dual-en">Brunch</span>
+          <!-- NATIVE-REVIEW -->
+          <span class="ar-only ar-text">الاحتفال</span>
+        </button>
+        <button type="button" class="step-pill" data-step="2">
+          <span class="step-pill-num ltr-num" dir="ltr">03</span>
+          <span class="dual-en">Garden</span>
+          <!-- NATIVE-REVIEW -->
+          <span class="ar-only ar-text">المكان</span>
+        </button>
+        <button type="button" class="step-pill" data-step="3">
+          <span class="step-pill-num ltr-num" dir="ltr">04</span>
+          <span class="dual-en">RSVP</span>
+          <!-- NATIVE-REVIEW -->
+          <span class="ar-only ar-text">الحضور</span>
+        </button>
+      </nav>
+
+      <!-- CARD 01: EID MUBARAK GREETING & COUNTDOWN -->
+      <section class="story-card card-center is-active" data-card="0">
+        <svg class="scallop-top" viewBox="0 0 180 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M10 24 Q50 24 90 10 Q130 24 170 24" stroke="#B38634" stroke-width="1.1" opacity="0.7" />
+          <polygon points="90,3 93,9 99,11 93,13 90,19 87,13 81,11 87,9" fill="#BE6450" />
+        </svg>
+
+        <!-- NATIVE-REVIEW -->
+        <p class="bismillah-ar ar-classic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="bismillah-en dual-en">In the Name of Allah, the Most Gracious, the Most Merciful</p>
+
+        <!-- NATIVE-REVIEW -->
+        <h1 class="eid-title-ar ar-display dual-ar">عِيد مُبَارَك</h1>
+        <p class="eid-title-en dual-en">Eid Mubarak</p>
+
+        <div class="host-line">
+          <!-- NATIVE-REVIEW -->
+          <p class="host-lead-ar ar-classic dual-ar">كل عام وأنتم بخير! تتشرف عائلة نصّار بدعوتكم لمشاركتنا فرحة عيد الفطر المبارك على مائدة فطور وغداء العيد</p>
+          <p class="host-lead-en dual-en">With joyful hearts, we warmly invite you and your family to celebrate the blessings of Eid al-Fitr over a sunlit morning brunch in the garden.</p>
+        </div>
+
+        <div class="host-family-badge">
+          <span class="host-family-en dual-en">HOSTED BY THE NASSAR FAMILY</span>
+          <!-- NATIVE-REVIEW -->
+          <span class="host-family-ar ar-display dual-ar">بضيافة عائلة نصّار</span>
+        </div>
+
+        <p style="margin: 6px 0 0; font-family: var(--font-en-caps); font-size: 12.5px; letter-spacing: 0.14em; color: var(--sage-900); font-weight: 600;" class="dual-en">
+          TUESDAY, MARCH 9, 2027 · <span class="nw">10:30 AM – 2:30 PM</span>
+        </p>
+        <!-- NATIVE-REVIEW -->
+        <p style="margin: 4px 0 0; font-family: var(--font-ar-classic); font-size: 17px; color: var(--sage-900);" class="dual-ar">
+          الثلاثاء ١ شوّال ١٤٤٨ هـ · الموافق ٩ مارس ٢٠٢٧ · <span class="nw">١٠:٣٠ صباحاً</span>
+        </p>
+        <p class="fine-note hijri-approx">
+          <span class="fn-en dual-en">Hijri date approximate, subject to moon sighting</span>
+          <!-- NATIVE-REVIEW -->
+          <span class="fn-ar ar-text dual-ar" lang="ar" dir="rtl">التاريخ الهجري تقريبي حسب رؤية الهلال</span>
+        </p>
+
+        <!-- Authentic Sunnah Eid Greeting -->
+        <div class="taqabbal-box">
+          <!-- NATIVE-REVIEW -->
+          <p class="taqabbal-ar ar-classic">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</p>
+          <p class="taqabbal-en dual-en">“May Allah accept [our fasting and good deeds] from us and from you.”</p>
+        </div>
+
+        <div class="countdown-strip">
+          <p class="cd-heading">
+            <span class="dual-en">Countdown to Eid Morning</span>
+            <!-- NATIVE-REVIEW -->
+            <span class="ar-only ar-text">العد التنازلي لصباح العيد</span>
+          </p>
+          <div class="cd-grid" dir="ltr" aria-live="polite">
+            <div class="cd-cell">
+              <span class="cd-val" id="eidDays">00</span>
+              <span class="cd-unit dual-en">Days</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="cd-unit-ar dual-ar">يوم</span>
+            </div>
+            <div class="cd-cell">
+              <span class="cd-val" id="eidHours">00</span>
+              <span class="cd-unit dual-en">Hours</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="cd-unit-ar dual-ar">ساعة</span>
+            </div>
+            <div class="cd-cell">
+              <span class="cd-val" id="eidMins">00</span>
+              <span class="cd-unit dual-en">Mins</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="cd-unit-ar dual-ar">دقيقة</span>
+            </div>
+            <div class="cd-cell">
+              <span class="cd-val" id="eidSecs">00</span>
+              <span class="cd-unit dual-en">Secs</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="cd-unit-ar dual-ar">ثانية</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARD 02: EID MORNING FESTIVITIES & BRUNCH -->
+      <section class="story-card" data-card="1">
+        <div class="card-center">
+          <p class="sec-eyebrow">
+            <span class="dual-en">Morning of Shawwal</span>
+            <!-- NATIVE-REVIEW -->
+            <span class="ar-only ar-text">بهجة صباح شوّال</span>
+          </p>
+          <!-- NATIVE-REVIEW -->
+          <h2 class="sec-title-ar ar-display dual-ar">برنامج احتفال العيد</h2>
+          <p class="sec-title-en dual-en">Festivities &amp; Brunch Table</p>
+        </div>
+
+        <div class="fest-list">
+          <article class="fest-item">
+            <div class="fest-time">
+              <span class="dual-en">10:30 AM · FOLLOWING EID PRAYER</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="ar-text dual-ar">١٠:٣٠ صباحاً · بعد صلاة العيد</span>
+            </div>
+            <h3 class="fest-title-en dual-en">Arabic Coffee &amp; Fresh Ma'amoul</h3>
+            <!-- NATIVE-REVIEW -->
+            <p class="fest-title-ar ar-classic dual-ar">القهوة العربية ومعمول العيد</p>
+            <p class="fest-desc dual-en">Warm cardamom qahwa, homemade pistachio &amp; date ma'amoul, and chilled Damascus rosewater lemonade.</p>
+            <!-- NATIVE-REVIEW -->
+            <p class="fest-desc-ar ar-text dual-ar">قهوة عربية بالهيل، معمول الفستق والتمر المنزلي، وعصير الليمون بماء الورد.</p>
+          </article>
+
+          <article class="fest-item fest-item--rose">
+            <div class="fest-time">
+              <span class="dual-en">11:15 AM</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="ar-text dual-ar">١١:١٥ صباحاً</span>
+            </div>
+            <h3 class="fest-title-en dual-en">Festive Eid Garden Brunch</h3>
+            <!-- NATIVE-REVIEW -->
+            <p class="fest-title-ar ar-classic dual-ar">مائدة فطور وغداء العيد</p>
+            <p class="fest-desc dual-en">A sunlit spread of warm manakeesh, spiced shakshuka, labneh, fresh fruit, and crisp pistachio baklava.</p>
+            <!-- NATIVE-REVIEW -->
+            <p class="fest-desc-ar ar-text dual-ar">بوفيه احتفالي يضم المناقيش الساخنة، الشكشوكة، اللبنة، الفواكه الموسمية وبقلاوة الفستق.</p>
+          </article>
+
+          <article class="fest-item">
+            <div class="fest-time">
+              <span class="dual-en">12:30 PM · FOR THE LITTLE ONES</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="ar-text dual-ar">١٢:٣٠ ظهراً · لفرحة الأطفال</span>
+            </div>
+            <h3 class="fest-title-en dual-en">Eidiya Envelopes &amp; Henna Corner</h3>
+            <!-- NATIVE-REVIEW -->
+            <p class="fest-title-ar ar-classic dual-ar">توزيع العيدية وركن الحناء والأطفال</p>
+            <p class="fest-desc dual-en">Traditional Eidiya gift envelopes for every child, botanical henna artistry, and a shaded lawn play area.</p>
+            <!-- NATIVE-REVIEW -->
+            <p class="fest-desc-ar ar-text dual-ar">توزيع أظرف العيدية للأطفال، ركن نقش الحناء، ومساحة ألعاب ظليلة في الحديقة.</p>
+          </article>
+
+          <article class="fest-item">
+            <div class="fest-time">
+              <span class="dual-en">1:30 PM</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="ar-text dual-ar">١:٣٠ ظهراً</span>
+            </div>
+            <h3 class="fest-title-en dual-en">Jasmine Pergola Family Portraits</h3>
+            <!-- NATIVE-REVIEW -->
+            <p class="fest-title-ar ar-classic dual-ar">صور تذكارية للعائلة والأحبة</p>
+            <p class="fest-desc dual-en">Capture your Eid outfits together beneath the floral pergola before afternoon tea and parting sweets.</p>
+            <!-- NATIVE-REVIEW -->
+            <p class="fest-desc-ar ar-text dual-ar">التقاط صور عائلية جميلة بملابس العيد تحت عريشة الياسمين مع الشاي والحلويات.</p>
+          </article>
+        </div>
+        <p class="fine-note fine-note--schedule sample-times">
+          <span class="fn-en dual-en">Sample times, customized to your city and date</span>
+          <!-- NATIVE-REVIEW -->
+          <span class="fn-ar ar-text dual-ar" lang="ar" dir="rtl">أوقات تجريبية تُخصَّص حسب مدينتكم وتاريخكم</span>
+        </p>
+      </section>
+
+      <!-- CARD 03: GARDEN VENUE, ATTIRE & CALENDAR -->
+      <section class="story-card" data-card="2">
+        <div class="card-center">
+          <p class="sec-eyebrow">
+            <span class="dual-en">Venue &amp; Details</span>
+            <!-- NATIVE-REVIEW -->
+            <span class="ar-only ar-text">المكان والتفاصيل</span>
+          </p>
+          <!-- NATIVE-REVIEW -->
+          <h2 class="sec-title-ar ar-display dual-ar">حديقة الاحتفال</h2>
+          <p class="sec-title-en dual-en">Where We Celebrate</p>
+        </div>
+
+        <div class="venue-panel">
+          <h3 class="venue-name-en dual-en">The Jasmine Courtyard Pavilion</h3>
+          <!-- NATIVE-REVIEW -->
+          <p class="venue-name-ar ar-classic dual-ar">جناح حديقة الياسمين</p>
+          <p class="venue-addr dual-en">6120 E Lincoln Dr, Paradise Valley, AZ 85253</p>
+          <!-- NATIVE-REVIEW -->
+          <p class="venue-addr ar-text dual-ar">٦١٢٠ شرق طريق لينكولن، بارادايس فالي، أريزونا <span class="ltr-num">85253</span></p>
+
+          <div class="btn-row">
+            <a class="btn-sage" href="https://maps.google.com/?q=Paradise+Valley,+AZ+85253" target="_blank" rel="noopener noreferrer">
+              <span class="dual-en">Open Google Maps</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="ar-text dual-ar">الاتجاهات على الخريطة</span>
+            </a>
+            <button type="button" class="btn-outline" id="eidIcsBtn">
+              <span class="dual-en">Add to Calendar (.ics)</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="ar-text dual-ar">إضافة للتقويم</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="attire-cards">
+          <div class="info-chip">
+            <div class="info-chip-head">
+              <span class="info-chip-en dual-en">Festive Attire</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="info-chip-ar ar-text dual-ar">ملابس العيد</span>
+            </div>
+            <p class="fest-desc dual-en">Festive Eid wear — sunlit pastels, ivory, sage, or traditional celebration attire.</p>
+            <!-- NATIVE-REVIEW -->
+            <p class="fest-desc-ar ar-text dual-ar">ملابس العيد الاحتفالية بألوان الربيع الهادئة أو الأزياء التراثية الأنيقة.</p>
+          </div>
+
+          <div class="info-chip">
+            <div class="info-chip-head">
+              <span class="info-chip-en dual-en">Parking &amp; Garden</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="info-chip-ar ar-text dual-ar">المواقف والحديقة</span>
+            </div>
+            <p class="fest-desc dual-en">Complimentary garden parking, stroller-friendly paths, and shaded seating throughout.</p>
+            <!-- NATIVE-REVIEW -->
+            <p class="fest-desc-ar ar-text dual-ar">مواقف سيارات مجانية وممرات مريحة لعربات الأطفال وجلسات ظليلة.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CARD 04: INTERACTIVE SAMPLE RSVP -->
+      <section class="story-card" data-card="3">
+        <div class="card-center">
+          <div class="sample-pill">
+            <span class="dual-en">Sample Interactive RSVP</span>
+            <span class="dual-en dual-ar" aria-hidden="true">·</span>
+            <!-- NATIVE-REVIEW -->
+            <span class="ar-text dual-ar">نموذج تجريبي لتأكيد الحضور</span>
+          </div>
+          <!-- NATIVE-REVIEW -->
+          <h2 class="sec-title-ar ar-display dual-ar">تأكيد الحضور</h2>
+          <p class="sec-title-en dual-en">Kindly Reply by March 3</p>
+        </div>
+
+        <form class="rsvp-form" id="eidRsvpForm" novalidate>
+          <div class="field-group">
+            <label class="field-label" for="eidGuestName">
+              <span class="dual-en">Family or Full Name *</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="ar-text dual-ar">الاسم الكامل أو اسم العائلة *</span>
+            </label>
+            <input class="field-input" id="eidGuestName" type="text" required placeholder="e.g., Nadia &amp; Rami Al-Farooq" data-ph-en="e.g., Nadia &amp; Rami Al-Farooq" data-ph-ar="مثال: نادية ورامي الفاروق" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="eidGuestContact">
+              <span class="dual-en">Email or Phone *</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="ar-text dual-ar">البريد الإلكتروني أو الهاتف *</span>
+            </label>
+            <input class="field-input" id="eidGuestContact" type="text" dir="ltr" required placeholder="name@example.com or (602) 555-0148" />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">
+              <span class="dual-en">Will you celebrate Eid with us? *</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="ar-text dual-ar">هل ستشاركوننا فرحة العيد؟ *</span>
+            </span>
+            <div class="two-col">
+              <button type="button" class="choice-btn is-selected" data-eid-attend="yes">
+                <span class="dual-en">Joyfully Celebrating</span>
+                <!-- NATIVE-REVIEW -->
+                <span class="ar-text dual-ar">يسعدنا المشاركة</span>
+              </button>
+              <button type="button" class="choice-btn" data-eid-attend="no">
+                <span class="dual-en">Sending Eid Wishes</span>
+                <!-- NATIVE-REVIEW -->
+                <span class="ar-text dual-ar">عيد مبارك من بعيد</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="two-col" id="eidCountsRow">
+            <div class="field-group">
+              <label class="field-label" for="eidAdults">
+                <span class="dual-en">Adults</span>
+                <!-- NATIVE-REVIEW -->
+                <span class="ar-text dual-ar">الكبار</span>
+              </label>
+              <select class="field-select" id="eidAdults">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5+</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="eidKids">
+                <span class="dual-en">Children</span>
+                <!-- NATIVE-REVIEW -->
+                <span class="ar-text dual-ar">الأطفال</span>
+              </label>
+              <select class="field-select" id="eidKids">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4+</option>
+              </select>
+            </div>
+          </div>
+          <p class="field-helper" id="eidiyaHelper">
+            <span class="dual-en">So we prepare enough Eidiya envelopes for every child!</span>
+            <!-- NATIVE-REVIEW -->
+            <span class="ar-only ar-text">لنجهّز أظرف العيدية لكل طفل بكل محبة!</span>
+          </p>
+
+          <div class="field-group">
+            <label class="field-label" for="eidDietary">
+              <span class="dual-en">Allergies or Dietary Notes (Optional)</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="ar-text dual-ar">ملاحظات غذائية أو حساسية (اختياري)</span>
+            </label>
+            <input class="field-input" id="eidDietary" type="text" placeholder="e.g., Pistachio/nut allergy, dairy-free..." data-ph-en="e.g., Pistachio/nut allergy, dairy-free..." data-ph-ar="مثال: حساسية من الفستق أو المكسرات، خالٍ من الحليب" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="eidNote">
+              <span class="dual-en">Eid Mubarak Greeting for the Family</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="ar-text dual-ar">تهنئة عيد مبارك للعائلة</span>
+            </label>
+            <textarea class="field-textarea" id="eidNote" rows="2" placeholder="Eid Mubarak! Wishing your family joy and blessings..." data-ph-en="Eid Mubarak! Wishing your family joy and blessings..." data-ph-ar="عيد مبارك! نتمنى لعائلتكم الفرح والبركات"></textarea>
+          </div>
+
+          <p class="field-error" id="eidRsvpFormError" role="alert" hidden>
+            <span class="dual-en">Please enter your name and an email or phone so the hosts know who is replying.</span>
+            <!-- NATIVE-REVIEW -->
+            <span class="ar-text dual-ar" lang="ar" dir="rtl">يُرجى كتابة الاسم والبريد الإلكتروني أو رقم الهاتف ليعرف المضيفون صاحب الرد.</span>
+          </p>
+          <button type="submit" class="submit-btn" id="eidSubmitBtn">
+            <span class="dual-en">Confirm Sample RSVP</span>
+            <span class="dual-en dual-ar" aria-hidden="true">·</span>
+            <!-- NATIVE-REVIEW -->
+            <span class="ar-text dual-ar">تأكيد الرد التجريبي</span>
+          </button>
+
+          <p class="demo-caption">
+            <span class="dual-en">Sample preview only — responses are stored locally in your browser.</span>
+            <!-- NATIVE-REVIEW -->
+            <span class="ar-only ar-text">نسخة عرض تجريبية فقط — لا يتم إرسال البيانات إلى أي خادم.</span>
+          </p>
+        </form>
+
+        <div class="rsvp-confirmed" id="eidConfirmed" role="status" aria-live="polite">
+          <div class="confirm-badge" aria-hidden="true">✦</div>
+          <!-- NATIVE-REVIEW -->
+          <h3 class="sec-title-ar ar-display dual-ar">عيد مبارك · تم تسجيل ردكم</h3>
+          <p class="sec-title-en dual-en">Eid Mubarak — Sample RSVP Recorded</p>
+          <div class="confirm-summary" id="eidSummary"></div>
+          <div class="btn-row">
+            <button type="button" class="btn-sage" id="eidConfirmedIcsBtn">
+              <span class="dual-en">Save to Calendar</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="ar-text dual-ar">حفظ في التقويم</span>
+            </button>
+            <button type="button" class="btn-outline" id="eidEditBtn">
+              <span class="dual-en">Edit Response</span>
+              <!-- NATIVE-REVIEW -->
+              <span class="ar-text dual-ar">تعديل الرد</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card Prev / Next Footer Bar -->
+      <div class="stepper-footer">
+        <button type="button" class="step-nav-btn" id="prevCardBtn" disabled>
+          <span class="dual-en">← Previous</span>
+          <!-- NATIVE-REVIEW -->
+          <span class="ar-only ar-text">السابق</span>
+        </button>
+        <span class="step-counter ltr-num" dir="ltr" id="stepCounter">01 / 04</span>
+        <button type="button" class="step-nav-btn step-nav-btn--next" id="nextCardBtn">
+          <span class="dual-en">Next →</span>
+          <!-- NATIVE-REVIEW -->
+          <span class="ar-only ar-text">التالي</span>
+        </button>
+      </div>
+
+      <footer class="site-footer">
+        <span class="dual-en">Sealed &amp; Sweet Invites · Eid al-Fitr Prototype (Sample Names &amp; Dates)</span>
+        <!-- NATIVE-REVIEW -->
+        <span class="ar-only ar-text">سيلد آند سويت · نموذج دعوة عيد الفطر المبارك (أسماء وتواريخ تجريبية)</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const bodyEl = document.body;
+      const ribbonCover = document.getElementById('ribbonCover');
+      const bookletShell = document.getElementById('bookletShell');
+      const untieBtn = document.getElementById('untieBtn');
+      const rosetteBtn = document.getElementById('rosetteBtn');
+      const retieBtn = document.getElementById('retieBtn');
+
+      const cards = Array.from(document.querySelectorAll('.story-card'));
+      const pills = Array.from(document.querySelectorAll('.step-pill'));
+      const prevBtn = document.getElementById('prevCardBtn');
+      const nextBtn = document.getElementById('nextCardBtn');
+      const stepCounter = document.getElementById('stepCounter');
+
+      let currentMode = 'dual';
+      let currentStep = 0;
+      let isOpen = false;
+      let attendChoice = 'yes';
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const arDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      function fmtNum(n, pad2 = true) {
+        const s = pad2 ? String(n).padStart(2, '0') : String(n);
+        return currentMode === 'ar' ? s.replace(/\d/g, d => arDigits[Number(d)]) : s;
+      }
+
+      function setLanguage(mode) {
+        currentMode = mode;
+        htmlEl.setAttribute('data-mode', mode);
+        htmlEl.setAttribute('dir', mode === 'ar' ? 'rtl' : 'ltr');
+        htmlEl.setAttribute('lang', mode === 'ar' ? 'ar' : 'en');
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('is-active', b.dataset.lang === mode));
+        updateCountdown();
+        document.querySelectorAll('[data-ph-ar]').forEach(el => {
+          el.setAttribute('placeholder', mode === 'ar' ? el.dataset.phAr : mode === 'en' ? el.dataset.phEn : el.dataset.phEn + ' / ' + el.dataset.phAr);
+        });
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.addEventListener('click', () => setLanguage(b.dataset.lang));
+      });
+
+      function goToStep(idx) {
+        currentStep = Math.max(0, Math.min(cards.length - 1, idx));
+        cards.forEach((c, i) => c.classList.toggle('is-active', i === currentStep));
+        pills.forEach((p, i) => p.classList.toggle('is-active', i === currentStep));
+        prevBtn.disabled = currentStep === 0;
+        nextBtn.disabled = currentStep === cards.length - 1;
+        stepCounter.textContent = '0' + (currentStep + 1) + ' / 0' + cards.length;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      pills.forEach(p => p.addEventListener('click', () => goToStep(Number(p.dataset.step))));
+      prevBtn.addEventListener('click', () => goToStep(currentStep - 1));
+      nextBtn.addEventListener('click', () => goToStep(currentStep + 1));
+
+      function openBooklet() {
+        if (isOpen) return;
+        isOpen = true;
+        if (prefersReduced) {
+          ribbonCover.classList.add('is-gone');
+          bodyEl.classList.remove('cover-locked');
+          bookletShell.setAttribute('aria-hidden', 'false');
+          bookletShell.classList.add('is-visible');
+          return;
+        }
+        ribbonCover.classList.add('is-untying');
+        setTimeout(() => {
+          ribbonCover.classList.add('is-opening');
+          bodyEl.classList.remove('cover-locked');
+          bookletShell.setAttribute('aria-hidden', 'false');
+          bookletShell.classList.add('is-visible');
+        }, 580);
+        setTimeout(() => {
+          if (isOpen) ribbonCover.classList.add('is-gone');
+        }, 1450);
+      }
+
+      function closeBooklet() {
+        if (!isOpen) return;
+        isOpen = false;
+        ribbonCover.classList.remove('is-gone');
+        void ribbonCover.offsetWidth;
+        ribbonCover.classList.remove('is-opening', 'is-untying');
+        bodyEl.classList.add('cover-locked');
+        bookletShell.classList.remove('is-visible');
+        bookletShell.setAttribute('aria-hidden', 'true');
+      }
+
+      untieBtn.addEventListener('click', openBooklet);
+      rosetteBtn.addEventListener('click', openBooklet);
+      retieBtn.addEventListener('click', closeBooklet);
+
+      // Live Countdown to Tuesday, March 9, 2027 at 10:30 AM America/Phoenix (UTC-7)
+      const targetTime = new Date('2027-03-09T10:30:00-07:00').getTime();
+      const eidDays = document.getElementById('eidDays');
+      const eidHours = document.getElementById('eidHours');
+      const eidMins = document.getElementById('eidMins');
+      const eidSecs = document.getElementById('eidSecs');
+
+      function updateCountdown() {
+        const diff = Math.max(0, targetTime - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        eidDays.textContent = fmtNum(d, false);
+        eidHours.textContent = fmtNum(h, true);
+        eidMins.textContent = fmtNum(m, true);
+        eidSecs.textContent = fmtNum(s, true);
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // .ics Calendar Download
+      function downloadIcs() {
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Sealed & Sweet Invites//Eid al-Fitr Prototype//EN',
+          'CALSCALE:GREGORIAN',
+          'BEGIN:VEVENT',
+          'UID:eid-al-fitr-2027-nassar@sealedandsweet.example',
+          'DTSTAMP:20261224T070000Z',
+          'DTSTART:20270309T173000Z',
+          'DTEND:20270309T213000Z',
+          'SUMMARY:Eid al-Fitr Garden Brunch with The Nassar Family',
+          'DESCRIPTION:Eid Mubarak! Taqabbal Allahu minna wa minkum. Celebrate Eid al-Fitr with Arabic coffee, ma\'amoul, festive brunch, Eidiya envelopes & henna corner.',
+          'LOCATION:The Jasmine Courtyard Pavilion\, 6120 E Lincoln Dr\, Paradise Valley\, AZ 85253',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'eid-al-fitr-brunch-2027.ics';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      document.getElementById('eidIcsBtn').addEventListener('click', downloadIcs);
+      document.getElementById('eidConfirmedIcsBtn').addEventListener('click', downloadIcs);
+
+      // RSVP Toggles
+      const eidCountsRow = document.getElementById('eidCountsRow');
+      const eidiyaHelper = document.getElementById('eidiyaHelper');
+      document.querySelectorAll('[data-eid-attend]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          attendChoice = btn.dataset.eidAttend;
+          document.querySelectorAll('[data-eid-attend]').forEach(b => b.classList.toggle('is-selected', b === btn));
+          const show = attendChoice === 'yes';
+          eidCountsRow.style.display = show ? '' : 'none';
+          eidiyaHelper.style.display = show ? '' : 'none';
+        });
+      });
+
+      const eidRsvpForm = document.getElementById('eidRsvpForm');
+      const eidConfirmed = document.getElementById('eidConfirmed');
+      const eidSummary = document.getElementById('eidSummary');
+
+      eidRsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const reqName = document.getElementById('eidGuestName');
+        const reqContact = document.getElementById('eidGuestContact');
+        const formError = document.getElementById('eidRsvpFormError');
+        const missing = [reqName, reqContact].filter(el => !el.value.trim());
+        [reqName, reqContact].forEach(el => el.classList.toggle('is-invalid', missing.includes(el)));
+        if (missing.length) {
+          formError.hidden = false;
+          missing[0].focus({ preventScroll: false });
+          return;
+        }
+        formError.hidden = true;
+      ['eidGuestName', 'eidGuestContact'].forEach(id => document.getElementById(id).addEventListener('input', (e) => {
+        if (e.target.value.trim()) e.target.classList.remove('is-invalid');
+        const fe = document.getElementById('eidRsvpFormError');
+        if (document.getElementById('eidGuestName').value.trim() && document.getElementById('eidGuestContact').value.trim()) fe.hidden = true;
+      }));
+        const name = document.getElementById('eidGuestName').value.trim() || 'Dear Guest';
+        const adults = document.getElementById('eidAdults').value;
+        const kids = document.getElementById('eidKids').value;
+        const dietary = document.getElementById('eidDietary').value.trim();
+
+        if (currentMode === 'ar') {
+          // NATIVE-REVIEW
+          eidSummary.innerHTML = attendChoice === 'yes'
+            ? '<strong>' + escapeHtml(name) + '</strong><br/>يسعدنا مشاركتكم احتفال عيد الفطر (' + adults + ' كبار، ' + kids + ' أطفال — أظرف العيدية جاهزة!)' + (dietary ? '<br/>ملاحظات: ' + escapeHtml(dietary) : '')
+            : '<strong>' + escapeHtml(name) + '</strong><br/>عيد مبارك لكم ولعائلتكم، وتقبّل الله منّا ومنكم.';
+        } else {
+          eidSummary.innerHTML = attendChoice === 'yes'
+            ? '<strong>' + escapeHtml(name) + '</strong><br/>Joyfully celebrating Eid Brunch (' + adults + ' adult' + (adults === '1' ? '' : 's') + (kids !== '0' ? ', ' + kids + ' child' + (kids === '1' ? '' : 'ren') + ' — Eidiya ready!' : '') + ')' + (dietary ? '<br/>Dietary: ' + escapeHtml(dietary) : '')
+            : '<strong>' + escapeHtml(name) + '</strong><br/>Warm Eid Mubarak wishes received! We will be thinking of you.';
+        }
+        eidRsvpForm.classList.add('is-hidden');
+        eidConfirmed.classList.add('is-shown');
+      });
+
+      document.getElementById('eidEditBtn').addEventListener('click', () => {
+        eidConfirmed.classList.remove('is-shown');
+        eidRsvpForm.classList.remove('is-hidden');
+      });
+
+      function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+    })();
+  </script>
+</body>
+</html>
