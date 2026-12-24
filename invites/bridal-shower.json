@@ -193,5 +193,7 @@
   ],
   "hostContactName": "Margaret and Elise",
   "hostEmail": "nora.shower@example.com",
-  "hostPhone": "(480) 555-0126"
+  "hostPhone": "(480) 555-0126",
+  "guestListToken": "iDQWOJwZso6MlxYRGjUuYAmK",
+  "journey": "bridal-shower"
 }

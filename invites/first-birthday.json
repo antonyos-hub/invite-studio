@@ -194,5 +194,7 @@
   ],
   "hostContactName": "Anne and James",
   "hostEmail": "harper.family@example.com",
-  "hostPhone": "(602) 555-0181"
+  "hostPhone": "(602) 555-0181",
+  "guestListToken": "NERdbMFwck8hPG0pw3rFP40x",
+  "journey": "first-birthday"
 }

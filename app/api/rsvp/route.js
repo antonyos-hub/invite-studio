@@ -1,4 +1,5 @@
-import { saveRsvp } from "../../../lib/rsvp.js";
+import { readReply, saveRsvp } from "../../../lib/rsvp.js";
+import { readReplyCookie, replyCookieHeader } from "../../../lib/guest-auth.js";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +31,25 @@ async function readLimitedBody(request) {
   return new TextDecoder().decode(bytes);
 }
 
+export async function GET(request) {
+  const slug = new URL(request.url).searchParams.get("slug") || "";
+  const cookie = readReplyCookie(request, slug);
+  if (!cookie) return Response.json({ ok: true, reply: null });
+  const reply = await readReply(slug, cookie.id, cookie.token);
+  if (!reply) return Response.json({ ok: true, reply: null });
+  return Response.json({
+    ok: true,
+    reply: {
+      name: reply.guest_name,
+      attending: reply.attending,
+      guestCount: reply.guest_count,
+      meal: reply.meal || "",
+      note: reply.notes || "",
+      notes: reply.message || reply.notes || "",
+    },
+  });
+}
+
 export async function POST(request) {
   const raw = await readLimitedBody(request);
   if (raw == null) {
@@ -44,14 +64,23 @@ export async function POST(request) {
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     return Response.json({ error: "Please send the RSVP again." }, { status: 400 });
   }
+  const slug = String(body.slug || "");
+  const cookie = readReplyCookie(request, slug);
   const result = await saveRsvp({
-    slug: String(body.slug || ""),
+    slug,
     name: body.name,
     attending: body.attending,
     guestCount: Number(body.guestCount),
+    meal: body.meal,
+    note: body.note,
+    notes: body.notes,
     message: body.message,
     request,
+    replyId: cookie?.id,
+    replyToken: cookie?.token,
   });
   if (!result.ok) return Response.json({ error: result.error }, { status: result.status });
-  return Response.json({ ok: true });
+  const headers = {};
+  if (result.id && result.token) headers["set-cookie"] = replyCookieHeader(request, slug, result.id, result.token);
+  return Response.json({ ok: true, demo: Boolean(result.demo), updated: Boolean(result.updated) }, { headers });
 }

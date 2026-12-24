@@ -179,5 +179,7 @@
   ],
   "hostContactName": "the Whitakers",
   "hostEmail": "whitaker.shower@example.com",
-  "hostPhone": "(602) 555-0133"
+  "hostPhone": "(602) 555-0133",
+  "guestListToken": "11vfpWSC4pMpjh69ZvcwRmbG",
+  "journey": "baby-shower"
 }
