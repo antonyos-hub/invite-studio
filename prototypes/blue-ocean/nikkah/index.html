@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Amina &amp; Bilal · آمنة وبلال — Nikkah Invitation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23632837'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23dab975' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23dab975'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./assets/fonts/fonts.css" />
+  <style>
+    :root {
+      --table-bg: #ebe2d5;
+      --table-deep: #dfd3c2;
+      --pearl: #fbf8f3;
+      --blush-sand: #f4ebe1;
+      --burgundy: #632837;
+      --burgundy-deep: #481b27;
+      --burgundy-soft: #824050;
+      --gold-dark: #936f2e;
+      --gold: #b88f46;
+      --gold-light: #dab975;
+      --gold-pale: #f2e1ba;
+      --ink: #291f1d;
+      --ink-muted: #655551;
+      --border-gold: rgba(184, 143, 70, 0.42);
+      --border-burg: rgba(99, 40, 55, 0.2);
+      --shadow-folio: 0 28px 75px rgba(56, 26, 34, 0.18), 0 6px 18px rgba(56, 26, 34, 0.08);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Jost', system-ui, sans-serif;
+      --font-ar-kufi: 'Reem Kufi', 'Amiri', sans-serif;
+      --font-ar-serif: 'Amiri', Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--table-bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-serif);
+      background:
+        radial-gradient(ellipse at 50% 0%, #f6f0e7 0%, var(--table-bg) 55%, var(--table-deep) 100%);
+      overflow-x: hidden;
+    }
+
+    body.folio-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* Fine cotton stationery grain */
+    .paper-texture {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 95;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+
+    /* Language visibility */
+    html[data-lang="en"] .only-ar { display: none !important; }
+    html[data-lang="ar"] .only-en { display: none !important; }
+    html[data-lang="ar"] body { font-family: var(--font-ar-serif); }
+    html[data-lang="ar"] .app-monogram { font-style: normal; }
+
+    .ar-kufi { font-family: var(--font-ar-kufi); direction: rtl; unicode-bidi: isolate; }
+    .ar-serif { font-family: var(--font-ar-serif); direction: rtl; unicode-bidi: isolate; }
+
+    /* =========================================================
+       STAGE 1: ILLUMINATED VELLUM BELLY-BAND FOLIO (CLOSED)
+       ========================================================= */
+    .folio-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 251, 245, 0.72) 0%, rgba(226, 214, 198, 0.96) 72%);
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    .folio-stage.is-gone {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-lang-toggle {
+      position: absolute;
+      top: max(14px, env(safe-area-inset-top));
+      inset-inline-end: 16px;
+      z-index: 70;
+      display: flex;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(251, 248, 243, 0.88);
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 4px 14px rgba(72, 27, 39, 0.08);
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--burgundy);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .lang-btn.ar-b {
+      font-family: var(--font-ar-kufi);
+      letter-spacing: 0;
+      font-size: 12.5px;
+    }
+    .lang-btn.active {
+      background: var(--burgundy);
+      color: var(--gold-pale);
+    }
+
+    /* Closed Gatefold Folio Card */
+    .folio-card {
+      position: relative;
+      width: min(366px, 100%);
+      height: min(675px, calc(100dvh - 58px));
+      min-height: 520px;
+      border-radius: 16px;
+      background: var(--pearl);
+      box-shadow: var(--shadow-folio), 0 0 0 1px rgba(184, 143, 70, 0.45);
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      perspective: 1300px;
+    }
+
+    /* Warm interior preview revealed as gatefold panels unfurl */
+    .folio-interior-preview {
+      position: absolute;
+      inset: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: radial-gradient(circle at 50% 42%, #fffdf9 0%, var(--blush-sand) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      z-index: 1;
+    }
+    .preview-bismillah {
+      font-family: var(--font-ar-serif);
+      font-size: 22px;
+      color: var(--gold-dark);
+      margin: 0 0 12px;
+    }
+    .preview-names {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 36px;
+      color: var(--burgundy);
+      margin: 0 0 6px;
+    }
+    .preview-ar {
+      font-family: var(--font-ar-kufi);
+      font-size: 24px;
+      color: var(--burgundy-soft);
+      margin: 0 0 12px;
+    }
+    .preview-date {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    /* Gatefold Left & Right Botanical Illuminated Flaps */
+    .folio-flaps {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      perspective: 1300px;
+    }
+    .folio-flap {
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(165deg, #fbf7f0 0%, #f3e8dc 55%, #ecdecf 100%);
+      position: relative;
+      transition: transform 1.05s cubic-bezier(0.32, 0.04, 0.22, 1) 0.28s, opacity 0.9s ease 0.35s;
+      overflow: hidden;
+    }
+    .folio-flap-left {
+      transform-origin: left center;
+      border-right: 1px solid rgba(184, 143, 70, 0.45);
+      box-shadow: inset -12px 0 24px rgba(99, 40, 55, 0.06);
+    }
+    .folio-flap-right {
+      transform-origin: right center;
+      border-left: 1px solid rgba(184, 143, 70, 0.28);
+      box-shadow: inset 12px 0 24px rgba(99, 40, 55, 0.06);
+    }
+
+    .folio-stage.is-unfolding .folio-flap-left {
+      transform: rotateY(-106deg);
+    }
+    .folio-stage.is-unfolding .folio-flap-right {
+      transform: rotateY(106deg);
+    }
+
+    /* Translucent Frosted Vellum Belly-Band */
+    .vellum-band {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      padding: 26px 20px;
+      background: linear-gradient(180deg,
+        rgba(255, 252, 248, 0.84) 0%,
+        rgba(251, 245, 237, 0.92) 50%,
+        rgba(255, 252, 248, 0.84) 100%);
+      backdrop-filter: blur(7px);
+      border-top: 1.5px solid var(--gold);
+      border-bottom: 1.5px solid var(--gold);
+      box-shadow:
+        0 14px 36px rgba(72, 27, 39, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+      text-align: center;
+      transition: transform 0.55s cubic-bezier(0.32, 0, 0.2, 1), opacity 0.45s ease;
+    }
+
+    .folio-stage.is-unfolding .vellum-band {
+      transform: translateY(155%);
+      opacity: 0;
+    }
+
+    .band-oval-crest {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 34px;
+      border-radius: 999px;
+      background: linear-gradient(160deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+      border: 1.5px solid var(--gold-light);
+      box-shadow:
+        0 10px 26px rgba(72, 27, 39, 0.28),
+        inset 0 0 0 4px var(--burgundy),
+        inset 0 0 0 5px rgba(218, 185, 117, 0.5);
+      color: var(--pearl);
+      margin-bottom: 14px;
+      transition: transform 0.25s ease;
+    }
+    .folio-card:hover .band-oval-crest {
+      transform: scale(1.03);
+    }
+    .crest-ar-top {
+      font-family: var(--font-ar-serif);
+      font-size: 16px;
+      color: var(--gold-pale);
+      line-height: 1.5;
+    }
+    .crest-title {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin: 2px 0 4px;
+      padding-left: 0.34em;
+    }
+    .crest-names {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 26px;
+      color: var(--pearl);
+      line-height: 1.15;
+    }
+    .crest-names-ar {
+      font-family: var(--font-ar-kufi);
+      font-size: 18px;
+      color: var(--gold-pale);
+      margin-top: 2px;
+    }
+
+    .band-prompt {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      font-weight: 500;
+    }
+    .band-prompt .ar-p {
+      font-family: var(--font-ar-kufi);
+      font-size: 13px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* =========================================================
+       STAGE 2: 4-CARD TABBED KEEPSAKE SUITE
+       ========================================================= */
+    .keepsake-app {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 14px 36px;
+      opacity: 0;
+      transition: opacity 0.65s ease 0.15s;
+    }
+    .keepsake-app.is-visible {
+      opacity: 1;
+    }
+
+    /* Top utility strip */
+    .app-topbar {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .app-monogram {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 19px;
+      color: var(--burgundy);
+      white-space: nowrap;
+    }
+    .app-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mini-lang {
+      display: flex;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 999px;
+      background: rgba(251, 248, 243, 0.9);
+      border: 1px solid var(--border-gold);
+    }
+    .mini-lang .lang-btn { padding: 4px 10px; font-size: 10.5px; }
+    .mini-lang .lang-btn.ar-b { font-size: 12px; }
+
+    .fold-btn {
+      border: 1px solid var(--border-gold);
+      background: var(--pearl);
+      color: var(--burgundy);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    html[data-lang="ar"] .fold-btn {
+      font-family: var(--font-ar-kufi);
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 12px;
+    }
+
+    /* Stationery Tab Ribbon */
+    .tab-ribbon {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(251, 248, 243, 0.85);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 5px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(72, 27, 39, 0.06);
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 9px 6px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease;
+      white-space: nowrap;
+    }
+    html[data-lang="ar"] .tab-btn {
+      font-family: var(--font-ar-kufi);
+      font-size: 13px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .tab-btn.active {
+      background: var(--burgundy);
+      color: var(--gold-pale);
+      box-shadow: 0 4px 12px rgba(72, 27, 39, 0.2);
+    }
+
+    /* Main Illuminated Keepsake Card Container */
+    .card-deck {
+      width: 100%;
+      max-width: 680px;
+      position: relative;
+    }
+
+    .keepsake-page {
+      display: none;
+      position: relative;
+      background: var(--pearl);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 34px 22px 28px;
+      box-shadow: var(--shadow-folio);
+      overflow: hidden;
+      animation: pageLift 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .keepsake-page.active { display: block; }
+
+    .keepsake-page::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(184, 143, 70, 0.32);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    @keyframes pageLift {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mughal Cusp-Arch Header Ornament */
+    .mughal-arch-svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    /* Page 1: Nikkah Invitation */
+    .nikkah-hero { text-align: center; }
+
+    .bismillah-top {
+      font-family: var(--font-ar-serif);
+      font-size: clamp(22px, 5.8vw, 28px);
+      color: var(--burgundy);
+      line-height: 1.85;
+      margin: 0;
+    }
+    .bismillah-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--gold-dark);
+      margin: 2px 0 18px;
+    }
+
+    .host-lines {
+      max-width: 490px;
+      margin: 0 auto 16px;
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+    .host-lines strong { color: var(--ink); font-weight: 600; }
+    .host-lines-ar {
+      font-family: var(--font-ar-serif);
+      font-size: 18px;
+      line-height: 1.9;
+      color: var(--ink);
+      margin: 0 auto 16px;
+      max-width: 480px;
+    }
+
+    .nikkah-kicker {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin: 0 0 6px;
+      font-weight: 500;
+    }
+    .nikkah-kicker-ar {
+      font-family: var(--font-ar-kufi);
+      font-size: 15px;
+      color: var(--gold-dark);
+      margin: 0 0 4px;
+    }
+
+    .couple-title-en {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(44px, 11.5vw, 62px);
+      color: var(--burgundy);
+      line-height: 1.1;
+      margin: 0;
+    }
+    .couple-title-en .amp { color: var(--gold); padding: 0 4px; }
+    .couple-title-ar {
+      font-family: var(--font-ar-kufi);
+      font-size: clamp(28px, 7.5vw, 38px);
+      color: var(--burgundy-soft);
+      margin: 6px 0 0;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+    html[data-lang="ar"] .couple-title-ar {
+      font-size: clamp(40px, 10.5vw, 54px);
+      color: var(--burgundy);
+      font-weight: 600;
+    }
+
+    .couple-full {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 10px 0 0;
+    }
+
+    /* Prophetic Dua Cartouche */
+    .dua-cartouche {
+      margin: 20px auto;
+      max-width: 500px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(99, 40, 55, 0.04) 0%, rgba(184, 143, 70, 0.07) 100%);
+      border: 1px solid rgba(184, 143, 70, 0.34);
+    }
+    .dua-ar {
+      font-family: var(--font-ar-serif);
+      font-size: clamp(19px, 4.8vw, 23px);
+      line-height: 1.95;
+      color: var(--burgundy);
+      margin: 0 0 6px;
+    }
+    .dua-en {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Date & Compact Countdown Strip */
+    .date-pill {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 12px 24px;
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+      margin: 6px 0 18px;
+    }
+    .date-main {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      font-weight: 500;
+    }
+    .date-main-ar {
+      font-family: var(--font-ar-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+    .date-sub {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+    }
+
+    .countdown-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 440px;
+      margin: 0 auto 22px;
+    }
+    .cd-box {
+      padding: 11px 4px;
+      border-radius: 10px;
+      background: linear-gradient(165deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+      border: 1px solid rgba(218, 185, 117, 0.45);
+      color: var(--gold-pale);
+      text-align: center;
+    }
+    .cd-val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.1;
+      display: block;
+    }
+    html[data-lang="ar"] .cd-val { font-family: var(--font-ar-serif); font-weight: 700; }
+    .cd-lbl {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(251, 248, 243, 0.8);
+      display: block;
+      margin-top: 4px;
+    }
+    html[data-lang="ar"] .cd-lbl {
+      font-family: var(--font-ar-kufi);
+      font-size: 11.5px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Page Headings for Pages 2, 3, 4 */
+    .page-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .page-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin: 0 0 6px;
+    }
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--burgundy);
+      margin: 0;
+    }
+    .page-title-ar {
+      font-family: var(--font-ar-kufi);
+      font-size: 28px;
+      color: var(--burgundy);
+      margin: 0;
+      font-weight: 600;
+    }
+
+    /* Page 2: Nikkah Program Timeline */
+    .timeline {
+      position: relative;
+      max-width: 500px;
+      margin: 0 auto 24px;
+      padding-inline-start: 24px;
+      border-inline-start: 1.5px solid var(--border-gold);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .tl-item {
+      position: relative;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fffdf9 0%, var(--blush-sand) 100%);
+      border: 1px solid rgba(184, 143, 70, 0.3);
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -31px;
+      top: 19px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--pearl);
+      border: 2px solid var(--gold);
+    }
+    .tl-time {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+    html[data-lang="ar"] .tl-time {
+      font-family: var(--font-ar-serif);
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+    .tl-title {
+      font-family: var(--font-display);
+      font-size: 19px;
+      color: var(--burgundy);
+      margin: 0 0 4px;
+      font-weight: 500;
+    }
+    html[data-lang="ar"] .tl-title { font-family: var(--font-ar-kufi); font-size: 18px; }
+    .tl-desc {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Page 3: Venue & Masjid Etiquette */
+    .venue-panel {
+      text-align: center;
+      padding: 22px 18px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fffdf9 0%, var(--blush-sand) 100%);
+      border: 1px solid var(--border-gold);
+      margin-bottom: 18px;
+    }
+    .venue-name {
+      font-family: var(--font-display);
+      font-size: 23px;
+      color: var(--burgundy);
+      margin: 8px 0 6px;
+    }
+    html[data-lang="ar"] .venue-name { font-family: var(--font-ar-kufi); font-size: 21px; }
+    .venue-addr {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      margin: 0 0 16px;
+      line-height: 1.5;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .etiquette-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    @media (min-width: 600px) {
+      .etiquette-list { grid-template-columns: repeat(3, 1fr); }
+    }
+    .etiq-card {
+      padding: 16px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(184, 143, 70, 0.3);
+      background: rgba(244, 235, 225, 0.45);
+      text-align: center;
+    }
+    .etiq-title {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+    html[data-lang="ar"] .etiq-title {
+      font-family: var(--font-ar-kufi);
+      font-size: 15px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .etiq-body {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Page 4: RSVP */
+    .sample-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(99, 40, 55, 0.08);
+      border: 1px solid var(--border-burg);
+      color: var(--burgundy);
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .rsvp-form {
+      max-width: 480px;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: start;
+    }
+    .f-lbl {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    html[data-lang="ar"] .f-lbl {
+      font-family: var(--font-ar-kufi);
+      font-size: 14px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .f-ctrl {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: #fffefb;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+    .f-ctrl:focus {
+      border-color: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(99, 40, 55, 0.1);
+    }
+    .f-area { min-height: 78px; resize: vertical; }
+
+    .radio-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .radio-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: #fffefb;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      cursor: pointer;
+      text-align: center;
+    }
+    html[data-lang="ar"] .radio-box {
+      font-family: var(--font-ar-kufi);
+      font-size: 13.5px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .radio-box input { position: absolute; opacity: 0; pointer-events: none; }
+    .radio-box.selected {
+      background: var(--burgundy);
+      border-color: var(--burgundy);
+      color: var(--gold-pale);
+    }
+
+    .rsvp-done {
+      display: none;
+      text-align: center;
+      padding: 24px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(180deg, rgba(99, 40, 55, 0.04) 0%, rgba(184, 143, 70, 0.08) 100%);
+      margin-bottom: 18px;
+    }
+    .rsvp-done.is-shown { display: block; }
+    .rsvp-done h3 {
+      font-family: var(--font-display);
+      font-size: 25px;
+      color: var(--burgundy);
+      margin: 0 0 8px;
+    }
+    html[data-lang="ar"] .rsvp-done h3 { font-family: var(--font-ar-kufi); }
+
+    /* Buttons & Card Footer Nav */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    html[data-lang="ar"] .btn {
+      font-family: var(--font-ar-kufi);
+      font-size: 13.5px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-burg { background: var(--burgundy); color: var(--gold-pale); border-color: var(--burgundy); }
+    .btn-burg:hover { background: var(--burgundy-deep); }
+    .btn-gold-outline { background: transparent; color: var(--burgundy); border-color: var(--border-gold); }
+    .btn-gold-outline:hover { background: rgba(184, 143, 70, 0.12); }
+
+    .card-nav-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid rgba(184, 143, 70, 0.28);
+      margin-top: 8px;
+    }
+    .nav-step-indicator {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      color: var(--gold-dark);
+    }
+
+    .app-footnote {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    @media (min-width: 640px) {
+      .keepsake-page { padding: 44px 42px 34px; }
+      .folio-card { width: 400px; height: min(715px, calc(100dvh - 64px)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.15s !important;
+      }
+      .folio-stage.is-unfolding .folio-flap-left,
+      .folio-stage.is-unfolding .folio-flap-right {
+        transform: none;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="folio-locked">
+  <div class="paper-texture" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       STAGE 1: ILLUMINATED VELLUM BELLY-BAND GATEFOLD FOLIO
+       ========================================================= -->
+  <section class="folio-stage" id="folioStage" aria-label="Nikkah invitation cover">
+    <div class="cover-lang-toggle" role="group" aria-label="Language">
+      <button class="lang-btn active" data-lang-set="en" type="button">EN</button>
+      <button class="lang-btn ar-b" data-lang-set="ar" type="button">العربية</button>
+    </div>
+
+    <div class="folio-card" id="folioTrigger" role="button" tabindex="0" aria-label="Unfold Nikkah folio">
+      <!-- Illuminated interior behind the gatefold flaps -->
+      <div class="folio-interior-preview" aria-hidden="true">
+        <p class="preview-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="preview-names">Amina &amp; Bilal</p>
+        <p class="preview-ar">آمنة وبلال</p>
+        <p class="preview-date">November 7, 2027</p>
+      </div>
+
+      <!-- Left & Right Botanical Illuminated Gatefold Flaps -->
+      <div class="folio-flaps" aria-hidden="true">
+        <!-- Left Flap -->
+        <div class="folio-flap folio-flap-left">
+          <svg viewBox="0 0 200 680" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="nGoldL" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#9b7532" />
+                <stop offset="50%" stop-color="#dfbf79" />
+                <stop offset="100%" stop-color="#a27b35" />
+              </linearGradient>
+            </defs>
+            <!-- Outer double filigree border -->
+            <path d="M200 22 L20 22 L20 658 L200 658" fill="none" stroke="url(#nGoldL)" stroke-width="1.6" />
+            <path d="M200 30 L28 30 L28 650 L200 650" fill="none" stroke="url(#nGoldL)" stroke-width="0.7" opacity="0.7" />
+            <!-- Left half of Mughal scalloped cusp arch -->
+            <path d="M200 84 Q170 86, 152 106 Q128 106, 114 130 Q84 136, 72 164 Q48 182, 46 218 L46 594 L200 594"
+                  fill="none" stroke="url(#nGoldL)" stroke-width="1.8" />
+            <path d="M200 94 Q174 96, 158 114 Q136 114, 122 136 Q94 142, 82 168 Q60 186, 58 220 L58 584 L200 584"
+                  fill="none" stroke="#632837" stroke-width="0.7" opacity="0.35" />
+            <!-- Botanical corner jasmine/arabesque flourish top-left -->
+            <g stroke="url(#nGoldL)" fill="none" stroke-width="1.1" opacity="0.85">
+              <path d="M36 46 C58 46, 74 62, 74 88 C58 84, 44 70, 36 46 Z" />
+              <path d="M44 40 C66 36, 94 46, 110 66" />
+              <circle cx="48" cy="58" r="3" fill="url(#nGoldL)" />
+              <circle cx="88" cy="50" r="2.2" fill="#632837" opacity="0.55" />
+              <!-- Bottom-left mirror -->
+              <path d="M36 634 C58 634, 74 618, 74 592 C58 596, 44 610, 36 634 Z" />
+              <path d="M44 640 C66 644, 94 634, 110 614" />
+              <circle cx="48" cy="622" r="3" fill="url(#nGoldL)" />
+            </g>
+            <!-- Subtle burgundy medallion dot lattice inside arch -->
+            <g fill="#632837" opacity="0.14">
+              <circle cx="105" cy="240" r="2" /><circle cx="155" cy="240" r="2" />
+              <circle cx="130" cy="275" r="2" /><circle cx="180" cy="275" r="2" />
+              <circle cx="105" cy="480" r="2" /><circle cx="155" cy="480" r="2" />
+              <circle cx="130" cy="515" r="2" /><circle cx="180" cy="515" r="2" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Right Flap (mirrored) -->
+        <div class="folio-flap folio-flap-right">
+          <svg viewBox="0 0 200 680" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="nGoldR" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9b7532" />
+                <stop offset="50%" stop-color="#dfbf79" />
+                <stop offset="100%" stop-color="#a27b35" />
+              </linearGradient>
+            </defs>
+            <path d="M0 22 L180 22 L180 658 L0 658" fill="none" stroke="url(#nGoldR)" stroke-width="1.6" />
+            <path d="M0 30 L172 30 L172 650 L0 650" fill="none" stroke="url(#nGoldR)" stroke-width="0.7" opacity="0.7" />
+            <path d="M0 84 Q30 86, 48 106 Q72 106, 86 130 Q116 136, 128 164 Q152 182, 154 218 L154 594 L0 594"
+                  fill="none" stroke="url(#nGoldR)" stroke-width="1.8" />
+            <path d="M0 94 Q26 96, 42 114 Q64 114, 78 136 Q106 142, 118 168 Q140 186, 142 220 L142 584 L0 584"
+                  fill="none" stroke="#632837" stroke-width="0.7" opacity="0.35" />
+            <g stroke="url(#nGoldR)" fill="none" stroke-width="1.1" opacity="0.85">
+              <path d="M164 46 C142 46, 126 62, 126 88 C142 84, 156 70, 164 46 Z" />
+              <path d="M156 40 C134 36, 106 46, 90 66" />
+              <circle cx="152" cy="58" r="3" fill="url(#nGoldR)" />
+              <circle cx="112" cy="50" r="2.2" fill="#632837" opacity="0.55" />
+              <path d="M164 634 C142 634, 126 618, 126 592 C142 596, 156 610, 164 634 Z" />
+              <path d="M156 640 C134 644, 106 634, 90 614" />
+              <circle cx="152" cy="622" r="3" fill="url(#nGoldR)" />
+            </g>
+            <g fill="#632837" opacity="0.14">
+              <circle cx="95" cy="240" r="2" /><circle cx="45" cy="240" r="2" />
+              <circle cx="70" cy="275" r="2" /><circle cx="20" cy="275" r="2" />
+              <circle cx="95" cy="480" r="2" /><circle cx="45" cy="480" r="2" />
+              <circle cx="70" cy="515" r="2" /><circle cx="20" cy="515" r="2" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Translucent Frosted Vellum Belly-Band -->
+      <div class="vellum-band">
+        <div class="band-oval-crest">
+          <span class="crest-ar-top">بِسْمِ اللَّهِ</span>
+          <span class="crest-title only-en">Nikkah</span>
+          <span class="crest-title only-ar ar-kufi" style="letter-spacing:0;text-transform:none;font-size:13px;">عقد النكاح</span>
+          <span class="crest-names only-en">Amina &amp; Bilal</span>
+          <span class="crest-names-ar">آمنة وبلال</span>
+        </div>
+        <div>
+          <span class="band-prompt">
+            <span class="only-en">Tap to Unfold Folio</span>
+            <span class="ar-p only-ar">افتح بطاقة النكاح</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: 4-CARD TABBED KEEPSAKE SUITE
+       ========================================================= -->
+  <div class="keepsake-app" id="keepsakeApp">
+    <header class="app-topbar">
+      <div class="app-monogram">
+        <span class="only-en">Amina &amp; Bilal</span>
+        <span class="only-ar ar-kufi">آمنة وبلال</span>
+      </div>
+      <div class="app-topbar-right">
+        <div class="mini-lang" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang-set="en" type="button">EN</button>
+          <button class="lang-btn ar-b" data-lang-set="ar" type="button">العربية</button>
+        </div>
+        <button class="fold-btn" id="refoldBtn" type="button">
+          <span class="only-en">Fold</span>
+          <span class="only-ar">إغلاق</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 4-Card Index Ribbon -->
+    <nav class="tab-ribbon" role="tablist" aria-label="Invitation cards">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="0" type="button">
+        <span class="only-en">Invite</span>
+        <span class="only-ar">الدعوة</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="1" type="button">
+        <span class="only-en">Program</span>
+        <span class="only-ar">البرنامج</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="2" type="button">
+        <span class="only-en">Venue</span>
+        <span class="only-ar">المكان</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="3" type="button">
+        <span class="only-en">RSVP</span>
+        <span class="only-ar">الرد</span>
+      </button>
+    </nav>
+
+    <main class="card-deck">
+
+      <!-- PAGE 1: FORMAL NIKKAH INVITATION -->
+      <section class="keepsake-page active nikkah-hero" data-page="0" aria-label="Nikkah Invitation">
+        <svg class="mughal-arch-svg" viewBox="0 0 340 62" fill="none" aria-hidden="true">
+          <path d="M16 54 Q75 54, 118 36 Q150 24, 170 8 Q190 24, 222 36 Q265 54, 324 54" stroke="#b88f46" stroke-width="1.5" />
+          <path d="M44 54 Q94 54, 130 40 Q154 30, 170 18 Q186 30, 210 40 Q246 54, 296 54" stroke="#632837" stroke-width="0.7" opacity="0.4" />
+          <circle cx="170" cy="8" r="3" fill="#b88f46" />
+          <circle cx="170" cy="8" r="6" stroke="#b88f46" stroke-width="0.8" />
+        </svg>
+
+        <!-- Respectful Bismillah at very top -->
+        <p class="bismillah-top ar-serif">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+        <p class="bismillah-sub only-en">In the Name of Allah, the Most Gracious, the Most Merciful</p>
+
+        <p class="host-lines only-en">
+          Together with their families,<br />
+          <strong>Mr. &amp; Mrs. Tariq Qureshi</strong> and <strong>Mr. &amp; Mrs. Imran Farooq</strong><br />
+          cordially request the honor of your presence and duas at the
+        </p>
+        <p class="host-lines-ar only-ar ar-serif">
+          بعون الله وتوفيقه، تتشرف عائلتا <strong>طارق قريشي</strong> و<strong>عمران فاروق</strong><br />
+          بدعوتكم لحضور ومباركة حفل
+        </p>
+
+        <p class="nikkah-kicker only-en">Nikkah Ceremony of</p>
+        <p class="nikkah-kicker-ar only-ar ar-kufi">عقد نكاح نجليهما</p>
+
+        <h1 class="couple-title-en only-en">Amina <span class="amp">&amp;</span> Bilal</h1>
+        <p class="couple-title-ar ar-kufi">آمنة وبلال</p>
+        <p class="couple-full only-en">Amina Qureshi &nbsp;·&nbsp; Bilal Farooq</p>
+
+        <!-- Traditional Prophetic Marriage Dua -->
+        <div class="dua-cartouche">
+          <p class="dua-ar ar-serif">بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</p>
+          <p class="dua-en only-en">“May Allah bless you both, shower His blessings upon you, and unite you in goodness.”</p>
+        </div>
+
+        <div class="date-pill">
+          <span class="date-main only-en">Sunday · November 7, 2027 · 11:30 AM</span>
+          <span class="date-main-ar only-ar ar-serif">الأحد ٧ نوفمبر ٢٠٢٧ · ١١:٣٠ صباحاً</span>
+          <span class="date-sub only-en">The Courtyard at Al-Noor Masjid &amp; Gardens · Chandler, AZ</span>
+          <span class="date-sub only-ar ar-serif">ساحة مسجد النور وحدائقه · تشاندلر، أريزونا</span>
+        </div>
+
+        <!-- Live Countdown Strip -->
+        <div class="countdown-strip" role="timer" aria-live="off">
+          <div class="cd-box">
+            <span class="cd-val" id="nDays">00</span>
+            <span class="cd-lbl only-en">Days</span>
+            <span class="cd-lbl only-ar">أيام</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-val" id="nHours">00</span>
+            <span class="cd-lbl only-en">Hours</span>
+            <span class="cd-lbl only-ar">ساعات</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-val" id="nMins">00</span>
+            <span class="cd-lbl only-en">Mins</span>
+            <span class="cd-lbl only-ar">دقائق</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-val" id="nSecs">00</span>
+            <span class="cd-lbl only-en">Secs</span>
+            <span class="cd-lbl only-ar">ثوانٍ</span>
+          </div>
+        </div>
+
+        <div class="card-nav-footer">
+          <span class="nav-step-indicator" dir="ltr">01 / 04</span>
+          <button class="btn btn-burg" type="button" data-goto="1">
+            <span class="only-en">View Program →</span>
+            <span class="only-ar">← برنامج الحفل</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 2: CEREMONY PROGRAM -->
+      <section class="keepsake-page" data-page="1" aria-label="Nikkah Ceremony Program">
+        <div class="page-head">
+          <p class="page-eyebrow only-en">Order of the Day</p>
+          <h2 class="page-title only-en">Nikkah Program</h2>
+          <h2 class="page-title-ar only-ar">برنامج عقد النكاح</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <p class="tl-time only-en">11:30 AM</p>
+            <p class="tl-time only-ar">١١:٣٠ صباحاً</p>
+            <h3 class="tl-title only-en">Guest Arrival &amp; Welcome Tea</h3>
+            <h3 class="tl-title only-ar">استقبال الضيوف وضيافة الشاي</h3>
+            <p class="tl-desc only-en">Warm welcome in the garden courtyard with cardamom chai, Arabic coffee, and Medjool dates.</p>
+            <p class="tl-desc only-ar">استقبال الأحبة في حديقة المسجد مع الشاي بالهيل والقهوة العربية والتمر.</p>
+          </div>
+          <div class="tl-item">
+            <p class="tl-time only-en">12:00 PM</p>
+            <p class="tl-time only-ar">١٢:٠٠ ظهراً</p>
+            <h3 class="tl-title only-en">Qur'an Recitation &amp; Khutbah</h3>
+            <h3 class="tl-title only-ar">تلاوة القرآن الكريم وخطبة النكاح</h3>
+            <p class="tl-desc only-en">Opening recitation from the Holy Qur'an followed by the Nikkah sermon by the Imam.</p>
+            <p class="tl-desc only-ar">تلاوة مباركة من القرآن الكريم تليها خطبة النكاح.</p>
+          </div>
+          <div class="tl-item">
+            <p class="tl-time only-en">12:20 PM</p>
+            <p class="tl-time only-ar">١٢:٢٠ ظهراً</p>
+            <h3 class="tl-title only-en">Ijab-o-Qubool &amp; Signing</h3>
+            <h3 class="tl-title only-ar">الإيجاب والقبول وتوقيع العقد</h3>
+            <p class="tl-desc only-en">Solemnization of the Nikkah contract in the presence of witnesses and families.</p>
+            <p class="tl-desc only-ar">عقد النكاح وتوقيعه وإشهاره بحضور الشهود والعائلتين.</p>
+          </div>
+          <div class="tl-item">
+            <p class="tl-time only-en">12:45 PM</p>
+            <p class="tl-time only-ar">١٢:٤٥ ظهراً</p>
+            <h3 class="tl-title only-en">Collective Dua &amp; Sweets</h3>
+            <h3 class="tl-title only-ar">الدعاء الجماعي وتوزيع الحلوى</h3>
+            <p class="tl-desc only-en">A collective dua for the newlyweds, accompanied by traditional dates and mithai favors.</p>
+            <p class="tl-desc only-ar">الدعاء للعروسين بالبركة والخير وتوزيع التمر والحلويات.</p>
+          </div>
+          <div class="tl-item">
+            <p class="tl-time only-en">1:15 PM – 2:30 PM</p>
+            <p class="tl-time only-ar">١:١٥ – ٢:٣٠ ظهراً</p>
+            <h3 class="tl-title only-en">Family Portraits &amp; Halal Lunch</h3>
+            <h3 class="tl-title only-ar">الصور العائلية ومأدبة الغداء</h3>
+            <p class="tl-desc only-en">Celebratory Zabiha Halal lunch served in the sunlit garden pavilion.</p>
+            <p class="tl-desc only-ar">مأدبة غداء حلال في جناح الحديقة برفقة الأهل والأحبة.</p>
+          </div>
+        </div>
+
+        <div class="card-nav-footer">
+          <button class="btn btn-gold-outline" type="button" data-goto="0">
+            <span class="only-en">← Invite</span>
+            <span class="only-ar">الدعوة →</span>
+          </button>
+          <span class="nav-step-indicator" dir="ltr">02 / 04</span>
+          <button class="btn btn-burg" type="button" data-goto="2">
+            <span class="only-en">Venue →</span>
+            <span class="only-ar">← المكان</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 3: VENUE, MAP, CALENDAR & MASJID ETIQUETTE -->
+      <section class="keepsake-page" data-page="2" aria-label="Venue and Etiquette">
+        <div class="page-head">
+          <p class="page-eyebrow only-en">Location &amp; Guidance</p>
+          <h2 class="page-title only-en">Venue &amp; Etiquette</h2>
+          <h2 class="page-title-ar only-ar">المكان وآداب الحضور</h2>
+        </div>
+
+        <div class="venue-panel">
+          <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true" style="color:#b88f46;">
+            <path d="M24 6 C17 14, 10 20, 10 29 L10 42 L38 42 L38 29 C38 20, 31 14, 24 6 Z" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="24" cy="28" r="5" stroke="#632837" stroke-width="1.2" opacity="0.65" />
+          </svg>
+          <h3 class="venue-name only-en">The Courtyard at Al-Noor Masjid &amp; Gardens</h3>
+          <h3 class="venue-name only-ar">ساحة مسجد النور وحدائقه</h3>
+          <p class="venue-addr only-en">2450 E Germann Rd, Chandler, AZ 85286<br />Sunday, November 7, 2027 · 11:30 AM – 2:30 PM</p>
+          <p class="venue-addr only-ar">٢٤٥٠ شارع جيرمان الشرقي، تشاندلر، أريزونا<br />الأحد ٧ نوفمبر ٢٠٢٧ · ١١:٣٠ صباحاً – ٢:٣٠ ظهراً</p>
+          <div class="btn-row">
+            <a class="btn btn-gold-outline" href="https://maps.google.com/?q=2450+E+Germann+Rd+Chandler+AZ+85286" target="_blank" rel="noopener">
+              <span class="only-en">Open Google Maps</span>
+              <span class="only-ar">فتح خريطة الموقع</span>
+            </a>
+            <button class="btn btn-burg" type="button" id="downloadNikkahIcs">
+              <span class="only-en">Add to Calendar (.ics)</span>
+              <span class="only-ar">إضافة للتقويم (.ics)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="etiquette-list">
+          <div class="etiq-card">
+            <h4 class="etiq-title only-en">Modest Attire</h4>
+            <h4 class="etiq-title only-ar">اللباس المحتشم</h4>
+            <p class="etiq-body only-en">Modest formal or traditional attire is appreciated. Light scarves are provided at the sanctuary doors if needed.</p>
+            <p class="etiq-body only-ar">يُرجى ارتداء لباس محتشم أنيق. تتوفر أوشحة خفيفة عند مدخل المصلى عند الحاجة.</p>
+          </div>
+          <div class="etiq-card">
+            <h4 class="etiq-title only-en">Sanctuary Entry</h4>
+            <h4 class="etiq-title only-ar">مدخل المصلى</h4>
+            <p class="etiq-body only-en">Footwear is removed at the covered vestibule before entering the prayer hall. Seating is available for elders.</p>
+            <p class="etiq-body only-ar">يُرجى خلع الأحذية في الردهة المخصصة قبل دخول المصلى، وتتوفر مقاعد لكبار السن.</p>
+          </div>
+          <div class="etiq-card">
+            <h4 class="etiq-title only-en">Duas &amp; Gifts</h4>
+            <h4 class="etiq-title only-ar">الدعاء والهدايا</h4>
+            <p class="etiq-body only-en">Your presence and heartfelt duas are our dearest gift. Kindly refrain from bringing boxed gifts to the masjid.</p>
+            <p class="etiq-body only-ar">حضوركم ودعاؤكم الصادق هو أجمل هدية. نلتمس عدم إحضار هدايا مغلفة في المسجد.</p>
+          </div>
+        </div>
+
+        <div class="card-nav-footer">
+          <button class="btn btn-gold-outline" type="button" data-goto="1">
+            <span class="only-en">← Program</span>
+            <span class="only-ar">برنامج الحفل →</span>
+          </button>
+          <span class="nav-step-indicator" dir="ltr">03 / 04</span>
+          <button class="btn btn-burg" type="button" data-goto="3">
+            <span class="only-en">RSVP →</span>
+            <span class="only-ar">← تأكيد الحضور</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 4: SAMPLE INTERACTIVE RSVP -->
+      <section class="keepsake-page" data-page="3" aria-label="Nikkah RSVP">
+        <div class="page-head">
+          <span class="sample-pill">
+            <span class="only-en">Sample Interactive RSVP</span>
+            <span class="only-ar">نموذج تجريبي لتأكيد الحضور</span>
+          </span>
+          <h2 class="page-title only-en">Kindly Reply</h2>
+          <h2 class="page-title-ar only-ar">تأكيد الحضور</h2>
+        </div>
+
+        <form class="rsvp-form" id="nikkahRsvpForm" novalidate>
+          <div>
+            <label class="f-lbl" for="nName">
+              <span class="only-en">Full Name *</span>
+              <span class="only-ar">الاسم الكامل *</span>
+            </label>
+            <input class="f-ctrl" id="nName" type="text" required placeholder="e.g., Zainab Siddiqui" />
+          </div>
+
+          <div>
+            <label class="f-lbl" for="nContact">
+              <span class="only-en">Email or Phone *</span>
+              <span class="only-ar">البريد الإلكتروني أو الهاتف *</span>
+            </label>
+            <input class="f-ctrl" id="nContact" type="text" required placeholder="name@example.com" />
+          </div>
+
+          <div>
+            <span class="f-lbl">
+              <span class="only-en">Attendance *</span>
+              <span class="only-ar">هل ستحضرون؟ *</span>
+            </span>
+            <div class="radio-pair" id="nAttendGroup">
+              <label class="radio-box selected">
+                <input type="radio" name="nAttend" value="accept" checked />
+                <span class="only-en">Joyfully Accepts</span>
+                <span class="only-ar">يقبل بكل سرور</span>
+              </label>
+              <label class="radio-box">
+                <input type="radio" name="nAttend" value="decline" />
+                <span class="only-en">Regretfully Declines</span>
+                <span class="only-ar">يعتذر بكل أسف</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="nExtraFields" style="display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <label class="f-lbl" for="nCount">
+                <span class="only-en">Number of Guests</span>
+                <span class="only-ar">عدد الضيوف</span>
+              </label>
+              <select class="f-ctrl" id="nCount">
+                <option value="1">1 Guest / ضيف واحد</option>
+                <option value="2" selected>2 Guests / ضيفان</option>
+                <option value="3">3 Guests / ٣ ضيوف</option>
+                <option value="4">4 Guests / ٤ ضيوف</option>
+                <option value="5">5 Guests / ٥ ضيوف</option>
+              </select>
+            </div>
+            <div>
+              <label class="f-lbl" for="nDiet">
+                <span class="only-en">Lunch Preference (All Zabiha Halal)</span>
+                <span class="only-ar">تفضيل الغداء (حلال بالكامل)</span>
+              </label>
+              <select class="f-ctrl" id="nDiet">
+                <option value="Standard Halal">Standard Halal Menu / قائمة الغداء الحلال</option>
+                <option value="Vegetarian">Vegetarian / نباتي</option>
+                <option value="Nut-Free">Nut-Free / خالٍ من المكسرات</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="f-lbl" for="nDua">
+              <span class="only-en">Write a Dua for Amina &amp; Bilal (Optional)</span>
+              <span class="only-ar">اترك دعاءً لآمنة وبلال (اختياري)</span>
+            </label>
+            <textarea class="f-ctrl f-area" id="nDua" placeholder="May Allah bless your union with peace and joy..."></textarea>
+          </div>
+
+          <button class="btn btn-burg" type="submit" style="width:100%;padding:13px;">
+            <span class="only-en">Submit Sample RSVP</span>
+            <span class="only-ar">إرسال تأكيد الحضور</span>
+          </button>
+        </form>
+
+        <div class="rsvp-done" id="nRsvpDone" role="status" aria-live="polite">
+          <h3 class="only-en">JazakAllahu Khayran!</h3>
+          <h3 class="only-ar">جزاكم الله خيراً!</h3>
+          <p id="nRsvpSummary" style="font-size:16px;color:var(--ink-muted);margin:0 0 16px;line-height:1.6;"></p>
+          <div class="btn-row">
+            <button class="btn btn-burg" type="button" id="downloadNikkahIcs2">
+              <span class="only-en">Download .ics</span>
+              <span class="only-ar">تحميل التقويم</span>
+            </button>
+            <button class="btn btn-gold-outline" type="button" id="nEditRsvp">
+              <span class="only-en">Edit Response</span>
+              <span class="only-ar">تعديل الرد</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card-nav-footer">
+          <button class="btn btn-gold-outline" type="button" data-goto="2">
+            <span class="only-en">← Venue</span>
+            <span class="only-ar">المكان →</span>
+          </button>
+          <span class="nav-step-indicator" dir="ltr">04 / 04</span>
+          <button class="btn btn-gold-outline" type="button" data-goto="0">
+            <span class="only-en">Back to Start</span>
+            <span class="only-ar">بداية الدعوة</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footnote">
+      <span class="only-en">Sample Demonstration Invitation · Sealed &amp; Sweet Invites</span>
+      <span class="only-ar">نموذج عرض تجريبي لدعوة عقد نكاح إلكترونية</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const body = document.body;
+      const stage = document.getElementById('folioStage');
+      const trigger = document.getElementById('folioTrigger');
+      const app = document.getElementById('keepsakeApp');
+      const refoldBtn = document.getElementById('refoldBtn');
+
+      let unfolded = false;
+      function unfoldFolio() {
+        if (unfolded) return;
+        unfolded = true;
+        stage.classList.add('is-unfolding');
+        body.classList.remove('folio-locked');
+        app.classList.add('is-visible');
+        setTimeout(() => stage.classList.add('is-gone'), 1250);
+      }
+      function refoldFolio() {
+        unfolded = false;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        stage.classList.remove('is-gone');
+        requestAnimationFrame(() => {
+          stage.classList.remove('is-unfolding');
+          body.classList.add('folio-locked');
+        });
+      }
+
+      trigger.addEventListener('click', unfoldFolio);
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); unfoldFolio(); }
+      });
+      refoldBtn.addEventListener('click', refoldFolio);
+
+      // Language toggle (EN / العربية with true dir="rtl")
+      function setLang(l) {
+        html.setAttribute('data-lang', l);
+        html.setAttribute('lang', l);
+        html.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+        document.querySelectorAll('[data-lang-set]').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-lang-set') === l);
+        });
+        updateCountdown();
+      }
+      document.querySelectorAll('[data-lang-set]').forEach((b) => {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setLang(b.getAttribute('data-lang-set'));
+        });
+      });
+
+      // Tabbed 4-page deck navigation
+      function showPage(idx) {
+        document.querySelectorAll('.keepsake-page').forEach((p) => {
+          p.classList.toggle('active', p.getAttribute('data-page') === String(idx));
+        });
+        document.querySelectorAll('.tab-btn').forEach((t) => {
+          const isAct = t.getAttribute('data-tab') === String(idx);
+          t.classList.toggle('active', isAct);
+          t.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('[data-tab]').forEach((t) => {
+        t.addEventListener('click', () => showPage(t.getAttribute('data-tab')));
+      });
+      document.querySelectorAll('[data-goto]').forEach((b) => {
+        b.addEventListener('click', () => showPage(b.getAttribute('data-goto')));
+      });
+
+      // Countdown to Nov 7, 2027 11:30 MST (UTC-7)
+      const target = new Date('2027-11-07T11:30:00-07:00').getTime();
+      const arDigits = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+      function fmt(n) {
+        const s = String(n).padStart(2, '0');
+        return html.getAttribute('data-lang') === 'ar'
+          ? s.replace(/[0-9]/g, (d) => arDigits[Number(d)])
+          : s;
+      }
+      function updateCountdown() {
+        const diff = Math.max(0, target - Date.now());
+        document.getElementById('nDays').textContent = fmt(Math.floor(diff / 86400000));
+        document.getElementById('nHours').textContent = fmt(Math.floor((diff % 86400000) / 3600000));
+        document.getElementById('nMins').textContent = fmt(Math.floor((diff % 3600000) / 60000));
+        document.getElementById('nSecs').textContent = fmt(Math.floor((diff % 60000) / 1000));
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // .ics Calendar download
+      function downloadICS() {
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Sealed and Sweet Invites//Nikkah Demo//EN',
+          'CALSCALE:GREGORIAN',
+          'BEGIN:VEVENT',
+          'UID:amina-bilal-nikkah@sealedandsweet.demo',
+          'DTSTAMP:20261224T000000Z',
+          'DTSTART:20271107T183000Z',
+          'DTEND:20271107T213000Z',
+          'SUMMARY:Amina & Bilal — Nikkah Ceremony (عقد النكاح)',
+          'LOCATION:The Courtyard at Al-Noor Masjid & Gardens, 2450 E Germann Rd, Chandler, AZ 85286',
+          'DESCRIPTION:Nikkah Ceremony and Celebratory Halal Lunch for Amina Qureshi & Bilal Farooq. Sample demo.',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'amina-bilal-nikkah.ics';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      document.getElementById('downloadNikkahIcs').addEventListener('click', downloadICS);
+      document.getElementById('downloadNikkahIcs2').addEventListener('click', downloadICS);
+
+      // Sample RSVP logic
+      const form = document.getElementById('nikkahRsvpForm');
+      const done = document.getElementById('nRsvpDone');
+      const extra = document.getElementById('nExtraFields');
+      const summary = document.getElementById('nRsvpSummary');
+
+      function syncRadio() {
+        document.querySelectorAll('#nAttendGroup .radio-box').forEach((box) => {
+          box.classList.toggle('selected', box.querySelector('input').checked);
+        });
+        const acc = form.querySelector('input[name="nAttend"]:checked')?.value === 'accept';
+        extra.style.display = acc ? 'flex' : 'none';
+      }
+      form.addEventListener('change', syncRadio);
+      syncRadio();
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('nName').value.trim();
+        const contact = document.getElementById('nContact').value.trim();
+        if (!name || !contact) {
+          document.getElementById(!name ? 'nName' : 'nContact').focus();
+          return;
+        }
+        const acc = form.querySelector('input[name="nAttend"]:checked')?.value === 'accept';
+        const cnt = document.getElementById('nCount').value;
+        const diet = document.getElementById('nDiet').value;
+        const isAr = html.getAttribute('data-lang') === 'ar';
+        if (acc) {
+          summary.textContent = isAr
+            ? `تم تسجيل حضور ${name} (عدد الضيوف: ${arDigits[Number(cnt)]}). نسأل الله أن يجمعنا على خير. (نموذج تجريبي)`
+            : `${name} (${cnt} guest${cnt === '1' ? '' : 's'}) — Attending Nikkah & Lunch (${diet}). (Sample demo — no data sent externally.)`;
+        } else {
+          summary.textContent = isAr
+            ? `تم تسجيل اعتذار ${name}. شكراً لدعائكم الطيب لآمنة وبلال. (نموذج تجريبي)`
+            : `${name} — We will miss you and thank you for keeping Amina & Bilal in your duas. (Sample demo — no data sent externally.)`;
+        }
+        form.style.display = 'none';
+        done.classList.add('is-shown');
+      });
+
+      document.getElementById('nEditRsvp').addEventListener('click', () => {
+        done.classList.remove('is-shown');
+        form.style.display = 'flex';
+      });
+    })();
+  </script>
+</body>
+</html>
