@@ -107,88 +107,13 @@
 
   function crackSeal() {
     const seal = document.querySelector(".seal");
-    const img = seal && seal.querySelector("img");
-    const bits = seal && seal.querySelector(".seal-bits");
-    if (!seal || !img || !bits) return;
-    const draw = () => {
-      const w = img.naturalWidth || 320;
-      const h = img.naturalHeight || 320;
-      const cuts = [
-        [[0.04, 0.08], [0.46, 0.0], [0.52, 0.34], [0.38, 0.52], [0.0, 0.42]],
-        [[0.46, 0.0], [0.96, 0.1], [1.0, 0.46], [0.62, 0.4], [0.52, 0.34]],
-        [[0.0, 0.42], [0.38, 0.52], [0.34, 0.78], [0.08, 0.96], [0.0, 0.7]],
-        [[0.62, 0.4], [1.0, 0.46], [0.94, 0.82], [0.66, 0.98], [0.5, 0.7]],
-        [[0.38, 0.52], [0.62, 0.4], [0.5, 0.7], [0.34, 0.78]],
-        [[0.34, 0.78], [0.5, 0.7], [0.66, 0.98], [0.42, 1.0], [0.08, 0.96]],
-      ];
-      const moves = [
-        { x: -22, y: 8, r: -28, rx: 46, ry: -18 },
-        { x: 24, y: 6, r: 26, rx: -42, ry: 16 },
-        { x: -28, y: 22, r: -36, rx: 52, ry: -22 },
-        { x: 30, y: 24, r: 34, rx: -50, ry: 20 },
-        { x: 3, y: 14, r: 14, rx: 58, ry: 8 },
-        { x: -4, y: 28, r: -16, rx: 40, ry: -10 },
-      ];
-      const crack = seal.querySelector(".seal-crack");
-      if (crack) crack.style.opacity = "1";
-      cuts.forEach((poly, i) => {
-        const canvas = document.createElement("canvas");
-        canvas.width = w;
-        canvas.height = h;
-        canvas.className = "seal-piece";
-        const ctx = canvas.getContext("2d");
-        ctx.beginPath();
-        poly.forEach(([x, y], n) => {
-          const px = x * w;
-          const py = y * h;
-          if (n === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        });
-        ctx.closePath();
-        ctx.clip();
-        ctx.drawImage(img, 0, 0, w, h);
-        seal.appendChild(canvas);
-        const move = moves[i];
-        canvas.animate(
-          [
-            { transform: "translate(0, 0) rotate(0deg) rotateX(0deg) rotateY(0deg)", opacity: 1 },
-            { transform: `translate(${move.x * 0.12}px, ${move.y * 0.08}px) rotate(${move.r * 0.12}deg) rotateX(${move.rx * 0.18}deg) rotateY(${move.ry * 0.2}deg)`, opacity: 1, offset: 0.16 },
-            { transform: `translate(${move.x * 0.55}px, ${move.y * 0.7}px) rotate(${move.r * 0.55}deg) rotateX(${move.rx * 0.7}deg) rotateY(${move.ry * 0.7}deg)`, opacity: 1, offset: 0.48 },
-            { transform: `translate(${move.x}px, ${move.y + 18}px) rotate(${move.r}deg) rotateX(${move.rx}deg) rotateY(${move.ry}deg)`, opacity: 1, offset: 0.78 },
-            { transform: `translate(${move.x * 1.05}px, ${move.y + 28}px) rotate(${move.r}deg) rotateX(${move.rx}deg) rotateY(${move.ry}deg)`, opacity: 1 },
-          ],
-          { duration: 640, delay: 30 + i * 12, easing: "cubic-bezier(.2, .62, .24, 1)", fill: "forwards" }
-        );
-      });
-      img.style.opacity = "0";
-      if (crack) {
-        crack.style.opacity = "1";
-        setTimeout(() => { crack.style.opacity = "0"; }, 180);
-      }
-      const crumbColor = getComputedStyle(img).getPropertyValue("--seal-crumb")
-        || averageSeal(img)
-        || "#8aa0b4";
-      for (let i = 0; i < 14; i += 1) {
-        const crumb = document.createElement("span");
-        crumb.className = "seal-crumb";
-        const size = 1.5 + (i % 4);
-        crumb.style.width = size + "px";
-        crumb.style.height = Math.max(1.5, size - 0.6) + "px";
-        crumb.style.left = 42 + ((i * 5) % 22) + "%";
-        crumb.style.top = 48 + (i % 5) * 4 + "%";
-        crumb.style.background = crumbColor;
-        seal.appendChild(crumb);
-        crumb.animate(
-          [
-            { transform: "translate(0, 0) rotate(0deg)", opacity: 0.95 },
-            { transform: `translate(${(i - 7) * 4}px, ${16 + (i % 5) * 6}px) rotate(${(i - 7) * 18}deg)`, opacity: 0.85 },
-          ],
-          { duration: 900 + i * 24, delay: 80, easing: "cubic-bezier(.25, .5, .3, 1)", fill: "forwards" }
-        );
-      }
-    };
-    if (img.complete) draw();
-    else img.addEventListener("load", draw, { once: true });
+    if (!seal) return;
+    seal.classList.add("seal-clean");
+    const img = seal.querySelector("img");
+    if (img) img.style.opacity = "1";
+    seal.querySelectorAll(".seal-piece, .seal-crumb").forEach((node) => node.remove());
+    const crack = seal.querySelector(".seal-crack");
+    if (crack) crack.style.opacity = "0";
   }
 
   function averageSeal(img) {
@@ -525,37 +450,20 @@
         const max = document.documentElement.scrollHeight - window.innerHeight;
         const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
         if (bar) bar.style.width = pct + "%";
+        const marker = Math.min(window.innerHeight * 0.38, 280);
         let current = pages[0];
-        let best = -1;
-        const viewBottom = window.innerHeight - 108;
         pages.forEach((page) => {
           const rect = page.getBoundingClientRect();
-          const visible = Math.max(0, Math.min(rect.bottom, viewBottom) - Math.max(rect.top, 72));
-          if (visible > best) {
-            best = visible;
-            current = page;
-          }
+          if (rect.top <= marker && rect.bottom > 72) current = page;
         });
         setPage(current);
       };
       window.addEventListener("scroll", onScroll, { passive: true });
       document.addEventListener("scroll", onScroll, { passive: true, capture: true });
+      window.addEventListener("touchmove", onScroll, { passive: true });
       window.addEventListener("resize", onScroll);
       if ("IntersectionObserver" in window) {
-        const seen = new Map();
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => seen.set(entry.target, entry.intersectionRatio));
-          let current = pages[0];
-          let best = -1;
-          pages.forEach((page) => {
-            const ratio = seen.get(page) || 0;
-            if (ratio > best) {
-              best = ratio;
-              current = page;
-            }
-          });
-          if (best > 0) setPage(current);
-        }, { threshold: [0.15, 0.35, 0.55, 0.75] });
+        const io = new IntersectionObserver(() => onScroll(), { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
         pages.forEach((page) => io.observe(page));
       }
       onScroll();
@@ -733,6 +641,8 @@
       "Patricia and James Cole": "Patricia y James Cole",
       "Full name": "Nombre completo",
       "Will you attend?": "¿Asistirán?",
+      Accept: "Aceptar",
+      Decline: "Declinar",
       "Joyfully accept": "Aceptamos con alegría",
       "Regretfully decline": "No podremos asistir",
       Adults: "Adultos",

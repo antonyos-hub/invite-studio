@@ -51,10 +51,10 @@ body.opened.theme-graduation-architecture {
 }
 
 .theme-graduation-architecture .architecture-portrait {
-  width: min(36%, 112px);
-  margin: 4px auto 8px;
-  padding: 5px;
-  border: 1px solid rgba(158, 196, 230, 0.7);
+  width: min(52%, 168px);
+  margin: 6px auto 10px;
+  padding: 6px;
+  border: 1px solid rgba(232, 241, 250, 0.78);
   background: #0E2A4A;
 }
 
@@ -106,10 +106,19 @@ body.opened.theme-graduation-architecture {
 }
 
 body.theme-graduation-architecture #cover {
-  background-color: #08182c;
+  background-color: #0a2240;
   background-image:
-    linear-gradient(rgba(8, 24, 44, 0.42), rgba(8, 24, 44, 0.55)),
+    linear-gradient(rgba(10, 34, 64, 0.16), rgba(10, 34, 64, 0.28)),
     url("/stationery/graduation-architecture-surface.webp");
+}
+.theme-graduation-architecture form.rsvp .btn,
+.theme-graduation-architecture .btn {
+  background: #E8F1FA;
+  color: #0E2A4A;
+  border: 1px solid #E8F1FA;
+  min-height: 46px;
+  letter-spacing: 0.08em;
+  font-weight: 600;
 }
 .theme-graduation-architecture .envelope {
   background: #1a4d86;

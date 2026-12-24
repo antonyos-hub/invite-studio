@@ -53,9 +53,12 @@
 .theme-graduation .letter { color: #1C2A40; }
 .theme-graduation .card {
   background-image:
-    linear-gradient(rgba(28, 36, 50, 0.9), rgba(28, 36, 50, 0.94)),
+    linear-gradient(rgba(28, 36, 50, 0.78), rgba(28, 36, 50, 0.86)),
     url("/art/premium/paper-fiber.webp");
-  background-size: cover, 180px auto;
+  background-size: cover, 160px auto;
+}
+.theme-graduation .seal img {
+  filter: drop-shadow(0 0 1px #f4e2b0) drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45)) contrast(1.12) brightness(1.08);
 }
 .theme-graduation .field input,
 .theme-graduation .field select,
