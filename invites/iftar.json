@@ -1,0 +1,22 @@
+{
+  "demo": true,
+  "slug": "iftar",
+  "journey": "iftar",
+  "group": "ramadan",
+  "groupLabel": "Ramadan",
+  "galleryName": "The Kareem Family Iftar",
+  "galleryNote": "A dusk iftar invitation in English and Arabic, with Maghrib countdown and courtyard supper.",
+  "kicker": "Ramadan",
+  "title": "Ramadan Kareem",
+  "name": "The Kareem Family",
+  "dateLine": "Saturday, February 20, 2027",
+  "guestListEnv": "HOST_GUEST_LIST",
+  "defaultColor": "indigo",
+  "colorways": {
+    "indigo": {
+      "label": "Indigo and gold",
+      "page": "#0B1024",
+      "ink": "#ECCD86"
+    }
+  }
+}

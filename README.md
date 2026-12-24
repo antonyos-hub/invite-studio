@@ -1,6 +1,6 @@
 # Sealed & Sweet Invites
 
-Interactive invitation websites. The gallery is at `/`. Most invitations open from a sealed envelope. `/arabic-wedding` opens from mashrabiya doors, and `/nikkah` unfolds from a folio. Buyer invitations save RSVPs. Demo invitations show the same confirmation and store nothing.
+Interactive invitation websites. The gallery is at `/`. Most invitations open from a sealed envelope. `/arabic-wedding` opens from mashrabiya doors, `/nikkah` unfolds from a folio, `/iftar` opens a lantern cover, `/eid` unties a ribboned booklet, and `/primera-comunion` opens chapel doors. The earlier envelope Eid demo stays at `/eid-rahman`. Buyer invitations save RSVPs. Demo invitations show the same confirmation and store nothing.
 
 ## Colorways
 

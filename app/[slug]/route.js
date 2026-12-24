@@ -8,6 +8,9 @@ export const dynamic = "force-dynamic";
 const PROTOTYPE_PAGES = {
   "arabic-wedding": "arabic-wedding",
   nikkah: "nikkah",
+  iftar: "iftar",
+  eid: "eid",
+  "primera-comunion": "primera-comunion",
 };
 
 export async function GET(request, { params }) {

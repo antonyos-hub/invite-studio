@@ -1,0 +1,22 @@
+{
+  "demo": true,
+  "slug": "primera-comunion",
+  "journey": "primera-comunion",
+  "group": "first-communion",
+  "groupLabel": "First Communion",
+  "galleryName": "Valentina Sofía Herrera",
+  "galleryNote": "Chapel doors open onto a Spanish and English Primera Comunión invitation.",
+  "kicker": "Primera Comunión",
+  "title": "Valentina's First Communion",
+  "name": "Valentina Sofía Herrera",
+  "dateLine": "Saturday, May 8, 2027",
+  "guestListEnv": "HOST_GUEST_LIST",
+  "defaultColor": "navy",
+  "colorways": {
+    "navy": {
+      "label": "Navy and gold",
+      "page": "#1E2A52",
+      "ink": "#FBF8F1"
+    }
+  }
+}
