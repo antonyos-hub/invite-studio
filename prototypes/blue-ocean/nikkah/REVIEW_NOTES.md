@@ -71,3 +71,7 @@ The round 2 fixes are listed in GRAMMAR_REPORT.md. This was an AI pass and does 
 4. **RSVP choices** `يقبل بكل سرور` / `يعتذر بكل أسف` are now third person to match the English "Joyfully Accepts" / "Regretfully Declines". They use the masculine as the generic form. Please confirm this is acceptable, or suggest a gender-neutral wording.
 5. **Countdown labels** `أيام / ساعات / دقائق / ثوانٍ` are plural and don't change with the number. Please confirm this is fine as fixed unit labels.
 6. **Still open from round 1:** `تفضيل الغداء (حلال بالكامل)` leaves out "Zabiha", which the English "All Zabiha Halal" includes. Also `هل ستحضرون؟` vs the wedding demo's `هل ستشرفوننا بالحضور؟`, `إغلاق` for "Fold", and the choice of numerals.
+
+## Fixes 2026-12-24 (Etsy Designer)
+- Agreement: "حضوركم ودعاؤكم الصادق هو" changed to "هما". Still needs native review.
+- Lunch label: Zabiha restored as "تفضيل الغداء (ذبح شرعي، حلال بالكامل)". Still needs native review of the phrasing.

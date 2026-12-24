@@ -92,3 +92,7 @@ The round 2 fixes are listed in GRAMMAR_REPORT.md. This was an AI pass and does 
 5. **Countdown labels** `أيام / ساعات / دقائق / ثوانٍ` are plural and don't change with the number. Please confirm this is fine as fixed unit labels.
 6. **English opening line** "With praise and gratitude to Allah" now matches `بحمد الله وشكره`. Please confirm the English reads well.
 7. **Still open from round 1:** `حضوركم ودعاؤكم الصادق هو أجمل هدية لنا` (هو vs هما), Arabic-Indic vs Western digits for Maghrebi buyers, and the mixed English/Arabic placeholders in the name field (`e.g., Nadia Al-Khoury / نادية الخوري`) and in the dua field in EN/dual mode. In dual mode the mixed dua placeholder still wraps onto two lines.
+
+## Fixes 2026-12-24 (Etsy Designer)
+- Agreement: "حضوركم ودعاؤكم الصادق هو" changed to "هما". Still needs native review.
+- Guest-count options: the English part is wrapped in LTR isolates so Arabic mode shows "2 Guests / ضيفان", not "Guests 2".
