@@ -71,7 +71,7 @@
   "verse": "Children are a heritage from the Lord.",
   "cite": "Psalm 127:3",
   "dress": "Garden casual",
-  "dressNote": "The courtyard is shaded. A light layer is welcome after lunch.",
+  "dressNote": "Dress cool; it's warm out, and shade is provided.",
   "rsvpBy": "Sunday, May 2, 2027",
   "thanks": "We look forward to celebrating with you.",
   "sign": "The Whitakers",
@@ -159,22 +159,22 @@
     {
       "label": "Crate & Kids",
       "href": "https://www.crateandbarrel.com",
-      "note": "Crib sheets and a small dresser"
+      "note": "Crib sheets and a small dresser."
     },
     {
       "label": "Bookshop.org",
       "href": "https://bookshop.org",
-      "note": "Board books for the first shelf"
+      "note": "Board books for the first shelf."
     },
     {
       "label": "Babylist",
       "href": "https://www.babylist.com",
-      "note": "Everyday pieces for the first months"
+      "note": "Everyday pieces for the first months."
     },
     {
       "label": "Meal Train",
       "href": "https://www.mealtrain.com",
-      "note": "A meal for the family after the baby arrives"
+      "note": "A meal for the family after the baby arrives."
     }
   ],
   "hostContactName": "the Whitakers",
