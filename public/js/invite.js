@@ -793,6 +793,10 @@
   if (langToggle) {
     const spanish = {
       Invite: "INVITACIÓN",
+      INVITE: "INVITACIÓN",
+      Invitación: "INVITACIÓN",
+      Invitacion: "INVITACIÓN",
+      INVITACION: "INVITACIÓN",
       Details: "Detalles",
       Court: "Corte",
       RSVP: "Confirmar asistencia",
@@ -850,8 +854,8 @@
       "Guest 2": "Invitado 2",
       "Guest 3": "Invitado 3",
       "Guest 4": "Invitado 4",
-      "We look forward to celebrating with you.": "Esperamos celebrar contigo.",
-      "We look forward to celebrating with you": "Esperamos celebrar contigo",
+      "We look forward to celebrating with you.": "Esperamos celebrar con ustedes.",
+      "We look forward to celebrating with you": "Esperamos celebrar con ustedes",
       "A short ride follows Mass. Dinner and dancing begin at 7:00 PM.": "Después de la Misa hay un breve trayecto. La cena y el baile comienzan a las 7:00 PM.",
       "Please share your name.": "Por favor escriban su nombre.",
       "Please choose one of the options.": "Por favor elijan una opción.",
@@ -948,7 +952,10 @@
         coverKind.textContent = on ? "Quinceañera" : coverKind.dataset.en;
       }
       const inviteTab = document.querySelector('.tabs a[data-tab="invite"]');
-      if (inviteTab && on) inviteTab.textContent = "INVITACIÓN";
+      if (inviteTab) {
+        inviteTab.textContent = on ? "INVITACIÓN" : "Invite";
+        inviteTab.setAttribute("aria-label", on ? "Invitación" : "Invite");
+      }
       langToggle.textContent = on ? "English" : "Español";
       langToggle.setAttribute("aria-pressed", on ? "true" : "false");
       document.documentElement.lang = on ? "es" : "en";
