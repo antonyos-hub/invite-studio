@@ -266,7 +266,12 @@
       if (fMeal) fMeal.classList.toggle("error", needsMeal);
       if (formErr) formErr.textContent = "";
       if (!name || !attend || (needsMeal && !meal)) {
-        (!name ? fName : !attend ? fAt : fMeal).scrollIntoView({ behavior: "smooth", block: "center" });
+        const rsvpCard = document.querySelector("#rsvp .card");
+        const gap = document.body.classList.contains("theme-quinceanera") ? 88 : 12;
+        if (rsvpCard) {
+          const top = window.scrollY + rsvpCard.getBoundingClientRect().top - gap;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        }
         return;
       }
       const extras = [];
@@ -307,10 +312,10 @@
         const line = attend.value === "yes"
           ? (spanishOn
             ? "Gracias, " + who + ". Su confirmación para " + guestCount + (guestCount === 1 ? " persona" : " personas") + " quedó registrada."
-            : "Thank you, " + who + ". Your reply for " + guestCount + " guest" + (guestCount === 1 ? "" : "s") + " is confirmed.")
+            : who + ", your reply for " + guestCount + " guest" + (guestCount === 1 ? "" : "s") + " is confirmed.")
           : (spanishOn
-            ? "Gracias por avisarnos, " + who + ". Su respuesta quedó registrada."
-            : "Thank you for letting us know, " + who + ". Your reply is confirmed.");
+            ? who + ", su respuesta quedó registrada."
+            : who + ", your reply is confirmed.");
         $("thanksText").textContent = line;
         form.style.display = "none";
         const head = form.parentElement && form.parentElement.querySelector(".rsvp-head");
@@ -318,7 +323,13 @@
         const thanks = $("thanks");
         thanks.classList.add("show");
         const rsvpCard = document.querySelector("#rsvp .card") || thanks;
-        rsvpCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        const placeThanks = () => {
+          const gap = document.body.classList.contains("theme-quinceanera") ? 88 : 12;
+          const top = window.scrollY + rsvpCard.getBoundingClientRect().top - gap;
+          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        };
+        placeThanks();
+        window.setTimeout(placeThanks, 280);
       } catch {
         if (formErr) formErr.textContent = document.documentElement.lang === "es" ? "Por favor intenten de nuevo." : "Please try again.";
       } finally {
@@ -455,11 +466,18 @@
         const max = document.documentElement.scrollHeight - window.innerHeight;
         const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
         if (bar) bar.style.width = pct + "%";
-        const marker = Math.min(window.innerHeight * 0.38, 280);
+        const marker = Math.min(window.innerHeight * 0.42, 320);
         let current = pages[0];
+        let best = -1;
         pages.forEach((page) => {
           const rect = page.getBoundingClientRect();
-          if (rect.top <= marker && rect.bottom > 72) current = page;
+          const visible = Math.min(rect.bottom, window.innerHeight - 72) - Math.max(rect.top, 0);
+          if (visible > best) {
+            best = visible;
+            current = page;
+          } else if (rect.top <= marker && rect.bottom > 72 && visible >= best - 8) {
+            current = page;
+          }
         });
         setPage(current);
       };
@@ -649,7 +667,7 @@
       Accept: "Aceptar",
       Decline: "Declinar",
       "Joyfully accept": "Aceptamos con alegría",
-      "Regretfully decline": "No asistiremos",
+      "Regretfully decline": "Con pesar, no podemos asistir",
       Adults: "Adultos",
       Children: "Niños",
       "Meal selection": "Selección de platillo",
@@ -673,7 +691,7 @@
       "Guest 2": "Invitado 2",
       "Guest 3": "Invitado 3",
       "Guest 4": "Invitado 4",
-      "Thank you for celebrating with Isabella and dancing the night away with her.": "Gracias por celebrar con Isabella y bailar con ella hasta el final de la noche.",
+      "We are glad you celebrated with Isabella and danced the night away with her.": "Nos alegra que hayan celebrado con Isabella y bailado con ella hasta el final de la noche.",
       "A short ride follows Mass. Dinner and dancing begin at 7:00 PM.": "Después de la Misa hay un breve trayecto. La cena y el baile comienzan a las 7:00 PM.",
       "Please share your name.": "Por favor escriban su nombre.",
       "Please choose one of the options.": "Por favor elijan una opción.",
