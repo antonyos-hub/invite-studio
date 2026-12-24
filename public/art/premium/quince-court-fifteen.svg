@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 200" fill="none" role="img" aria-label="Fifteen">
+  <path d="M62 42 L76 14 L86 32 L90 8 L94 32 L104 14 L118 42" stroke="#F6E2B4" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M66 42h48" stroke="#E8C98A" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="90" cy="8" r="2.8" fill="#F3C9C4"/>
+  <circle cx="76" cy="14" r="2.1" fill="#F0D7A0"/>
+  <circle cx="104" cy="14" r="2.1" fill="#F0D7A0"/>
+  <ellipse cx="90" cy="104" rx="52" ry="58" stroke="#F0D7A0" stroke-width="2.1"/>
+  <ellipse cx="90" cy="104" rx="44" ry="49" stroke="#E0C080" stroke-width="1.05"/>
+  <path d="M46 86c-9 7-11 18-4 24" stroke="#E8C98A" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M134 86c9 7 11 18 4 24" stroke="#E8C98A" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M48 120c-7 9-4 18 5 20" stroke="#E8C98A" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M132 120c7 9 4 18-5 20" stroke="#E8C98A" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="42" cy="104" r="2" fill="#F0D7A0"/>
+  <circle cx="138" cy="104" r="2" fill="#F0D7A0"/>
+  <text x="90" y="118" text-anchor="middle" font-family="Georgia, 'Palatino Linotype', serif" font-size="48" fill="#F6E2B4" letter-spacing="1">15</text>
+  <path d="M42 166c14-8 30-11 48-11s34 3 48 11l-7 14c-13-5-26-8-41-8s-28 3-41 8Z" fill="#E7B7B0" stroke="#F0D7A0" stroke-width="1.4"/>
+  <path d="M42 166c-12 2-18 10-14 16 10-2 17-7 23-12" fill="#D9A39C" stroke="#F0D7A0" stroke-width="1.3"/>
+  <path d="M138 166c12 2 18 10 14 16-10-2-17-7-23-12" fill="#D9A39C" stroke="#F0D7A0" stroke-width="1.3"/>
+</svg>

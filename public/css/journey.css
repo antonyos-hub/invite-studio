@@ -200,6 +200,10 @@ body.opened.theme-baptism.nav-scroll #blessing.page {
   padding-top: 52px;
   padding-bottom: 88px;
 }
+body.rsvp-confirmed #blessing.page,
+body.rsvp-confirmed .page[hidden] {
+  display: none !important;
+}
 body.journey.nav-tabs .page.on { display: block; }
 body.opened.nav-tabs .tabs {
   display: grid;
