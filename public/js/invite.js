@@ -17,17 +17,29 @@
   }
 
   /* ---------- Envelope ---------- */
+  function pinInvite() {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
   function finishOpen() {
-    body.classList.remove("locked", "breaking", "peeling", "opening", "lifting", "revealing", "holding", "settling");
-    body.classList.add("opened");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    body.classList.remove("locked");
+    body.classList.add("opened", "settled");
     if (!muted) startMusic();
-    if (cover) cover.style.display = "none";
-    window.scrollTo({ top: 0, behavior: "auto" });
-    const first = (cfg.pages && cfg.pages[0]) || "invite";
-    const invite = $(first) || $("invite");
-    if (invite && cfg.nav !== "swipe") invite.scrollIntoView({ block: "start" });
-    if (window.__showJourneyPage) window.__showJourneyPage(0);
+    pinInvite();
+    if (window.__showJourneyPage) window.__showJourneyPage(0, true);
     if (window.__revealOpened) window.__revealOpened();
+    const hideCover = () => {
+      if (cover) cover.style.display = "none";
+      body.classList.remove("settling", "breaking", "peeling", "opening", "lifting", "revealing", "holding");
+    };
+    if (cover && !reduce) {
+      body.classList.remove("settling");
+      cover.style.transition = "opacity 0.55s ease, visibility 0.55s ease";
+      window.setTimeout(hideCover, 550);
+    } else {
+      hideCover();
+    }
     const hint = document.querySelector(".journey-hint");
     if (hint) {
       hint.classList.remove("gone");
@@ -58,6 +70,10 @@
     setTimeout(() => body.classList.add("holding"), 3920);
     setTimeout(() => {
       body.classList.add("settling");
+      body.classList.remove("locked");
+      body.classList.add("opened");
+      pinInvite();
+      if (window.__showJourneyPage) window.__showJourneyPage(0, true);
       if (window.__revealOpened) window.__revealOpened();
     }, 4000);
     setTimeout(finishOpen, 4180);
@@ -514,18 +530,19 @@
     });
   }
 
-  function showJourneyPage(index) {
+  function showJourneyPage(index, instant) {
     if (!pages.length) return;
     pageIndex = Math.max(0, Math.min(pages.length - 1, index));
     pinnedPage = pages[pageIndex];
     pinUntil = Date.now() + 1000;
     const id = pages[pageIndex].id;
     const mode = cfg.nav || "tabs";
+    const behavior = instant ? "instant" : "smooth";
     if (mode === "swipe") {
       const track = document.querySelector(".content.journey");
-      if (track) track.scrollTo({ left: pages[pageIndex].offsetLeft, behavior: "smooth" });
+      if (track) track.scrollTo({ left: pages[pageIndex].offsetLeft, behavior });
     } else if (mode === "scroll") {
-      pages[pageIndex].scrollIntoView({ behavior: "smooth", block: "start" });
+      pages[pageIndex].scrollIntoView({ behavior, block: "start" });
     } else {
       pages.forEach((page, i) => page.classList.toggle("on", i === pageIndex));
     }

@@ -786,6 +786,7 @@ body.revealing .seal {
   opacity: 0;
   visibility: hidden;
   animation: none;
+  transition: opacity 0.45s ease;
 }
 body.revealing.flagship .envelope {
   transform-style: flat;
@@ -927,7 +928,25 @@ body.opened.flagship .card-vellum {
   from { opacity: 0.7; transform: translateY(0); }
   to { opacity: 0; transform: translateY(-12%); }
 }
-body.opened #cover { display: none; }
+body.opened #cover {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+body.opened.settling.flagship #invite .card > :not(.card-vellum),
+body.opened.settled.flagship #invite .card > :not(.card-vellum) {
+  animation: none;
+  opacity: 1;
+}
+body.opened.settling.flagship .card-vellum,
+body.opened.settled.flagship .card-vellum {
+  animation: none;
+  opacity: 0;
+}
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(12px); }
@@ -4247,9 +4266,8 @@ body.flagship.settling .letter {
 body.flagship.revealing .letter,
 body.flagship.holding .letter,
 body.flagship.settling .letter {
-  animation: none !important;
   opacity: 1 !important;
-  transform: translateY(-18%) scale(1.02);
+  visibility: visible !important;
 }
 body.revealing .env-back,
 body.revealing .env-front,
@@ -4297,29 +4315,7 @@ body.settling #cover {
   position: fixed;
   inset: 0;
   width: 100%;
-  z-index: 24;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  animation: none !important;
-  pointer-events: none;
-}
-body.settling .envelope,
-body.settling .letter,
-body.settling .seal,
-body.settling .env-shadow,
-body.settling .cover-florals,
-body.settling .lead,
-body.settling .cover-title,
-body.settling .open-hint,
-body.settling .addressee {
-  opacity: 0 !important;
-  visibility: hidden !important;
-}
-body.settling .addressee,
-body.settling .open-hint,
-body.settling .cover-title,
-body.settling .lead {
-  opacity: 0;
+  z-index: 40;
 }
 @keyframes settleIn {
   from { opacity: 1; transform: translateY(8px); }
@@ -4646,10 +4642,13 @@ body.opening .seal {
 }
 body.flagship.locked .letter,
 body.flagship.peeling .letter,
-body.flagship.opening .letter,
-body.flagship.lifting .letter {
+body.flagship.opening .letter {
   opacity: 0 !important;
   visibility: hidden !important;
+}
+body.flagship.lifting .letter {
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 body.flagship.revealing .letter,
 body.flagship.holding .letter,
@@ -4684,9 +4683,9 @@ body.opened.theme-bridal-shower .page {
   background-position: center, center top !important;
 }
 body.settling #cover {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
 }
 body.settling .content,
 body.settling #invite,
@@ -5627,6 +5626,57 @@ html[lang="es"] .theme-quinceanera .tabs a[data-tab="invite"] {
 .theme-baptism .detail-row,
 .theme-first-birthday .detail-row {
   padding: 0;
+}
+
+/* First paint: theme canvas stays under every cover layer, and the open fades with opacity. */
+html, body, #cover, .phone, .envelope-wrap {
+  background-color: var(--stage, var(--page));
+}
+body.locked #cover {
+  position: fixed;
+  inset: 0;
+}
+body.theme-quinceanera #cover,
+body.theme-quinceanera .phone,
+body.theme-quinceanera .envelope-wrap,
+body.theme-quinceanera .envelope,
+body.theme-quinceanera .env-back,
+body.theme-quinceanera .env-front,
+body.theme-quinceanera .flap-face {
+  background-color: #3A0A22;
+}
+body.theme-quinceanera .env-back,
+body.theme-quinceanera .env-front,
+body.theme-quinceanera .flap-face {
+  background-color: #5C2034;
+}
+body.opening .flap,
+body.opening .flap-a,
+body.opening .flap-bend,
+body.lifting .letter,
+body.revealing .letter,
+body.peeling .seal,
+body.opening .seal {
+  will-change: transform, opacity;
+}
+body.opened #cover {
+  transition: opacity 0.55s ease, visibility 0.55s ease;
+}
+/* Invitation layout settles under the cover, then the whole stage fades as one layer. */
+body.opened.settling #cover {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto;
+  transition: none;
+}
+/* Letter stays hidden until the flap is open, then rises on transform and holds that pose through the cover fade. */
+body.flagship.lifting .letter,
+body.flagship.lifting.revealing .letter,
+body.flagship.lifting.holding .letter,
+body.flagship.lifting.settling .letter {
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: letterRiseSlow 2.15s cubic-bezier(.33, .04, .18, 1) both !important;
 }
 
 /* Round 9: frame-0 stage color, mute bar, venue wrap, thank-you, and polish. */
