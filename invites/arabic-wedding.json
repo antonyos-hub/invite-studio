@@ -1,0 +1,22 @@
+{
+  "demo": true,
+  "slug": "arabic-wedding",
+  "journey": "arabic-wedding",
+  "group": "wedding",
+  "groupLabel": "Wedding",
+  "galleryName": "Layla Al-Mansoor & Tariq Haddad",
+  "galleryNote": "Emerald doors, gold mashrabiya, and an English and Arabic wedding invitation.",
+  "kicker": "Wedding",
+  "title": "Layla & Tariq",
+  "name": "Layla Al-Mansoor & Tariq Haddad",
+  "dateLine": "Saturday, October 16, 2027",
+  "guestListEnv": "ARABIC_WEDDING_GUEST_LIST",
+  "defaultColor": "emerald",
+  "colorways": {
+    "emerald": {
+      "label": "Emerald and gold",
+      "page": "#0d2e24",
+      "ink": "#faf5eb"
+    }
+  }
+}
