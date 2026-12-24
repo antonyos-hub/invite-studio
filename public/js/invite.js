@@ -21,6 +21,24 @@
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
+  function fadeCoverAway(done) {
+    const duration = 520;
+    const started = performance.now();
+    cover.style.transition = "none";
+    cover.style.visibility = "visible";
+    cover.style.opacity = "1";
+    cover.style.transform = "translateZ(0) scale(1)";
+    const tick = (now) => {
+      const t = Math.min(1, (now - started) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      cover.style.opacity = String(1 - eased);
+      cover.style.transform = "translateZ(0) scale(" + (1 + 0.04 * eased).toFixed(4) + ")";
+      if (t < 1) requestAnimationFrame(tick);
+      else done();
+    };
+    requestAnimationFrame(tick);
+  }
+
   function finishOpen() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     body.classList.remove("locked");
@@ -30,13 +48,19 @@
     if (window.__showJourneyPage) window.__showJourneyPage(0, true);
     if (window.__revealOpened) window.__revealOpened();
     const hideCover = () => {
-      if (cover) cover.style.display = "none";
-      body.classList.remove("settling", "breaking", "peeling", "opening", "lifting", "revealing", "holding");
+      if (cover) {
+        cover.style.display = "none";
+        cover.style.opacity = "";
+        cover.style.transform = "";
+        cover.style.transition = "";
+        cover.style.visibility = "";
+      }
+      body.classList.remove("settling", "breaking", "peeling", "opening", "lifting", "revealing", "holding", "handoff");
     };
     if (cover && !reduce) {
       body.classList.remove("settling");
-      cover.style.transition = "opacity 0.55s ease, visibility 0.55s ease";
-      window.setTimeout(hideCover, 550);
+      body.classList.add("handoff");
+      fadeCoverAway(hideCover);
     } else {
       hideCover();
     }
