@@ -21,7 +21,7 @@
   "group": "wedding",
   "groupLabel": "Wedding",
   "galleryName": "Amelia Hart & Julian Crowe",
-  "galleryNote": "Dark marble, gold foil, and an A·J monogram seal, opened for Amelia and Julian.",
+  "galleryNote": "Dark marble, gold foil, and an A·J monogram seal, for Amelia and Julian.",
   "type": "quiet",
   "layout": "center",
   "envelope": "point",
@@ -35,13 +35,13 @@
   "surfaceImage": "/stationery/wedding-surface.webp",
   "monogram": "A",
   "hosts": "Hart & Crowe",
-  "formal": "The families of Amelia Hart and Julian Crowe",
+  "formal": "Together with their families",
   "name": "Amelia Hart & Julian Crowe",
   "nameLines": [
     "Amelia Hart",
     "and Julian Crowe"
   ],
-  "kicker": "Black Tie Celebration",
+  "kicker": "Black tie",
   "dateLine": "Saturday, October 16, 2027",
   "artSrc": "/art/premium/wedding-plate.webp",
   "welcomeSign": true,
@@ -190,7 +190,7 @@
     {
       "year": "2023",
       "title": "The long way home",
-      "text": "Julian asked on the Camelback trail at dusk, with the city lights coming on below us."
+      "text": "Julian proposed on the Camelback trail at dusk, with the city lights coming on below us."
     },
     {
       "year": "2027",

@@ -65,7 +65,7 @@
       "room": "Garden Room",
       "addr": "6106 S 32nd St, Phoenix, AZ 85042",
       "maps": "The Farm at South Mountain Phoenix AZ",
-      "timeNote": "Tea and brunch follow under the pepper trees."
+      "timeNote": "Tea and brunch will be served under the pepper trees."
     }
   ],
   "verse": "We would be honored to have you with us as we celebrate Nora.",
@@ -83,7 +83,7 @@
       "accent": "#B76E79",
       "page": "#FBF6F4",
       "card": "#FFF9F7",
-      "inkSoft": "#B76E79",
+      "inkSoft": "#5A3C42",
       "line": "#B76E79",
       "btn": "#C9899A",
       "btnText": "#FFF9F7",
@@ -165,8 +165,9 @@
     "accent": "#B76E79",
     "page": "#FBF6F2"
   },
-  "brideNote": "Before the white dress, we want one slow morning of tea, cake, and the people who raised her.",
+  "brideNote": "Before the big day, we'd love to share one slow morning of tea, cake, and the people who love her.",
   "dress": "Garden dress",
+  "dressNote": "Garden dress. Hats are welcome in the afternoon sun.",
   "registry": [
     {
       "label": "Williams Sonoma",

@@ -51,9 +51,9 @@ body.opened.theme-graduation-architecture {
 }
 
 .theme-graduation-architecture .architecture-portrait {
-  width: min(52%, 168px);
-  margin: 8px auto 14px;
-  padding: 8px;
+  width: min(36%, 112px);
+  margin: 4px auto 8px;
+  padding: 5px;
   border: 1px solid rgba(158, 196, 230, 0.7);
   background: #0E2A4A;
 }

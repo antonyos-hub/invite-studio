@@ -18,7 +18,7 @@
   "type": "quiet",
   "layout": "left",
   "envelope": "point",
-  "title": "Mira Solis, Architecture",
+  "title": "Mira Solis Graduation",
   "ogTitle": "Mira Solis, Architecture",
   "ogDesc": "An architecture graduation invitation drawn as a studio sheet.",
   "letter": "Mira",
@@ -30,9 +30,9 @@
   "formal": "Please join us for a dinner honoring",
   "name": "Mira Solis",
   "nameLines": ["Mira", "Solis"],
-  "kicker": "Architecture",
-  "degreeLine": "Bachelor of Architecture",
-  "schoolLine": "Arizona State University",
+  "kicker": "Graduation Dinner",
+  "degreeLine": "Bachelor of Science in Design",
+  "schoolLine": "Arizona State University, Architectural Studies",
   "classYear": "Class of 2027",
   "dateLine": "Saturday, June 5, 2027",
   "photoSrc": "/art/premium/architecture-portrait.webp",
@@ -57,8 +57,13 @@
       "maps": "The Newton 100 W Clarendon Ave Phoenix AZ 85013"
     }
   ],
-  "verse": "A well-made room begins with a clear drawing.",
-  "cite": "Elena and Rafael Solis",
+  "verse": "We shape our buildings; thereafter they shape us.",
+  "cite": "Winston Churchill",
+  "achievements": [
+    "Dean’s List",
+    "Studio Award, desert courtyard housing",
+    "Thesis on courtyard housing in the desert"
+  ],
   "dress": "Studio casual",
   "dressNote": "Comfortable shoes are welcome. Drawings and models may be on view.",
   "rsvpBy": "Saturday, May 22, 2027",
