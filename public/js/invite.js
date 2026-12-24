@@ -276,7 +276,6 @@
       }
       const extras = [];
       if (attend.value === "yes") extras.push("Adults: " + adults + ". Children: " + children + ".");
-      if (meal) extras.push("Meal: " + meal + ".");
       if (dietary) extras.push("Dietary notes: " + dietary + ".");
       if (party) extras.push(party.value === "yes" ? "Staying for the party." : "Ceremony only.");
       if (little) extras.push(little.value === "yes" ? "Bringing a little one." : "Not bringing a little one.");
@@ -299,7 +298,9 @@
             name,
             attending: attend.value === "yes",
             guestCount: attend.value === "yes" ? guestCount : 0,
-            message: extras.join(" "),
+            meal: attend.value === "yes" ? meal : "",
+            note,
+            notes: extras.join(" "),
           }),
         });
         const data = await res.json().catch(() => ({}));
@@ -307,41 +308,159 @@
           if (formErr) formErr.textContent = data.error || (document.documentElement.lang === "es" ? "Por favor intenten de nuevo." : "Please try again.");
           return;
         }
-        const who = name.split(" ")[0];
-        const spanishOn = document.documentElement.lang === "es";
-        let line = attend.value === "yes"
-          ? (spanishOn
-            ? who + ", su confirmación para " + guestCount + (guestCount === 1 ? " persona" : " personas") + " quedó registrada."
-            : who + ", your reply for " + guestCount + " guest" + (guestCount === 1 ? "" : "s") + " is confirmed.")
-          : (spanishOn
-            ? who + ", su respuesta quedó registrada."
-            : who + ", your reply is confirmed.");
-        if (party) {
-          line += party.value === "yes"
-            ? (spanishOn ? " Se quedarán para la fiesta." : " You will stay for the party.")
-            : (spanishOn ? " Solo la ceremonia." : " Ceremony only.");
-        }
-        $("thanksText").textContent = line;
-        form.style.display = "none";
-        const head = form.parentElement && form.parentElement.querySelector(".rsvp-head");
-        if (head) head.style.display = "none";
-        const thanks = $("thanks");
-        thanks.classList.add("show");
-        document.body.classList.add("rsvp-confirmed");
-        document.querySelectorAll(".page").forEach((page) => {
-          if (page.id !== "rsvp") page.hidden = true;
-        });
-        const placeThanks = () => {
-          window.scrollTo({ top: 0, behavior: "auto" });
+        const saved = {
+          name,
+          attending: attend.value === "yes",
+          adults,
+          children,
+          guestCount: attend.value === "yes" ? guestCount : 0,
+          meal,
+          note,
+          dietary,
+          party: party ? party.value : "",
+          little: little ? little.value : "",
+          giftNote,
+          blessing,
+          song,
+          recipe,
         };
-        placeThanks();
-        window.setTimeout(placeThanks, 80);
+        if (cfg.demo) sessionStorage.setItem("sealed-rsvp:" + cfg.slug, JSON.stringify(saved));
+        showReplyConfirmation(saved);
       } catch {
         if (formErr) formErr.textContent = document.documentElement.lang === "es" ? "Por favor intenten de nuevo." : "Please try again.";
       } finally {
         if (submit) submit.disabled = false;
       }
     });
+
+    function showReplyConfirmation(saved) {
+      const who = String(saved.name || "").split(" ")[0];
+      const spanishOn = document.documentElement.lang === "es";
+      const guestCount = Number(saved.guestCount) || 0;
+      let line = saved.attending
+        ? (spanishOn
+          ? who + ", su confirmación para " + guestCount + (guestCount === 1 ? " persona" : " personas") + " quedó registrada."
+          : who + ", your reply for " + guestCount + " guest" + (guestCount === 1 ? "" : "s") + " is confirmed.")
+        : (spanishOn
+          ? who + ", su respuesta quedó registrada."
+          : who + ", your reply is confirmed.");
+      if (saved.party) {
+        line += saved.party === "yes"
+          ? (spanishOn ? " Se quedarán para la fiesta." : " You will stay for the party.")
+          : (spanishOn ? " Solo la ceremonia." : " Ceremony only.");
+      }
+      $("thanksText").textContent = line;
+      form.style.display = "none";
+      const head = form.parentElement && form.parentElement.querySelector(".rsvp-head");
+      if (head) head.style.display = "none";
+      const thanks = $("thanks");
+      thanks.classList.add("show");
+      document.body.classList.add("rsvp-confirmed");
+      document.querySelectorAll(".page").forEach((page) => {
+        if (page.id !== "rsvp") page.hidden = true;
+      });
+      const placeThanks = () => {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      };
+      placeThanks();
+      window.setTimeout(placeThanks, 80);
+    }
+
+    function fillReplyForm(saved) {
+      if ($("guestName")) $("guestName").value = saved.name || "";
+      const attendValue = saved.attending ? "yes" : "no";
+      const attendInput = form.querySelector('input[name=attend][value="' + attendValue + '"]');
+      if (attendInput) attendInput.checked = true;
+      if ($("adultCount") && saved.adults) $("adultCount").value = String(saved.adults);
+      if ($("childCount") && saved.children != null) $("childCount").value = String(saved.children);
+      if ($("guestCount") && saved.guestCount) $("guestCount").value = String(saved.guestCount);
+      if ($("adultCount")) $("adultCount").dispatchEvent(new Event("change"));
+      const meals = String(saved.meal || "").split(",").map((item) => item.trim()).filter(Boolean);
+      form.querySelectorAll("[data-meal]").forEach((select, index) => {
+        if (meals[index]) select.value = meals[index];
+      });
+      const note = form.querySelector("[name=note]");
+      if (note) note.value = saved.note || saved.notes || "";
+      const dietary = form.querySelector("[name=dietary]");
+      if (dietary && saved.dietary) dietary.value = saved.dietary;
+      if (saved.party) {
+        const partyInput = form.querySelector('input[name=party][value="' + saved.party + '"]');
+        if (partyInput) partyInput.checked = true;
+      }
+      if (saved.little) {
+        const littleInput = form.querySelector('input[name=little][value="' + saved.little + '"]');
+        if (littleInput) littleInput.checked = true;
+      }
+      const gift = form.querySelector("[name=giftNote]");
+      if (gift && saved.giftNote) gift.value = saved.giftNote;
+      const blessing = form.querySelector("[name=blessing]");
+      if (blessing && saved.blessing) blessing.value = saved.blessing;
+      const song = form.querySelector("[name=songRequest]");
+      if (song && saved.song) song.value = saved.song;
+      const recipe = form.querySelector("[name=recipeNote]");
+      if (recipe && saved.recipe) recipe.value = saved.recipe;
+    }
+
+    function openReplyEditor(saved) {
+      fillReplyForm(saved);
+      form.style.display = "";
+      const head = form.parentElement && form.parentElement.querySelector(".rsvp-head");
+      if (head) head.style.display = "";
+      $("thanks").classList.remove("show");
+      document.body.classList.remove("rsvp-confirmed");
+      document.querySelectorAll(".page").forEach((page) => {
+        page.hidden = false;
+      });
+      const submit = form.querySelector("button[type=submit]");
+      if (submit) submit.textContent = document.documentElement.lang === "es" ? "Actualizar respuesta" : "Update reply";
+      const rsvp = $("rsvp");
+      if (rsvp) rsvp.scrollIntoView({ block: "start" });
+    }
+
+    const updateReply = $("updateReply");
+    if (updateReply) {
+      updateReply.addEventListener("click", () => {
+        const local = cfg.demo ? sessionStorage.getItem("sealed-rsvp:" + cfg.slug) : "";
+        if (local) {
+          openReplyEditor(JSON.parse(local));
+          return;
+        }
+        fetch("/api/rsvp?slug=" + encodeURIComponent(cfg.slug))
+          .then((res) => res.json())
+          .then((data) => {
+            if (data && data.reply) openReplyEditor(replyFromServer(data.reply));
+          })
+          .catch(() => {});
+      });
+    }
+
+    function replyFromServer(reply) {
+      const notes = String(reply.notes || "");
+      const adultsMatch = notes.match(/Adults: (\d+)/);
+      const childrenMatch = notes.match(/Children: (\d+)/);
+      return {
+        name: reply.name,
+        attending: reply.attending,
+        guestCount: reply.guestCount,
+        adults: adultsMatch ? Number(adultsMatch[1]) : reply.guestCount,
+        children: childrenMatch ? Number(childrenMatch[1]) : 0,
+        meal: reply.meal || "",
+        notes,
+        note: reply.note || "",
+      };
+    }
+
+    if (cfg.demo) {
+      const local = sessionStorage.getItem("sealed-rsvp:" + cfg.slug);
+      if (local) showReplyConfirmation(JSON.parse(local));
+    } else {
+      fetch("/api/rsvp?slug=" + encodeURIComponent(cfg.slug))
+        .then((res) => res.json())
+        .then((data) => {
+          if (data && data.reply) showReplyConfirmation(replyFromServer(data.reply));
+        })
+        .catch(() => {});
+    }
     const mealPicks = $("mealPicks");
     const adultCount = $("adultCount");
     if (mealPicks && adultCount) {
@@ -709,6 +828,9 @@
       Thank: "Gracias",
       "Thank you": "Gracias",
       "Your reply is saved for the hosts.": "Su respuesta quedó guardada para los anfitriones.",
+      "This sample reply is not stored.": "Esta respuesta de muestra no se guarda.",
+      "Update your reply": "Actualizar su respuesta",
+      "Update reply": "Actualizar respuesta",
       "Sample invitation": "Invitación de muestra",
       "You are invited to": "Los invitamos a",
       "Isabella's": "Isabella",

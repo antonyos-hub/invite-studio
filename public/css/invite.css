@@ -5454,6 +5454,9 @@ body.opened.nav-scroll.theme-graduation-architecture #rsvp.page {
   border-color: #8E4E5C;
   color: #FFF9F7;
 }
+#updateReply {
+  margin-top: 10px;
+}
 @media (prefers-reduced-motion: reduce) {
   .envelope,
   .flap,

@@ -3,7 +3,14 @@
   "shopName": "Sealed & Sweet",
   "musicWave": "sine",
   "musicTempo": 780,
-  "musicScale": [261.63, 293.66, 329.63, 392, 440, 523.25],
+  "musicScale": [
+    261.63,
+    293.66,
+    329.63,
+    392,
+    440,
+    523.25
+  ],
   "guestListEnv": "GRADUATION_ARCHITECTURE_GUEST_LIST",
   "themeCss": "/css/architecture.css",
   "fonts": "family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono",
@@ -29,7 +36,10 @@
   "hosts": "Elena and Rafael Solis",
   "formal": "Please join us for a dinner honoring",
   "name": "Mira Solis",
-  "nameLines": ["Mira", "Solis"],
+  "nameLines": [
+    "Mira",
+    "Solis"
+  ],
   "kicker": "Graduation Dinner",
   "degreeLine": "Bachelor of Science in Architectural Studies",
   "schoolLine": "Arizona State University",
@@ -107,5 +117,6 @@
     "ink": "#E8F1FA",
     "accent": "#9EC4E6",
     "page": "#0E2A4A"
-  }
+  },
+  "journey": "graduation-architecture"
 }

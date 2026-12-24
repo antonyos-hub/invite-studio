@@ -194,5 +194,6 @@
   ],
   "hostContactName": "Anne and James",
   "hostEmail": "harper.family@example.com",
-  "hostPhone": "(602) 555-0181"
+  "hostPhone": "(602) 555-0181",
+  "journey": "first-birthday"
 }

@@ -235,5 +235,6 @@
   "hostContactName": "Amelia and Julian",
   "hostEmail": "amelia.julian@example.com",
   "hostPhone": "(480) 555-0164",
-  "afterNote": "Dinner and dancing follow in the Grand Ballroom."
+  "afterNote": "Dinner and dancing follow in the Grand Ballroom.",
+  "journey": "wedding"
 }
