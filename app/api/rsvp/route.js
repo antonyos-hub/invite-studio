@@ -1,5 +1,5 @@
 import { readReply, saveRsvp } from "../../../lib/rsvp.js";
-import { readReplyCookie, replyCookieHeader } from "../../../lib/guest-auth.js";
+import { readReplyCookie, replyCookieHeader, sameOriginOk } from "../../../lib/guest-auth.js";
 
 export const dynamic = "force-dynamic";
 
@@ -51,6 +51,9 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
+  if (!sameOriginOk(request)) {
+    return Response.json({ error: "Please send the RSVP from this invitation." }, { status: 403 });
+  }
   const raw = await readLimitedBody(request);
   if (raw == null) {
     return Response.json({ error: "That reply is too large." }, { status: 413 });
