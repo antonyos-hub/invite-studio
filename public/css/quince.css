@@ -20,7 +20,7 @@
 }
 .card {
   border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  outline: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
   outline-offset: 5px;
   background-color: var(--card);
   background-image:

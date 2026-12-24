@@ -3837,7 +3837,7 @@ body.opened.nav-scroll .page form.rsvp {
   font-family: var(--label);
   font-size: 10px;
   letter-spacing: 0.16em;
-  text-transform: uppercase;
+  text-transform: none;
   color: var(--ink);
 }
 body.opened .page-count {
@@ -3898,9 +3898,16 @@ body.nav-scroll .page.is-current .card {
   line-height: 1.3;
 }
 .theme-quinceanera .quince-crest {
-  width: min(52%, 168px);
+  width: min(40%, 128px);
   -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 62%, transparent 78%);
   mask-image: radial-gradient(ellipse 68% 72% at 50% 48%, #000 62%, transparent 78%);
+}
+.theme-quinceanera #invite .invite-quote {
+  margin-top: 4px;
+}
+.theme-quinceanera #invite .invite-quote p {
+  font-size: 15px;
+  line-height: 1.28;
 }
 .choice span { font-size: 14px; line-height: 1.2; }
 
@@ -3931,8 +3938,8 @@ body.opened.nav-scroll #invite.page {
 .theme-quinceanera #invite .invite-name { font-size: clamp(40px, 11vw, 52px); }
 .theme-quinceanera #invite .glance { margin-top: 8px; }
 .theme-quinceanera #invite .countdown-block { margin-bottom: 6px; }
-.theme-quinceanera #invite .invite-quote { margin-top: 8px; }
-.theme-quinceanera #invite .invite-quote p { font-size: 16px; }
+.theme-quinceanera #invite .invite-quote { margin-top: 4px; }
+.theme-quinceanera #invite .invite-quote p { font-size: 15px; line-height: 1.28; }
 .theme-graduation-architecture .architecture-portrait { width: min(28%, 84px); margin: 0 auto 4px; padding: 3px; }
 .theme-graduation-architecture #invite .invite-name { font-size: clamp(36px, 10vw, 46px); }
 .theme-graduation-architecture #invite .invite-quote { margin-top: 2px; }
@@ -3989,8 +3996,8 @@ body.peeling .colorways {
 }
 @keyframes sealPeel {
   0% { transform: rotate(-4deg) translateY(0) scale(1); opacity: 1; }
-  42% { transform: rotate(-10deg) translate(2px, -10px) scale(1.02); opacity: 1; }
-  100% { transform: rotate(-18deg) translate(-6px, -46px) scale(0.94); opacity: 0; }
+  46% { transform: rotate(-6deg) translateY(-42px) scale(1.04); opacity: 1; }
+  100% { transform: rotate(-8deg) translateY(-96px) scale(0.98); opacity: 0; }
 }
 body.flagship.revealing .letter {
   animation: letterZoom 0.7s cubic-bezier(.22, .61, .28, 1) both;
@@ -4220,7 +4227,6 @@ body.flagship.opening .letter {
   opacity: 0 !important;
   visibility: hidden !important;
 }
-body.flagship.lifting .letter,
 body.flagship.revealing .letter,
 body.flagship.holding .letter,
 body.flagship.settling .letter {
@@ -4308,10 +4314,11 @@ body.settling .lead {
   from { opacity: 1; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
-body.peeling .seal-crack {
-  display: block !important;
-  opacity: 1;
-  animation: crackShow 0.32s cubic-bezier(.2, .7, .3, 1) both;
+body.peeling .seal-crack,
+body.breaking .seal-crack,
+body.opening .seal-crack {
+  display: none !important;
+  opacity: 0 !important;
 }
 body.opened.nav-scroll .page form.rsvp,
 body.opened.nav-scroll #rsvp.page .card,
@@ -4492,6 +4499,12 @@ body.opened.theme-quinceanera .lang-toggle {
   color: #f8e8d8;
   border-color: #e0c080;
 }
+body.locked.theme-quinceanera .lang-toggle {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  top: calc(14px + env(safe-area-inset-top));
+}
 body.opened.theme-quinceanera::before {
   content: "";
   position: fixed;
@@ -4586,4 +4599,409 @@ body.opened.theme-graduation {
 .court-note {
   margin: 14px 0 0;
   text-align: center;
+}
+
+/* Round 5: clean seal break, phone fit, and unified cards. */
+.seal-crack,
+.seal-bits,
+.seal-piece,
+.seal-crumb {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+body.peeling .seal,
+body.breaking .seal,
+body.opening .seal {
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 14;
+}
+body.opening .seal {
+  animation: sealPeel 0.56s cubic-bezier(.2, .7, .2, 1) both;
+}
+body.flagship.locked .letter,
+body.flagship.peeling .letter,
+body.flagship.opening .letter,
+body.flagship.lifting .letter {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+body.flagship.revealing .letter,
+body.flagship.holding .letter,
+body.flagship.settling .letter {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+body.flagship.peeling .env-liner,
+body.flagship.opening .env-liner,
+body.flagship.lifting .env-liner,
+body.peeling .env-liner,
+body.opening .env-liner,
+body.lifting .flap-under {
+  opacity: 0 !important;
+}
+body.settling,
+body.opened {
+  background-color: var(--page) !important;
+  background-image: var(--page-bg) !important;
+}
+body.settling #cover {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none;
+}
+body.settling .content,
+body.settling #invite,
+body.settling #invite .card {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+body.opened.nav-scroll #rsvp.page .card,
+body.opened.nav-scroll #rsvp.page form.rsvp {
+  min-height: 0 !important;
+}
+.theme-wedding #rsvp form.rsvp,
+.theme-wedding #rsvp .thanks:not(.show),
+.theme-bridal-shower #rsvp form.rsvp,
+.theme-bridal-shower #rsvp .thanks:not(.show) {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.theme-wedding #rsvp .thanks:not(.show),
+.theme-bridal-shower #rsvp .thanks:not(.show) {
+  display: none !important;
+}
+body.opened .page-dots {
+  display: none !important;
+  border: 0 !important;
+}
+body.opened.nav-scroll #rsvp.page,
+body.opened.nav-scroll .page {
+  padding-bottom: calc(168px + env(safe-area-inset-bottom));
+}
+body.opened.nav-scroll #rsvp .card {
+  padding-bottom: 28px;
+}
+.choice span {
+  white-space: nowrap;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  padding: 8px 4px;
+}
+.thank-sub {
+  max-width: none;
+  padding-bottom: 8px;
+}
+.theme-baptism #invite .baptism-frame {
+  width: min(34%, 108px);
+  margin-bottom: 4px;
+}
+.theme-baptism #invite .invite-name {
+  font-size: clamp(34px, 9.4vw, 46px);
+}
+.theme-baptism #invite .card {
+  padding: 14px 14px 16px;
+}
+.theme-baptism #invite .parents,
+.theme-baptism #invite .formal {
+  font-size: 13px;
+  line-height: 1.25;
+}
+.theme-baptism #invite .countdown .cd-num { font-size: 24px; }
+.theme-baptism .btn,
+.theme-baptism #thanks .btn,
+.theme-baptism [data-cal="apple"] {
+  background: #4E7AA4;
+  border-color: #4E7AA4;
+  color: #F8FBFD;
+}
+.theme-baptism [data-cal="google"],
+.theme-baptism .btn.ghost {
+  background: transparent;
+  color: #24344C;
+  border-color: #4E7AA4;
+}
+.theme-baby-shower #invite .nursery-mark {
+  width: min(78%, 248px);
+}
+.theme-baby-shower .card-mark.olive-sprig,
+.theme-baby-shower .cover-florals img,
+.theme-baby-shower .cover-florals .corner-tl {
+  background: transparent !important;
+  box-shadow: none !important;
+  mix-blend-mode: normal;
+}
+.theme-bridal-shower #rsvp .card,
+.theme-bridal-shower #rsvp .rsvp-head,
+.theme-bridal-shower #rsvp form.rsvp,
+.theme-bridal-shower #rsvp .thank-sub,
+.theme-bridal-shower #rsvp .sign,
+.theme-bridal-shower #rsvp .host-contact,
+.theme-bridal-shower #rsvp .thanks {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.theme-bridal-shower #rsvp .card {
+  background: #fff9f7 !important;
+  border: 1px solid #e7d0cc;
+  box-shadow: 0 12px 28px rgba(90, 60, 66, 0.08) !important;
+}
+.theme-bridal-shower #rsvp form.rsvp,
+.theme-bridal-shower #rsvp .rsvp-head,
+.theme-bridal-shower #rsvp .thanks {
+  border: 0 !important;
+}
+body.opened.theme-quinceanera .page {
+  padding-top: 96px !important;
+  scroll-margin-top: 92px;
+}
+body.opened.theme-quinceanera::before {
+  height: calc(84px + env(safe-area-inset-top));
+}
+.theme-wedding .crest-mark {
+  width: min(62%, 210px);
+  filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.28));
+  animation: foilShimmer 4.8s ease-in-out infinite;
+}
+@keyframes foilShimmer {
+  0%, 100% { filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.18)) brightness(1); }
+  50% { filter: drop-shadow(0 0 12px rgba(243, 230, 196, 0.42)) brightness(1.08); }
+}
+.theme-graduation .academic-hero {
+  width: min(64%, 210px);
+  border-radius: 0;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
+}
+.theme-graduation-architecture .architecture-portrait {
+  width: min(48%, 156px);
+}
+.theme-graduation-architecture form.rsvp .btn,
+.theme-graduation-architecture .btn {
+  background: #E8F1FA;
+  color: #0E2A4A;
+  border-color: #E8F1FA;
+  min-height: 46px;
+  letter-spacing: 0.08em;
+}
+.theme-wedding #story .card,
+.theme-quinceanera #court .card,
+.theme-first-birthday #year .card,
+.theme-baby-shower #registry .card,
+.theme-bridal-shower #registry .card {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--card) 90%, transparent), color-mix(in srgb, var(--card) 94%, transparent)),
+    url("/art/premium/vellum.webp");
+  background-size: cover, 140% auto;
+}
+.theme-quinceanera .card,
+.theme-bridal-shower .card {
+  outline-color: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+@media (max-width: 380px) {
+  .choice span { font-size: 12px; }
+  .theme-baptism #invite .baptism-frame { width: min(30%, 96px); }
+}
+@media (max-height: 760px) {
+  body.opened.nav-scroll #invite.page .card,
+  body.opened.nav-scroll #invite.page form.rsvp {
+    min-height: 0 !important;
+  }
+  body.opened.nav-scroll #invite.page {
+    padding-top: 10px;
+    padding-bottom: calc(118px + env(safe-area-inset-bottom));
+  }
+  .theme-baby-shower #invite .nursery-mark { width: min(62%, 188px); }
+  .theme-wedding .crest-mark { width: min(46%, 148px); }
+  .theme-quinceanera #invite .quince-crest,
+  .theme-quinceanera #invite .crest-mark { width: min(38%, 118px); }
+  .theme-bridal-shower #invite .crest-mark { width: min(36%, 112px); }
+  .theme-first-birthday #invite .balloon-mark,
+  .theme-first-birthday #invite .cake-painted { width: min(42%, 132px); }
+  .theme-graduation #invite .academic-hero { width: min(40%, 128px); }
+  .theme-graduation-architecture #invite .architecture-portrait { width: min(30%, 96px); }
+}
+@media (max-height: 700px) {
+  .theme-baptism #invite .baptism-frame { width: min(26%, 78px); }
+  .theme-baptism #invite .invite-name { font-size: 30px; }
+  .theme-baptism #invite .countdown-block { margin-bottom: 2px; }
+  .theme-baptism #invite .invite-quote { display: none; }
+  .theme-baptism #invite .card { padding: 10px 12px 12px; }
+  body.opened.nav-scroll #invite.page { padding-top: 8px; }
+  .theme-baby-shower #invite .nursery-mark { width: min(52%, 150px); }
+  .theme-quinceanera #invite .card { padding-top: 14px; padding-bottom: 12px; }
+  .theme-wedding #invite .card { padding-top: 18px; padding-bottom: 16px; }
+}
+
+/* Claude round 4: thank-you, errors, pages, mute, maps, and copy. */
+#rsvp .card:has(#thanks.show),
+body.opened.nav-scroll #rsvp.page .card:has(#thanks.show) {
+  justify-content: flex-start;
+  min-height: 0 !important;
+}
+#thanks.show,
+.thanks.show {
+  margin-top: 0;
+  scroll-margin-top: 64px;
+}
+body.opened.nav-scroll #rsvp.page:has(#thanks.show) {
+  padding-top: 52px;
+}
+.theme-baby-shower .err,
+.theme-baby-shower .form-err,
+.theme-baby-shower .field.error .err {
+  color: #4F6A4C;
+}
+.theme-baby-shower .field.error input,
+.theme-baby-shower .field.error textarea {
+  border-bottom-color: #5F735C;
+}
+.theme-graduation .academic-hero {
+  width: min(46%, 148px);
+  margin: 0 auto 4px;
+  border-radius: 0;
+}
+.theme-graduation #invite .invite-quote {
+  margin-top: 8px;
+}
+.theme-graduation #invite .invite-quote p {
+  font-size: 16px;
+  line-height: 1.3;
+}
+.theme-graduation #reflection .academic-hero {
+  width: min(42%, 132px);
+}
+.theme-graduation-architecture .architecture-portrait {
+  width: min(34%, 112px);
+}
+.theme-graduation-architecture #invite .invite-quote {
+  margin-top: 4px;
+}
+.theme-graduation-architecture #invite .invite-quote p {
+  font-size: 15px;
+  line-height: 1.25;
+}
+.theme-graduation-architecture #reflection .card {
+  padding-bottom: 28px;
+}
+.theme-quinceanera #invite .invite-quote cite {
+  display: block;
+}
+.theme-quinceanera #invite .quince-crest,
+.theme-quinceanera #invite .crest-mark {
+  width: min(40%, 128px);
+}
+.theme-graduation #reflection .card,
+.theme-graduation-architecture #reflection .card,
+.theme-baptism #blessing .card {
+  text-align: left;
+}
+.theme-baptism #blessing .verse {
+  margin: 10px 0 4px;
+  font-style: italic;
+}
+.theme-baptism #blessing .cite {
+  margin: 0 0 12px;
+}
+.theme-wedding .choice span,
+.theme-baptism .choice span,
+.theme-quinceanera .choice span {
+  font-size: 12px;
+  letter-spacing: 0;
+  padding: 8px 2px;
+  white-space: nowrap;
+}
+#rsvp .card {
+  scroll-margin-top: 56px;
+}
+body.opened.theme-quinceanera #rsvp .card {
+  scroll-margin-top: 92px;
+}
+html[lang="es"] .theme-quinceanera .page .btn-row .btn,
+html[lang="es"] .theme-quinceanera .page .btn-row .btn.ghost {
+  font-size: 9px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  padding: 10px 2px;
+}
+.music-btn,
+body.opened .music-btn,
+body.locked .music-btn {
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(20, 16, 12, 0.12);
+}
+.theme-wedding .music-btn {
+  background: #100E0B;
+  color: #D4AF37;
+  border: 1px solid #D4AF37;
+}
+.theme-graduation .music-btn {
+  background: #1C2432;
+  color: #D4AF37;
+  border: 1px solid #D4AF37;
+}
+.theme-graduation-architecture .music-btn {
+  background: #123556;
+  color: #E8F1FA;
+  border: 1px solid #9EC4E6;
+}
+.theme-baptism .music-btn {
+  background: #F7FAFC;
+  color: #24344C;
+  border: 1px solid #4E7AA4;
+}
+.theme-quinceanera .music-btn {
+  background: #3a0a22;
+  color: #f8e8d8;
+  border: 1px solid #e0c080;
+}
+.theme-bridal-shower .music-btn {
+  background: #FFF9F7;
+  color: #5A3C42;
+  border: 1px solid #C9899A;
+}
+.theme-baby-shower .music-btn {
+  background: #FBF8F2;
+  color: #314036;
+  border: 1px solid #7C8F78;
+}
+.theme-first-birthday .music-btn {
+  background: #FFF9F2;
+  color: #4A2C22;
+  border: 1px solid #C4922A;
+}
+.theme-first-birthday .milestone-list span {
+  text-wrap: pretty;
+}
+.theme-wedding #invite .crest-mark {
+  width: min(46%, 148px);
+  margin-bottom: 2px;
+}
+body.opened.theme-quinceanera #invite.page {
+  padding-top: 72px !important;
+}
+.theme-quinceanera #invite .card {
+  padding: 14px 16px 12px;
+}
+.theme-quinceanera #invite .quince-crest,
+.theme-quinceanera #invite .crest-mark {
+  width: min(30%, 96px);
+  margin-bottom: 2px;
+}
+.theme-quinceanera #invite .invite-name {
+  font-size: clamp(34px, 9.4vw, 46px);
+}
+.theme-quinceanera #invite .glance {
+  margin-top: 4px;
+}
+.theme-quinceanera #invite .countdown-block {
+  margin-bottom: 2px;
+}
+@media (max-width: 380px) {
+  .theme-wedding .choice span,
+  .theme-baptism .choice span,
+  .theme-quinceanera .choice span { font-size: 11px; }
 }
