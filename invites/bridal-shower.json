@@ -65,7 +65,7 @@
       "room": "Garden Room",
       "addr": "6106 S 32nd St, Phoenix, AZ 85042",
       "maps": "The Farm at South Mountain Phoenix AZ",
-      "timeNote": "Tea and brunch will be served under the pepper trees."
+      "timeNote": "Please arrive by 10:45 AM for tea."
     }
   ],
   "verse": "We would be honored to have you with us as we celebrate Nora.",
@@ -165,7 +165,8 @@
     "accent": "#B76E79",
     "page": "#FBF6F2"
   },
-  "brideNote": "Before the big day, we'd love to share one slow morning of tea, cake, and the people who love her.",
+  "introLine": "Margaret and Elise invite you to share this morning.",
+  "brideNote": "Before the big day, we would love to share one slow morning of tea, cake, and the people who love Nora.",
   "dress": "Garden dress",
   "dressNote": "Garden dress. Hats are welcome in the afternoon sun.",
   "registry": [

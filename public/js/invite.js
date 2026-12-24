@@ -14,7 +14,7 @@
 
   /* ---------- Envelope ---------- */
   function finishOpen() {
-    body.classList.remove("locked", "breaking", "peeling", "opening", "lifting", "revealing", "holding");
+    body.classList.remove("locked", "breaking", "peeling", "opening", "lifting", "revealing", "holding", "settling");
     body.classList.add("opened");
     if (!muted) startMusic();
     if (cover) cover.style.display = "none";
@@ -41,6 +41,7 @@
     }
     askTilt();
     body.classList.add("pressed", "peeling");
+    crackSeal();
     playSealSound();
     if (navigator.vibrate) navigator.vibrate(10);
     setTimeout(() => {
@@ -51,7 +52,11 @@
     setTimeout(() => body.classList.add("lifting"), 1880);
     setTimeout(() => body.classList.add("revealing"), 3180);
     setTimeout(() => body.classList.add("holding"), 3920);
-    setTimeout(finishOpen, 4200);
+    setTimeout(() => {
+      body.classList.add("settling");
+      if (window.__revealOpened) window.__revealOpened();
+    }, 4080);
+    setTimeout(finishOpen, 4480);
   }
 
   if (env) {
@@ -152,7 +157,7 @@
             { transform: `translate(${move.x}px, ${move.y + 18}px) rotate(${move.r}deg) rotateX(${move.rx}deg) rotateY(${move.ry}deg)`, opacity: 1, offset: 0.78 },
             { transform: `translate(${move.x * 1.05}px, ${move.y + 28}px) rotate(${move.r}deg) rotateX(${move.rx}deg) rotateY(${move.ry}deg)`, opacity: 1 },
           ],
-          { duration: 1100, delay: 40 + i * 16, easing: "cubic-bezier(.2, .62, .24, 1)", fill: "forwards" }
+          { duration: 640, delay: 30 + i * 12, easing: "cubic-bezier(.2, .62, .24, 1)", fill: "forwards" }
         );
       });
       img.style.opacity = "0";
@@ -379,6 +384,8 @@
             : "Thank you for letting us know, " + who + ". Your reply is confirmed.");
         $("thanksText").textContent = line;
         form.style.display = "none";
+        const head = form.parentElement && form.parentElement.querySelector(".rsvp-head");
+        if (head) head.style.display = "none";
         const thanks = $("thanks");
         thanks.classList.add("show");
         thanks.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -503,6 +510,17 @@
     }
     if (cfg.nav === "scroll") {
       const bar = document.querySelector(".story-progress i");
+      const setPage = (current) => {
+        if (!current) return;
+        markNav(current.id);
+        pages.forEach((page) => page.classList.toggle("is-current", page === current));
+        const counter = $("pageCount");
+        const index = pages.indexOf(current);
+        if (counter && index >= 0) counter.textContent = document.documentElement.lang === "es" ? `${index + 1} de ${pages.length}` : `${index + 1} of ${pages.length}`;
+        document.querySelectorAll(".page-dots i").forEach((dot, dotIndex) => {
+          dot.classList.toggle("on", dotIndex === index);
+        });
+      };
       const onScroll = () => {
         const max = document.documentElement.scrollHeight - window.innerHeight;
         const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
@@ -512,25 +530,36 @@
         const viewBottom = window.innerHeight - 108;
         pages.forEach((page) => {
           const rect = page.getBoundingClientRect();
-          const visible = Math.max(0, Math.min(rect.bottom, viewBottom) - Math.max(rect.top, 0));
+          const visible = Math.max(0, Math.min(rect.bottom, viewBottom) - Math.max(rect.top, 72));
           if (visible > best) {
             best = visible;
             current = page;
           }
         });
-        if (current) {
-          markNav(current.id);
-          pages.forEach((page) => page.classList.toggle("is-current", page === current));
-          const counter = $("pageCount");
-          const index = pages.indexOf(current);
-          if (counter && index >= 0) counter.textContent = document.documentElement.lang === "es" ? `${index + 1} de ${pages.length}` : `${index + 1} of ${pages.length}`;
-          document.querySelectorAll(".page-dots i").forEach((dot, dotIndex) => {
-            dot.classList.toggle("on", dotIndex === index);
-          });
-        }
+        setPage(current);
       };
       window.addEventListener("scroll", onScroll, { passive: true });
+      document.addEventListener("scroll", onScroll, { passive: true, capture: true });
+      window.addEventListener("resize", onScroll);
+      if ("IntersectionObserver" in window) {
+        const seen = new Map();
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => seen.set(entry.target, entry.intersectionRatio));
+          let current = pages[0];
+          let best = -1;
+          pages.forEach((page) => {
+            const ratio = seen.get(page) || 0;
+            if (ratio > best) {
+              best = ratio;
+              current = page;
+            }
+          });
+          if (best > 0) setPage(current);
+        }, { threshold: [0.15, 0.35, 0.55, 0.75] });
+        pages.forEach((page) => io.observe(page));
+      }
       onScroll();
+      window.setTimeout(onScroll, 400);
     }
   }
 
@@ -676,10 +705,11 @@
       Invite: "Invitación",
       Details: "Detalles",
       Court: "Corte",
-      RSVP: "RSVP",
+      RSVP: "Confirmar asistencia",
+      Confirmar: "Confirmar",
       "With joy we invite you to celebrate": "Con alegría los invitamos a celebrar",
       "Until we gather": "Cuenta regresiva",
-      "The particulars": "Los detalles",
+      "The particulars": "Los pormenores",
       "Tap a row to expand": "Toquen una fila para ver más",
       Date: "Fecha",
       Time: "Hora",
@@ -714,14 +744,16 @@
       "Dietary notes": "Alergias o restricciones alimentarias",
       "Song request": "Canción sugerida",
       Message: "Mensaje",
-      "Send RSVP": "Enviar RSVP",
+      "Send RSVP": "Enviar confirmación",
       "Apple Calendar": "Calendario Apple",
       "Google Calendar": "Calendario Google",
       "Google Maps": "Google Maps",
       "Apple Maps": "Apple Maps",
       "Add this event to your calendar.": "Agreguen este evento a su calendario.",
       "Please be seated before Mass begins.": "Por favor tomen asiento antes de que comience la Misa.",
-      "Your presence is the gift. If you wish to give, a card or envelope is welcome.": "Su presencia es nuestro mejor regalo. Si desean tener un detalle, pueden traer una tarjeta o un sobre.",
+      "Mass begins at 5:00 PM. Dinner and dancing follow.": "La Misa comienza a las 5:00 PM. Después siguen la cena y el baile.",
+      "Grand Ballroom": "Gran salón",
+      Nave: "Nave",
       "Guest 1": "Invitado 1",
       "Guest 2": "Invitado 2",
       "Guest 3": "Invitado 3",
@@ -732,13 +764,22 @@
       "Please choose one of the options.": "Por favor elijan una opción.",
       "Please choose a meal for each adult.": "Por favor elijan un platillo para cada adulto.",
       "Your full name": "Su nombre completo",
-      "Allergies or a dish to avoid": "Alergias o algún platillo que prefieran evitar",
+      "Allergies or a dish to avoid": "Alergias o restricciones",
       "A song for the dance floor": "Una canción para la pista de baile",
       "A kind word for the hosts": "Unas palabras para los anfitriones",
       Thank: "Gracias",
       "Thank you": "Gracias",
       "Your reply is saved for the hosts.": "Su respuesta quedó guardada para los anfitriones.",
-      "Demo only: replies are saved for the hosts for the rest of the day, then deleted.": "Solo demostración: las respuestas se guardan para los anfitriones el resto del día y luego se eliminan.",
+      "Sample invitation": "Invitación de muestra",
+      "You are invited to": "Los invitamos a",
+      "Isabella's": "Isabella",
+      "Cards welcome": "Una tarjeta es bienvenida",
+      "The Last Doll marks the transition from girlhood.": "La última muñeca marca el paso de la niñez a la juventud.",
+      "Notes or questions": "Notas o preguntas",
+      "Notes or questions for the hosts": "Notas o preguntas para los anfitriones",
+      "Your blessing": "Su bendición",
+      "A question about the registry": "Una pregunta sobre la lista de regalos",
+      "Allergies or dietary needs": "Alergias o necesidades alimentarias",
       "With her": "A su lado",
       "Questions?": "¿Preguntas?",
       "Contact Marisol and Andrés": "Contacten a Marisol y Andrés",
@@ -748,9 +789,10 @@
       Secs: "Seg",
       "Scroll for details": "Deslicen para ver los detalles",
       "Tap the seal": "Toquen el sello",
-      "For our guest": "Para nuestros invitados",
+      "For our guest": "Para usted",
       "Formal attire": "Vestimenta formal",
-      "Lluvia de sobres": "Lluvia de sobres",
+      "Formal attire.": "Vestimenta formal.",
+      "Your presence is the gift. If you wish to give, a card or envelope is welcome.": "Su presencia es nuestro mejor regalo. Si desean tener un detalle, pueden traer una tarjeta o un sobre. Esta costumbre se llama lluvia de sobres.",
       Quinceañera: "Quinceañera",
       "Please reply by Saturday, August 28, 2027.": "Favor de confirmar antes del sábado 28 de agosto de 2027.",
       "She is clothed with strength and dignity; she can laugh at the days to come.": "Está vestida de fuerza y dignidad, y se ríe sin temor del futuro.",
@@ -772,7 +814,8 @@
         if (!originals.has(node)) originals.set(node, node.nodeValue);
         const source = originals.get(node).trim();
         const quoted = source.match(/^“(.+)”$/);
-        const translated = spanish[source] || (quoted && spanish[quoted[1]] ? `“${spanish[quoted[1]]}”` : "");
+        const tabRsvp = source === "RSVP" && node.parentElement && node.parentElement.closest("[data-tab]");
+        const translated = tabRsvp ? "Confirmar" : (spanish[source] || (quoted && spanish[quoted[1]] ? `“${spanish[quoted[1]]}”` : ""));
         if (translated) {
           node.nodeValue = on ? originals.get(node).replace(source, translated) : originals.get(node);
           return;
@@ -792,6 +835,19 @@
         const source = el.dataset.ph;
         el.setAttribute("placeholder", on && spanish[source] ? spanish[source] : source);
       });
+      const coverLead = document.querySelector("#cover .lead");
+      const coverName = document.querySelector("#cover .cover-title .nm");
+      const coverKind = document.querySelector("#cover .cover-title .bp");
+      if (coverLead && coverName && coverKind) {
+        if (!coverLead.dataset.en) {
+          coverLead.dataset.en = coverLead.textContent;
+          coverName.dataset.en = coverName.textContent;
+          coverKind.dataset.en = coverKind.textContent;
+        }
+        coverLead.textContent = on ? "Los invitamos a celebrar" : coverLead.dataset.en;
+        coverName.textContent = on ? "Isabella" : coverName.dataset.en;
+        coverKind.textContent = on ? "Quinceañera" : coverKind.dataset.en;
+      }
       langToggle.textContent = on ? "English" : "Español";
       langToggle.setAttribute("aria-pressed", on ? "true" : "false");
       document.documentElement.lang = on ? "es" : "en";
