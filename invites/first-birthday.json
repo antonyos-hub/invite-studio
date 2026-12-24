@@ -78,7 +78,7 @@
   "dress": "Play clothes",
   "dressNote": "Hats and sunscreen are welcome. The party is outdoors in the morning.",
   "rsvpBy": "Saturday, May 29, 2027",
-  "thanks": "We are glad you celebrated his first year.",
+  "thanks": "We look forward to celebrating with you.",
   "sign": "Anne & James",
   "defaultColor": "terracotta",
   "colorways": {
@@ -173,7 +173,7 @@
     "page": "#FFF6EC"
   },
   "photoSrc": "/art/premium/birthday-portrait.webp",
-  "photoAlt": "A painted portrait of Milo",
+  "photoAlt": "An illustrated portrait of Milo",
   "milestones": [
     {
       "title": "First word",

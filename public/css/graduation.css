@@ -64,3 +64,21 @@
 .theme-graduation .field select,
 .theme-graduation .field textarea,
 .theme-graduation .choice span { color: var(--ink); }
+.theme-graduation .choice input:checked + span {
+  background: #D4AF37;
+  color: #14110C;
+  border-color: #E8C766;
+  font-weight: 700;
+}
+.theme-graduation .countdown .cd-lbl,
+.theme-graduation .countdown-block .caps {
+  color: #F8F1E4;
+  opacity: 1;
+}
+.theme-graduation #invite .invite-quote {
+  margin-bottom: 18px;
+  padding-bottom: 22px;
+}
+.theme-graduation .academic-hero {
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.38)) contrast(1.08) brightness(1.06);
+}

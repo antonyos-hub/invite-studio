@@ -24,7 +24,7 @@
   outline-offset: 5px;
   background-color: var(--card);
   background-image:
-    linear-gradient(color-mix(in srgb, var(--card) 82%, transparent), color-mix(in srgb, var(--card) 88%, transparent)),
+    linear-gradient(color-mix(in srgb, var(--card) 93%, transparent), color-mix(in srgb, var(--card) 96%, transparent)),
     url("/stationery/flagship-card.webp");
   background-size: cover;
   padding: 44px 20px 38px;

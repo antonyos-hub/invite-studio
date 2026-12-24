@@ -309,27 +309,33 @@
         }
         const who = name.split(" ")[0];
         const spanishOn = document.documentElement.lang === "es";
-        const line = attend.value === "yes"
+        let line = attend.value === "yes"
           ? (spanishOn
-            ? "Gracias, " + who + ". Su confirmación para " + guestCount + (guestCount === 1 ? " persona" : " personas") + " quedó registrada."
+            ? who + ", su confirmación para " + guestCount + (guestCount === 1 ? " persona" : " personas") + " quedó registrada."
             : who + ", your reply for " + guestCount + " guest" + (guestCount === 1 ? "" : "s") + " is confirmed.")
           : (spanishOn
             ? who + ", su respuesta quedó registrada."
             : who + ", your reply is confirmed.");
+        if (party) {
+          line += party.value === "yes"
+            ? (spanishOn ? " Se quedarán para la fiesta." : " You will stay for the party.")
+            : (spanishOn ? " Solo la ceremonia." : " Ceremony only.");
+        }
         $("thanksText").textContent = line;
         form.style.display = "none";
         const head = form.parentElement && form.parentElement.querySelector(".rsvp-head");
         if (head) head.style.display = "none";
         const thanks = $("thanks");
         thanks.classList.add("show");
-        const rsvpCard = document.querySelector("#rsvp .card") || thanks;
+        document.body.classList.add("rsvp-confirmed");
+        document.querySelectorAll(".page").forEach((page) => {
+          if (page.id !== "rsvp") page.hidden = true;
+        });
         const placeThanks = () => {
-          const gap = document.body.classList.contains("theme-quinceanera") ? 88 : 12;
-          const top = window.scrollY + rsvpCard.getBoundingClientRect().top - gap;
-          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          window.scrollTo({ top: 0, behavior: "auto" });
         };
         placeThanks();
-        window.setTimeout(placeThanks, 280);
+        window.setTimeout(placeThanks, 80);
       } catch {
         if (formErr) formErr.textContent = document.documentElement.lang === "es" ? "Por favor intenten de nuevo." : "Please try again.";
       } finally {
@@ -691,7 +697,7 @@
       "Guest 2": "Invitado 2",
       "Guest 3": "Invitado 3",
       "Guest 4": "Invitado 4",
-      "We are glad you celebrated with Isabella and danced the night away with her.": "Nos alegra que hayan celebrado con Isabella y bailado con ella hasta el final de la noche.",
+      "We look forward to celebrating with you.": "Nos emociona celebrar contigo.",
       "A short ride follows Mass. Dinner and dancing begin at 7:00 PM.": "Después de la Misa hay un breve trayecto. La cena y el baile comienzan a las 7:00 PM.",
       "Please share your name.": "Por favor escriban su nombre.",
       "Please choose one of the options.": "Por favor elijan una opción.",

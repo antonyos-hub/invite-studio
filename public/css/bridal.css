@@ -46,3 +46,8 @@
   border: 0;
   box-shadow: none;
 }
+#invite .parent-note,
+#invite .closing-line,
+.detail-close {
+  line-height: 1.55;
+}
