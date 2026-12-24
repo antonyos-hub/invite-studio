@@ -11,6 +11,10 @@
   let audio = null;
 
   function $(id) { return document.getElementById(id); }
+  function fieldText(form, name) {
+    const el = form.querySelector("[name=\"" + name + "\"]");
+    return el && typeof el.value === "string" ? el.value.trim() : "";
+  }
 
   /* ---------- Envelope ---------- */
   function finishOpen() {
@@ -55,8 +59,8 @@
     setTimeout(() => {
       body.classList.add("settling");
       if (window.__revealOpened) window.__revealOpened();
-    }, 4080);
-    setTimeout(finishOpen, 4480);
+    }, 4000);
+    setTimeout(finishOpen, 4180);
   }
 
   if (env) {
@@ -244,12 +248,12 @@
       const adults = Number(($("adultCount") && $("adultCount").value) || 1);
       const children = Number(($("childCount") && $("childCount").value) || 0);
       const guestCount = adults + children;
-      const note = $("note").value.trim();
+      const note = fieldText(form, "note");
       const attend = form.querySelector("input[name=attend]:checked");
       const mealEls = [...form.querySelectorAll("[data-meal]")];
       const meal = mealEls.map((el) => el.value).filter(Boolean).join(", ");
-      const dietary = $("dietary") ? $("dietary").value.trim() : "";
-      const giftNote = $("giftNote") ? $("giftNote").value.trim() : "";
+      const dietary = fieldText(form, "dietary");
+      const giftNote = fieldText(form, "giftNote");
       const party = form.querySelector("input[name=party]:checked");
       const little = form.querySelector("input[name=little]:checked");
       const fName = $("f-name");
@@ -272,9 +276,9 @@
       if (party) extras.push(party.value === "yes" ? "Staying for the party." : "Ceremony only.");
       if (little) extras.push(little.value === "yes" ? "Bringing a little one." : "Not bringing a little one.");
       if (giftNote) extras.push("Gift note: " + giftNote + ".");
-      const blessing = $("blessing") ? $("blessing").value.trim() : "";
-      const song = $("songRequest") ? $("songRequest").value.trim() : "";
-      const recipe = $("recipeNote") ? $("recipeNote").value.trim() : "";
+      const blessing = fieldText(form, "blessing");
+      const song = fieldText(form, "songRequest");
+      const recipe = fieldText(form, "recipeNote");
       if (blessing) extras.push("Blessing: " + blessing + ".");
       if (song) extras.push("Song request: " + song + ".");
       if (recipe) extras.push("Recipe: " + recipe + ".");
@@ -313,7 +317,8 @@
         if (head) head.style.display = "none";
         const thanks = $("thanks");
         thanks.classList.add("show");
-        thanks.scrollIntoView({ behavior: "smooth", block: "center" });
+        const rsvpCard = document.querySelector("#rsvp .card") || thanks;
+        rsvpCard.scrollIntoView({ behavior: "smooth", block: "start" });
       } catch {
         if (formErr) formErr.textContent = document.documentElement.lang === "es" ? "Por favor intenten de nuevo." : "Please try again.";
       } finally {
@@ -644,7 +649,7 @@
       Accept: "Aceptar",
       Decline: "Declinar",
       "Joyfully accept": "Aceptamos con alegría",
-      "Regretfully decline": "No podremos asistir",
+      "Regretfully decline": "No asistiremos",
       Adults: "Adultos",
       Children: "Niños",
       "Meal selection": "Selección de platillo",
@@ -657,8 +662,8 @@
       "Send RSVP": "Enviar confirmación",
       "Apple Calendar": "Calendario Apple",
       "Google Calendar": "Calendario Google",
-      "Google Maps": "Google Maps",
-      "Apple Maps": "Apple Maps",
+      "Google Maps": "Abrir en Google Maps",
+      "Apple Maps": "Abrir en Apple Maps",
       "Add this event to your calendar.": "Agreguen este evento a su calendario.",
       "Please be seated before Mass begins.": "Por favor tomen asiento antes de que comience la Misa.",
       "Mass begins at 5:00 PM. Dinner and dancing follow.": "La Misa comienza a las 5:00 PM. Después siguen la cena y el baile.",
