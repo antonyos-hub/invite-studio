@@ -5859,3 +5859,31 @@ body.opened.theme-quinceanera::before {
     transition: none !important;
   }
 }
+
+/* Wedding and quince: keep the lifting flap painted through the turn, then let the card rise. */
+body.theme-wedding.flagship .flap,
+body.theme-wedding.flagship .flap-a,
+body.theme-wedding.flagship .flap-bend,
+body.theme-wedding.flagship svg.flap-face,
+body.theme-wedding.flagship svg.flap-under,
+body.theme-quinceanera.flagship .flap,
+body.theme-quinceanera.flagship .flap-a,
+body.theme-quinceanera.flagship .flap-bend,
+body.theme-quinceanera.flagship svg.flap-face,
+body.theme-quinceanera.flagship svg.flap-under {
+  backface-visibility: visible !important;
+  -webkit-backface-visibility: visible !important;
+  transform-style: preserve-3d;
+}
+body.theme-wedding.flagship.opening .flap,
+body.theme-wedding.flagship.lifting .flap,
+body.theme-quinceanera.flagship.opening .flap,
+body.theme-quinceanera.flagship.lifting .flap {
+  transform-style: preserve-3d;
+}
+body.theme-wedding.flagship.opening svg.flap-face,
+body.theme-wedding.flagship.opening svg.flap-under,
+body.theme-wedding.flagship.lifting svg.flap-face,
+body.theme-wedding.flagship.lifting svg.flap-under {
+  filter: none !important;
+}
