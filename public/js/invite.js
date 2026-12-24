@@ -350,12 +350,18 @@
           : (spanishOn ? " Solo la ceremonia." : " Ceremony only.");
       }
       $("thanksText").textContent = line;
+      const thanks = $("thanks");
+      thanks.hidden = false;
+      thanks.classList.add("show");
       form.style.display = "none";
       const head = form.parentElement && form.parentElement.querySelector(".rsvp-head");
       if (head) head.style.display = "none";
-      const thanks = $("thanks");
-      thanks.classList.add("show");
       document.body.classList.add("rsvp-confirmed");
+      const counter = $("pageCount");
+      const rsvpIndex = (cfg.pages || []).indexOf("rsvp");
+      if (counter && rsvpIndex >= 0) {
+        counter.textContent = document.documentElement.lang === "es" ? `${rsvpIndex + 1} de ${cfg.pages.length}` : `${rsvpIndex + 1} of ${cfg.pages.length}`;
+      }
       document.querySelectorAll(".page").forEach((page) => {
         if (page.id !== "rsvp") page.hidden = true;
       });
@@ -407,6 +413,7 @@
       const head = form.parentElement && form.parentElement.querySelector(".rsvp-head");
       if (head) head.style.display = "";
       $("thanks").classList.remove("show");
+      $("thanks").hidden = true;
       document.body.classList.remove("rsvp-confirmed");
       document.querySelectorAll(".page").forEach((page) => {
         page.hidden = false;
@@ -498,6 +505,8 @@
   const pageIds = cfg.pages || [];
   const pages = pageIds.map((id) => $(id)).filter(Boolean);
   let pageIndex = 0;
+  let pinnedPage = null;
+  let pinUntil = 0;
 
   function markNav(id) {
     document.querySelectorAll("[data-tab]").forEach((el) => {
@@ -508,6 +517,8 @@
   function showJourneyPage(index) {
     if (!pages.length) return;
     pageIndex = Math.max(0, Math.min(pages.length - 1, index));
+    pinnedPage = pages[pageIndex];
+    pinUntil = Date.now() + 1000;
     const id = pages[pageIndex].id;
     const mode = cfg.nav || "tabs";
     if (mode === "swipe") {
@@ -591,20 +602,43 @@
         const max = document.documentElement.scrollHeight - window.innerHeight;
         const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
         if (bar) bar.style.width = pct + "%";
-        const marker = Math.min(window.innerHeight * 0.42, 320);
-        let current = pages[0];
-        let best = -1;
+        const focused = document.activeElement && document.activeElement.closest && document.activeElement.closest(".page");
+        if (focused && pages.includes(focused)) {
+          setPage(focused);
+          return;
+        }
+        if (pinnedPage && Date.now() < pinUntil) {
+          setPage(pinnedPage);
+          return;
+        }
+        pinnedPage = null;
+        if (document.body.classList.contains("rsvp-confirmed")) {
+          const rsvp = pages.find((page) => page.id === "rsvp");
+          if (rsvp) setPage(rsvp);
+          return;
+        }
+        const marker = Math.min(Math.max(window.innerHeight * 0.28, 96), 220);
+        let current = null;
         pages.forEach((page) => {
+          if (page.hidden) return;
           const rect = page.getBoundingClientRect();
-          const visible = Math.min(rect.bottom, window.innerHeight - 72) - Math.max(rect.top, 0);
-          if (visible > best) {
-            best = visible;
-            current = page;
-          } else if (rect.top <= marker && rect.bottom > 72 && visible >= best - 8) {
-            current = page;
-          }
+          if (rect.height < 8) return;
+          if (rect.top <= marker && rect.bottom > marker) current = page;
         });
-        setPage(current);
+        if (!current) {
+          let best = -1;
+          pages.forEach((page) => {
+            if (page.hidden) return;
+            const rect = page.getBoundingClientRect();
+            if (rect.height < 8) return;
+            const visible = Math.min(rect.bottom, window.innerHeight - 72) - Math.max(rect.top, 0);
+            if (visible > best) {
+              best = visible;
+              current = page;
+            }
+          });
+        }
+        if (current) setPage(current);
       };
       window.addEventListener("scroll", onScroll, { passive: true });
       document.addEventListener("scroll", onScroll, { passive: true, capture: true });
@@ -758,7 +792,7 @@
   const langToggle = $("langToggle");
   if (langToggle) {
     const spanish = {
-      Invite: "Invitación",
+      Invite: "INVITACIÓN",
       Details: "Detalles",
       Court: "Corte",
       RSVP: "Confirmar asistencia",
@@ -816,7 +850,8 @@
       "Guest 2": "Invitado 2",
       "Guest 3": "Invitado 3",
       "Guest 4": "Invitado 4",
-      "We look forward to celebrating with you.": "Nos emociona celebrar contigo.",
+      "We look forward to celebrating with you.": "Esperamos celebrar contigo.",
+      "We look forward to celebrating with you": "Esperamos celebrar contigo",
       "A short ride follows Mass. Dinner and dancing begin at 7:00 PM.": "Después de la Misa hay un breve trayecto. La cena y el baile comienzan a las 7:00 PM.",
       "Please share your name.": "Por favor escriban su nombre.",
       "Please choose one of the options.": "Por favor elijan una opción.",
@@ -855,7 +890,9 @@
       "Formal attire.": "Vestimenta formal.",
       "Your presence is the gift. If you wish to give, a card or envelope is welcome.": "Su presencia es nuestro mejor regalo. Si desean tener un detalle, pueden traer una tarjeta o un sobre. Esta costumbre se llama lluvia de sobres.",
       Quinceañera: "Quinceañera",
-      "Please reply by Saturday, August 28, 2027.": "Favor de confirmar antes del sábado 28 de agosto de 2027.",
+      "Please reply by Saturday, August 28, 2027.": "Favor de confirmar a más tardar el sábado 28 de agosto de 2027.",
+      "RSVP by Saturday, August 28, 2027.": "Confirmen su asistencia a más tardar el sábado 28 de agosto de 2027.",
+      "The favor of a reply is requested by Saturday, August 28, 2027.": "Favor de confirmar a más tardar el sábado 28 de agosto de 2027.",
       "She is clothed with strength and dignity; she can laugh at the days to come.": "Está vestida de fuerza y dignidad, y se ríe sin temor del futuro.",
       "Proverbs 31:25": "Proverbios 31:25",
     };
@@ -873,12 +910,13 @@
         const text = node.nodeValue.trim();
         if (!text) return;
         if (!originals.has(node)) originals.set(node, node.nodeValue);
-        const source = originals.get(node).trim();
+        const source = originals.get(node).trim().replace(/\u00a0/g, " ");
         const quoted = source.match(/^“(.+)”$/);
         const tabRsvp = source === "RSVP" && node.parentElement && node.parentElement.closest("[data-tab]");
         const translated = tabRsvp ? "Confirmar" : (spanish[source] || (quoted && spanish[quoted[1]] ? `“${spanish[quoted[1]]}”` : ""));
         if (translated) {
-          node.nodeValue = on ? originals.get(node).replace(source, translated) : originals.get(node);
+          const raw = originals.get(node);
+          node.nodeValue = on ? raw.replace(raw.trim(), translated) : raw;
           return;
         }
         if (!on) {
@@ -886,9 +924,9 @@
           return;
         }
         let next = originals.get(node);
-        if (source.startsWith("RSVP by ")) next = next.replace("RSVP by ", "Confirmen su asistencia antes del ");
-        else if (source.startsWith("The favor of a reply is requested by ")) next = next.replace("The favor of a reply is requested by ", "Favor de confirmar antes del ");
-        else if (source.startsWith("Please reply by ")) next = next.replace("Please reply by ", "Favor de confirmar antes del ");
+        if (source.startsWith("RSVP by ")) next = next.replace("RSVP by ", "Confirmen su asistencia a más tardar el ");
+        else if (source.startsWith("The favor of a reply is requested by ")) next = next.replace("The favor of a reply is requested by ", "Favor de confirmar a más tardar el ");
+        else if (source.startsWith("Please reply by ")) next = next.replace("Please reply by ", "Favor de confirmar a más tardar el ");
         node.nodeValue = spanishDate(next);
       });
       document.querySelectorAll("[placeholder]").forEach((el) => {
@@ -909,6 +947,8 @@
         coverName.textContent = on ? "Isabella" : coverName.dataset.en;
         coverKind.textContent = on ? "Quinceañera" : coverKind.dataset.en;
       }
+      const inviteTab = document.querySelector('.tabs a[data-tab="invite"]');
+      if (inviteTab && on) inviteTab.textContent = "INVITACIÓN";
       langToggle.textContent = on ? "English" : "Español";
       langToggle.setAttribute("aria-pressed", on ? "true" : "false");
       document.documentElement.lang = on ? "es" : "en";
@@ -921,6 +961,23 @@
     window.__inviteLang = apply;
     langToggle.addEventListener("click", () => {
       apply(langToggle.getAttribute("aria-pressed") !== "true");
+      const thanks = $("thanks");
+      if (thanks && thanks.classList.contains("show") && $("thanksText")) {
+        const local = cfg.demo ? sessionStorage.getItem("sealed-rsvp:" + cfg.slug) : "";
+        if (local) {
+          const saved = JSON.parse(local);
+          const who = String(saved.name || "").split(" ")[0];
+          const spanishOn = document.documentElement.lang === "es";
+          const guestCount = Number(saved.guestCount) || 0;
+          $("thanksText").textContent = saved.attending
+            ? (spanishOn
+              ? who + ", su confirmación para " + guestCount + (guestCount === 1 ? " persona" : " personas") + " quedó registrada."
+              : who + ", your reply for " + guestCount + " guest" + (guestCount === 1 ? "" : "s") + " is confirmed.")
+            : (spanishOn
+              ? who + ", su respuesta quedó registrada."
+              : who + ", your reply is confirmed.");
+        }
+      }
     });
   }
 })();

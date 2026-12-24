@@ -1251,7 +1251,7 @@ form.rsvp {
   padding: 10px 2px;
   outline: none;
 }
-.field textarea { min-height: 84px; resize: vertical; }
+.field textarea { min-height: 84px; resize: none; }
 .field input:focus, .field select:focus, .field textarea:focus { border-bottom-color: var(--accent); }
 .field.error input, .field.error textarea { border-bottom-color: #8d4038; }
 .err { display: none; font-size: 14px; font-style: italic; color: #8d4038; margin-top: 6px; }
@@ -5457,6 +5457,159 @@ body.opened.nav-scroll.theme-graduation-architecture #rsvp.page {
 #updateReply {
   margin-top: 10px;
 }
+
+/* Round 8: selected replies, tap targets, thank-you, mute, and copy fit. */
+button,
+a,
+summary,
+label,
+.tabs a,
+.choice,
+.lang-toggle,
+.music-btn,
+.btn {
+  -webkit-tap-highlight-color: transparent;
+}
+textarea,
+.field textarea {
+  resize: none;
+}
+.thanks:not(.show),
+#thanks:not(.show),
+#thanks[hidden] {
+  display: none !important;
+}
+.when-where {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  line-height: 1.25;
+}
+.when-where span { display: block; }
+.choice input:checked + span,
+.theme-wedding .choice input:checked + span,
+.theme-graduation-architecture .choice input:checked + span,
+.theme-baptism .choice input:checked + span,
+.theme-quinceanera .choice input:checked + span,
+.theme-bridal-shower .choice input:checked + span,
+.theme-baby-shower .choice input:checked + span,
+.theme-first-birthday .choice input:checked + span {
+  font-weight: 700;
+}
+.theme-wedding .choice input:checked + span {
+  background: #D4AF37 !important;
+  color: #14110C !important;
+  border-color: #E8C766 !important;
+}
+.theme-graduation .choice input:checked + span {
+  background: #D4AF37 !important;
+  color: #14110C !important;
+  border-color: #E8C766 !important;
+}
+.theme-graduation-architecture .choice input:checked + span {
+  background: #C5D8EA !important;
+  color: #0E2A4A !important;
+  border-color: #E8F1FA !important;
+}
+.theme-baptism .choice input:checked + span {
+  background: #4E7AA4 !important;
+  color: #F8FBFD !important;
+  border-color: #3E678C !important;
+}
+.theme-quinceanera .choice input:checked + span {
+  background: #E0C080 !important;
+  color: #3A0A22 !important;
+  border-color: #F0D7A2 !important;
+}
+.theme-bridal-shower .choice input:checked + span {
+  background: #8E4E5C !important;
+  color: #FFF9F7 !important;
+  border-color: #8E4E5C !important;
+}
+.theme-baby-shower .choice input:checked + span {
+  background: #314036 !important;
+  color: #F6F2E9 !important;
+  border-color: #314036 !important;
+}
+.theme-first-birthday .choice input:checked + span {
+  background: #C4653A !important;
+  color: #FFF6EC !important;
+  border-color: #A8522E !important;
+}
+#thanks .btn-row:has(#updateReply) {
+  grid-template-columns: 1fr;
+}
+#thanks #updateReply,
+#updateReply {
+  width: 100%;
+  grid-column: 1 / -1;
+}
+body.rsvp-confirmed .tabs,
+body.rsvp-confirmed .page-count,
+body.rsvp-confirmed .lang-toggle,
+body.rsvp-confirmed .music-btn {
+  z-index: 60;
+}
+body.rsvp-confirmed #rsvp.page {
+  z-index: 46;
+  padding-bottom: calc(128px + env(safe-area-inset-bottom)) !important;
+}
+body.opened.theme-quinceanera.rsvp-confirmed .lang-toggle {
+  display: inline-flex !important;
+  z-index: 62;
+}
+.music-btn,
+body.opened .music-btn,
+body.locked .music-btn,
+body.opened.nav-rail .music-btn,
+body.opened:not(.journey) .music-btn,
+body.opened.nav-menu .music-btn,
+body.opened.theme-quinceanera .music-btn {
+  top: calc(10px + env(safe-area-inset-top));
+  right: calc(10px + env(safe-area-inset-right));
+  left: auto;
+  bottom: auto;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+}
+.music-btn svg { width: 14px; height: 14px; }
+body.opened.nav-scroll .page {
+  padding-top: calc(62px + env(safe-area-inset-top));
+}
+body.opened .detail-summary {
+  padding-right: 28px;
+}
+html[lang="es"] .theme-quinceanera .tabs a[data-tab="invite"] {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 9px;
+  line-height: 1.35;
+  overflow: visible;
+  padding-top: 8px;
+}
+.theme-baptism .detail-summary,
+.theme-first-birthday .detail-summary {
+  align-items: start;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  min-height: 48px;
+}
+.theme-baptism .detail-value,
+.theme-first-birthday .detail-value {
+  padding-top: 1px;
+}
+.theme-baptism #rsvp .card,
+.theme-first-birthday #rsvp .card {
+  padding: 18px 16px 16px;
+}
+.theme-baptism .detail-row,
+.theme-first-birthday .detail-row {
+  padding: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .envelope,
   .flap,

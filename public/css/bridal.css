@@ -51,3 +51,20 @@
 .detail-close {
   line-height: 1.55;
 }
+.theme-bridal-shower .caps,
+.theme-bridal-shower .detail-num,
+.theme-bridal-shower .detail-label,
+.theme-bridal-shower .btn,
+.theme-bridal-shower .cd-num,
+.theme-bridal-shower .cd-lbl,
+.theme-bridal-shower .tabs a,
+.theme-bridal-shower .page-count,
+.theme-bridal-shower .field label,
+.theme-bridal-shower .field .lbl,
+.theme-bridal-shower .glance-rsvp,
+.theme-bridal-shower .detail-close,
+.theme-bridal-shower .countdown-block .caps {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
