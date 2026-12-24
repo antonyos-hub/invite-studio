@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-mode="dual">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Layla &amp; Tariq · ليلى وطارق — Wedding Invitation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d2e24'/%3E%3Crect x='9' y='9' width='14' height='14' fill='none' stroke='%23e4c67c' stroke-width='1.5'/%3E%3Crect x='9' y='9' width='14' height='14' transform='rotate(45 16 16)' fill='none' stroke='%23e4c67c' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/prototypes/arabic-wedding/assets/fonts/fonts.css" />
+  <style>
+    :root {
+      --emerald-deep: #071b15;
+      --emerald: #0d2e24;
+      --emerald-mid: #143f32;
+      --emerald-soft: #1d5242;
+      --ivory: #faf5eb;
+      --parchment: #f2ead9;
+      --card-bg: #fdfaf3;
+      --gold-dark: #946f2b;
+      --gold: #c49a45;
+      --gold-light: #e4c67c;
+      --gold-pale: #f2dfb0;
+      --ink: #1e1b17;
+      --ink-muted: #575046;
+      --sage: #5c7065;
+      --border-gold: rgba(196, 154, 69, 0.38);
+      --border-gold-strong: rgba(196, 154, 69, 0.68);
+      --shadow-card: 0 22px 60px rgba(7, 27, 21, 0.14), 0 4px 14px rgba(7, 27, 21, 0.06);
+      --font-latin-display: 'Cormorant Garamond', Georgia, serif;
+      --font-latin-caps: 'Cinzel', Georgia, serif;
+      --font-ar-callig: 'Aref Ruqaa', 'Amiri', serif;
+      --font-ar-serif: 'Amiri', 'Noto Naskh Arabic', serif;
+      --font-ar-body: 'Noto Naskh Arabic', 'Amiri', serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--emerald-deep);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-latin-display);
+      background: var(--ivory);
+      overflow-x: hidden;
+    }
+
+    body.stage-locked {
+      overflow: hidden;
+      height: 100dvh;
+      background: var(--emerald-deep);
+    }
+
+    /* Subtle cotton-rag paper texture overlay */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Language visibility rules */
+    html[data-mode="en"] .lang-ar { display: none !important; }
+    html[data-mode="ar"] .lang-en { display: none !important; }
+    html[data-mode="ar"] body { font-family: var(--font-ar-body); }
+    html[data-mode="ar"] { --en-btn-disp: none; --ar-btn-disp: inline; }
+    html[data-mode="dual"] .top-brand-ar { display: none; }
+
+    .ar-text {
+      font-family: var(--font-ar-body);
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    .ar-serif {
+      font-family: var(--font-ar-serif);
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+    .ar-callig {
+      font-family: var(--font-ar-callig);
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    /* =========================================================
+       STAGE 1: MASHRABIYA DOUBLE-ARCH LATTICE DOORS (CLOSED)
+       ========================================================= */
+    .door-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(28, 86, 68, 0.42) 0%, rgba(7, 27, 21, 0.96) 72%),
+        var(--emerald-deep);
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+
+    .door-stage.is-gone {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Pre-open subtle language toggle */
+    .stage-lang-bar {
+      position: absolute;
+      top: max(14px, env(safe-area-inset-top));
+      inset-inline-end: 16px;
+      z-index: 65;
+      display: flex;
+      gap: 4px;
+      background: rgba(7, 27, 21, 0.72);
+      border: 1px solid rgba(228, 198, 124, 0.35);
+      border-radius: 999px;
+      padding: 3px;
+      backdrop-filter: blur(8px);
+    }
+
+    .lang-pill {
+      border: 0;
+      background: transparent;
+      color: var(--gold-pale);
+      font-family: var(--font-latin-caps);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+      white-space: nowrap;
+    }
+    .lang-pill.ar-pill {
+      font-family: var(--font-ar-body);
+      letter-spacing: 0;
+      font-size: 12.5px;
+    }
+    .lang-pill.active {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 55%, var(--gold-dark) 100%);
+      color: var(--emerald-deep);
+      font-weight: 600;
+    }
+
+    /* Outer stationery frame */
+    .door-card-frame {
+      position: relative;
+      width: min(370px, 100%);
+      height: min(690px, calc(100dvh - 54px));
+      min-height: 540px;
+      border-radius: 18px;
+      padding: 12px;
+      background: linear-gradient(160deg, #133c30 0%, #0a241c 55%, #071913 100%);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.65),
+        0 0 0 1px rgba(228, 198, 124, 0.35),
+        inset 0 0 0 1px rgba(228, 198, 124, 0.14);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Engraved inner gold double border */
+    .door-card-inner {
+      position: relative;
+      flex: 1;
+      border-radius: 12px;
+      border: 1px solid rgba(228, 198, 124, 0.45);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--emerald);
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Warm illuminated parchment preview revealed behind doors */
+    .door-reveal-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 50% 42%, #fffcf5 0%, var(--ivory) 55%, #eadcc3 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 24px;
+      text-align: center;
+    }
+    .door-reveal-bg .reveal-bismillah {
+      font-family: var(--font-ar-serif);
+      font-size: 21px;
+      color: var(--gold-dark);
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+    .door-reveal-bg .reveal-names-ar {
+      font-family: var(--font-ar-callig);
+      font-size: 38px;
+      color: var(--emerald);
+      line-height: 1.4;
+      margin: 0;
+    }
+    .door-reveal-bg .reveal-names-en {
+      font-family: var(--font-latin-display);
+      font-style: italic;
+      font-size: 36px;
+      font-weight: 500;
+      color: var(--emerald);
+      margin: 4px 0 12px;
+    }
+    .door-reveal-bg .reveal-date {
+      font-family: var(--font-latin-caps);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+    }
+
+    /* Header & Footer overlays on top of the closed arch frame */
+    .door-top-banner {
+      position: relative;
+      z-index: 6;
+      padding: 18px 18px 10px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(8, 30, 23, 0.96) 0%, rgba(8, 30, 23, 0.78) 72%, transparent 100%);
+      pointer-events: none;
+      transition: opacity 0.55s ease, transform 0.6s ease;
+    }
+    .door-stage.is-opening .door-top-banner,
+    .door-stage.is-opening .door-bottom-banner {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    .door-top-ar {
+      font-family: var(--font-ar-serif);
+      font-size: 15px;
+      color: var(--gold-light);
+      letter-spacing: 0;
+      margin: 0 0 2px;
+      line-height: 1.5;
+    }
+    .door-top-en {
+      font-family: var(--font-latin-caps);
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      color: rgba(242, 223, 176, 0.85);
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    /* 3D Door Aperture */
+    .door-aperture {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      perspective: 1400px;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .door-leaf {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 1.35s cubic-bezier(0.36, 0.04, 0.24, 1), filter 1.35s ease;
+      background:
+        linear-gradient(180deg, #0f362b 0%, #0b2920 50%, #082018 100%);
+      overflow: hidden;
+    }
+
+    .door-leaf-left {
+      transform-origin: left center;
+      border-right: 1px solid rgba(228, 198, 124, 0.55);
+      box-shadow: inset -14px 0 28px rgba(0, 0, 0, 0.38);
+    }
+    .door-leaf-right {
+      transform-origin: right center;
+      border-left: 1px solid rgba(228, 198, 124, 0.35);
+      box-shadow: inset 14px 0 28px rgba(0, 0, 0, 0.38);
+    }
+
+    .door-stage.is-opening .door-leaf-left {
+      transform: rotateY(-112deg);
+      filter: brightness(0.72);
+    }
+    .door-stage.is-opening .door-leaf-right {
+      transform: rotateY(112deg);
+      filter: brightness(0.72);
+    }
+
+    .door-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Central Gilded Rub el Hizb Medallion Clasp */
+    .door-clasp-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .door-clasp {
+      position: relative;
+      width: 138px;
+      height: 138px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55));
+    }
+
+    .door-card-frame:hover .door-clasp {
+      transform: scale(1.04);
+    }
+
+    .door-stage.is-opening .door-clasp {
+      transform: rotate(45deg) scale(0.78);
+      opacity: 0;
+    }
+
+    .clasp-monogram {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .clasp-ar {
+      font-family: var(--font-ar-callig);
+      font-size: 24px;
+      color: var(--gold-pale);
+      display: block;
+      margin-bottom: 2px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+    .clasp-en {
+      font-family: var(--font-latin-caps);
+      font-size: 13px;
+      letter-spacing: 0.22em;
+      color: var(--gold-light);
+      display: block;
+      padding-left: 0.22em;
+    }
+
+    .door-bottom-banner {
+      position: relative;
+      z-index: 6;
+      margin-top: auto;
+      padding: 20px 18px 22px;
+      text-align: center;
+      background: linear-gradient(0deg, rgba(7, 25, 19, 0.96) 0%, rgba(7, 25, 19, 0.78) 70%, transparent 100%);
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .door-couple-preview {
+      font-family: var(--font-latin-display);
+      font-style: italic;
+      font-size: 25px;
+      color: var(--ivory);
+      margin: 0 0 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .tap-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(228, 198, 124, 0.52);
+      background: rgba(13, 46, 36, 0.82);
+      color: var(--gold-pale);
+      font-family: var(--font-latin-caps);
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: softPulse 2.8s ease-in-out infinite;
+    }
+    .tap-cue .ar-cue {
+      font-family: var(--font-ar-body);
+      font-size: 13px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .tap-cue-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold-light);
+    }
+
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(228, 198, 124, 0.22); }
+      50% { box-shadow: 0 0 0 9px rgba(228, 198, 124, 0); }
+    }
+
+    /* =========================================================
+       STAGE 2: OPENED STATIONERY SUITE
+       ========================================================= */
+    .suite-shell {
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(196, 154, 69, 0.11) 0%, transparent 48%),
+        linear-gradient(180deg, #f4ecdc 0%, var(--ivory) 25%, #f5eedf 100%);
+      opacity: 0;
+      transition: opacity 0.8s ease 0.2s;
+    }
+    .suite-shell.is-visible {
+      opacity: 1;
+    }
+
+    /* Sticky Top Navigation Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 245, 235, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 9px 12px;
+    }
+    .top-bar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--emerald);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .top-brand-mark {
+      font-family: var(--font-latin-caps);
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      font-weight: 600;
+    }
+    .top-brand-ar {
+      font-family: var(--font-ar-callig);
+      font-size: 17px;
+      color: var(--gold-dark);
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-lang-group {
+      display: flex;
+      gap: 2px;
+      background: rgba(13, 46, 36, 0.07);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .top-lang-group .lang-pill {
+      color: var(--emerald);
+      padding: 5px 8px;
+      font-size: 10px;
+    }
+    .top-lang-group .lang-pill.ar-pill {
+      font-size: 12px;
+    }
+    .top-lang-group .lang-pill.active {
+      background: var(--emerald);
+      color: var(--gold-pale);
+    }
+
+    .replay-btn {
+      border: 1px solid var(--border-gold);
+      background: var(--card-bg);
+      color: var(--emerald);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-family: var(--font-latin-caps);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .replay-btn:hover {
+      background: var(--parchment);
+      border-color: var(--gold);
+    }
+
+    /* Main Column */
+    .suite-main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Stationery Card Base */
+    .stationery-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 36px 24px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .stationery-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(196, 154, 69, 0.26);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+
+    /* Hero Formal Invitation Card */
+    .hero-card {
+      padding: 42px 24px 40px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(196, 154, 69, 0.1) 0%, transparent 58%),
+        var(--card-bg);
+    }
+
+    .arch-crown-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .bismillah-block {
+      margin: 0 auto 22px;
+      padding: 6px 12px;
+    }
+    .bismillah-ar {
+      font-family: var(--font-ar-serif);
+      font-size: clamp(22px, 5.8vw, 29px);
+      color: var(--emerald);
+      line-height: 1.85;
+      margin: 0;
+      font-weight: 400;
+    }
+    .bismillah-en {
+      font-family: var(--font-latin-display);
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--gold-dark);
+      margin: 2px 0 0;
+      letter-spacing: 0.03em;
+    }
+
+    .family-host {
+      max-width: 540px;
+      margin: 0 auto 22px;
+      color: var(--ink-muted);
+    }
+    .family-host-ar {
+      font-family: var(--font-ar-serif);
+      font-size: 17px;
+      line-height: 1.9;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .family-host-en {
+      font-family: var(--font-latin-display);
+      font-size: 17px;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .couple-lockup {
+      margin: 14px auto 22px;
+    }
+    .couple-ar {
+      font-family: var(--font-ar-callig);
+      font-size: clamp(44px, 11.5vw, 62px);
+      color: var(--emerald);
+      line-height: 1.38;
+      margin: 0;
+      font-weight: 700;
+    }
+    .couple-en {
+      font-family: var(--font-latin-display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(42px, 11vw, 60px);
+      color: var(--emerald);
+      line-height: 1.15;
+      margin: 4px 0 0;
+    }
+    .couple-en .amp {
+      color: var(--gold);
+      font-weight: 400;
+      padding: 0 4px;
+    }
+    .couple-surnames {
+      margin-top: 10px;
+      font-family: var(--font-latin-caps);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+    }
+    .couple-surnames-ar {
+      font-family: var(--font-ar-serif);
+      font-size: 15px;
+      color: var(--gold-dark);
+      margin-top: 4px;
+    }
+
+    /* Gold Star Divider */
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 22px auto;
+      max-width: 280px;
+    }
+    .gold-divider::before,
+    .gold-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* Quranic Verse Cartouche */
+    .verse-box {
+      max-width: 560px;
+      margin: 18px auto 26px;
+      padding: 20px 22px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, rgba(13, 46, 36, 0.035) 0%, rgba(196, 154, 69, 0.06) 100%);
+      border: 1px solid rgba(196, 154, 69, 0.32);
+    }
+    .verse-ar {
+      font-family: var(--font-ar-serif);
+      font-size: clamp(18px, 4.5vw, 22px);
+      line-height: 2.05;
+      color: var(--emerald);
+      margin: 0 0 10px;
+    }
+    .verse-en {
+      font-family: var(--font-latin-display);
+      font-style: italic;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+    .verse-ref {
+      font-family: var(--font-latin-caps);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--gold-dark);
+      margin: 0;
+    }
+    .verse-ref-ar {
+      font-family: var(--font-ar-serif);
+      font-size: 13px;
+      color: var(--gold-dark);
+      margin: 2px 0 0;
+    }
+
+    /* Date & City Pill */
+    .hero-date-banner {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 14px 28px;
+      border-top: 1px solid var(--border-gold-strong);
+      border-bottom: 1px solid var(--border-gold-strong);
+    }
+    .hero-date-en {
+      font-family: var(--font-latin-caps);
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      color: var(--emerald);
+      font-weight: 600;
+    }
+    .hero-date-ar {
+      font-family: var(--font-ar-serif);
+      font-size: 18px;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+    .hero-city {
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Section Headings */
+    .section-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .section-eyebrow {
+      font-family: var(--font-latin-caps);
+      font-size: 10.5px;
+      letter-spacing: 0.26em;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+    .section-title-ar {
+      font-family: var(--font-ar-callig);
+      font-size: 32px;
+      color: var(--emerald);
+      margin: 0 0 2px;
+      line-height: 1.4;
+    }
+    .section-title-en {
+      font-family: var(--font-latin-display);
+      font-size: 30px;
+      font-weight: 500;
+      color: var(--emerald);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    /* Countdown Section */
+    .countdown-card {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(228, 198, 124, 0.14) 0%, transparent 65%),
+        linear-gradient(165deg, var(--emerald) 0%, var(--emerald-deep) 100%);
+      color: var(--ivory);
+      border-color: rgba(228, 198, 124, 0.45);
+      padding: 32px 22px;
+    }
+    .countdown-card::before {
+      border-color: rgba(228, 198, 124, 0.24);
+    }
+    .countdown-card .section-eyebrow { color: var(--gold-light); }
+    .countdown-card .section-title-ar,
+    .countdown-card .section-title-en { color: var(--ivory); }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .cd-tile {
+      border: 1px solid rgba(228, 198, 124, 0.42);
+      border-radius: 40px 40px 10px 10px;
+      padding: 16px 6px 14px;
+      text-align: center;
+      background: rgba(250, 245, 235, 0.04);
+    }
+    .cd-num {
+      font-family: var(--font-latin-caps);
+      font-size: clamp(24px, 6.5vw, 34px);
+      color: var(--gold-pale);
+      line-height: 1.1;
+      display: block;
+    }
+    html[data-mode="ar"] .cd-num {
+      font-family: var(--font-ar-serif);
+      font-weight: 700;
+    }
+    .cd-label-en {
+      font-family: var(--font-latin-caps);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: rgba(250, 245, 235, 0.78);
+      text-transform: uppercase;
+      display: block;
+      margin-top: 6px;
+    }
+    .cd-label-ar {
+      font-family: var(--font-ar-body);
+      font-size: 12.5px;
+      color: var(--gold-light);
+      display: block;
+      margin-top: 3px;
+    }
+
+    /* Events Grid (Nikah & Walima) */
+    .events-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 680px) {
+      .events-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .event-box {
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 26px 20px 22px;
+      background: linear-gradient(180deg, #fffdf9 0%, var(--parchment) 100%);
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      position: relative;
+    }
+    .event-emblem {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 12px;
+      color: var(--gold-dark);
+    }
+    .event-name-ar {
+      font-family: var(--font-ar-callig);
+      font-size: 27px;
+      color: var(--emerald);
+      margin: 0 0 2px;
+      line-height: 1.35;
+    }
+    .event-name-en {
+      font-family: var(--font-latin-caps);
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      margin: 0 0 14px;
+      font-weight: 600;
+    }
+    .event-time {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--emerald);
+      margin: 0 0 6px;
+    }
+    .event-venue {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+    .event-addr {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+    .event-note {
+      font-size: 14px;
+      font-style: italic;
+      color: var(--sage);
+      margin: 0 0 14px;
+      line-height: 1.55;
+      flex: 1;
+    }
+    .event-note.ar-text {
+      font-style: normal;
+      font-size: 14.5px;
+      line-height: 1.8;
+    }
+    .event-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: auto;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-family: var(--font-latin-caps);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid transparent;
+    }
+    html[data-mode="ar"] .btn {
+      font-family: var(--font-ar-body);
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 13.5px;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: var(--gold-pale);
+      border-color: var(--emerald);
+    }
+    .btn-primary:hover {
+      background: var(--emerald-mid);
+      box-shadow: 0 6px 18px rgba(13, 46, 36, 0.2);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--emerald);
+      border-color: var(--border-gold-strong);
+    }
+    .btn-outline:hover {
+      background: rgba(196, 154, 69, 0.12);
+      border-color: var(--gold-dark);
+    }
+
+    .cal-all-wrap {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    /* Etiquette Grid */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 680px) {
+      .notes-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .note-item {
+      border: 1px solid rgba(196, 154, 69, 0.3);
+      border-radius: 12px;
+      padding: 18px 16px;
+      background: rgba(250, 245, 235, 0.6);
+      text-align: center;
+    }
+    .note-title-ar {
+      font-family: var(--font-ar-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--emerald);
+      margin: 0 0 2px;
+    }
+    .note-title-en {
+      font-family: var(--font-latin-caps);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+    .note-body {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .note-body-ar {
+      font-family: var(--font-ar-body);
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      margin: 6px 0 0;
+    }
+
+    /* RSVP Form */
+    .rsvp-sample-badge {
+      display: inline-block;
+      margin: 0 auto 14px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(196, 154, 69, 0.14);
+      border: 1px solid var(--border-gold);
+      font-family: var(--font-latin-caps);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: var(--gold-dark);
+    }
+
+    .rsvp-form {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: start;
+    }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+      color: var(--emerald);
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .field-label .ar-lbl {
+      font-family: var(--font-ar-body);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--gold-dark);
+    }
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold-strong);
+      background: #fffefb;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(13, 46, 36, 0.1);
+    }
+    .field-textarea { min-height: 86px; resize: vertical; }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .choice-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 10px;
+      border: 1px solid var(--border-gold-strong);
+      border-radius: 10px;
+      background: #fffefb;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .choice-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .choice-card.selected {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: var(--ivory);
+    }
+    .choice-card.selected .ar-sub { color: var(--gold-pale); }
+    .choice-card .en-main {
+      font-family: var(--font-latin-caps);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+    }
+    .choice-card .ar-sub {
+      font-family: var(--font-ar-body);
+      font-size: 13.5px;
+      color: var(--gold-dark);
+      margin-top: 2px;
+    }
+
+    .rsvp-submit-btn {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .rsvp-confirmation {
+      display: none;
+      max-width: 520px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 26px 20px;
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(13, 46, 36, 0.04) 0%, rgba(196, 154, 69, 0.09) 100%);
+    }
+    .rsvp-confirmation.is-shown { display: block; }
+    .rsvp-conf-ar {
+      font-family: var(--font-ar-callig);
+      font-size: 30px;
+      color: var(--emerald);
+      margin: 0 0 6px;
+    }
+    .rsvp-conf-en {
+      font-family: var(--font-latin-display);
+      font-size: 26px;
+      color: var(--emerald);
+      margin: 0 0 10px;
+    }
+    .rsvp-conf-summary {
+      font-size: 16px;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+      line-height: 1.6;
+    }
+
+    /* Footer */
+    .suite-footer {
+      text-align: center;
+      padding: 12px 16px 24px;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+    }
+    .footer-mono {
+      font-family: var(--font-latin-caps);
+      letter-spacing: 0.24em;
+      color: var(--gold-dark);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    /* Desktop polish */
+    @media (min-width: 680px) {
+      .stationery-card { padding: 48px 44px; }
+      .hero-card { padding: 54px 48px 48px; }
+      .door-card-frame { width: 410px; height: min(740px, calc(100dvh - 60px)); }
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.15s !important;
+        scroll-behavior: auto !important;
+      }
+      .door-stage.is-opening .door-leaf-left,
+      .door-stage.is-opening .door-leaf-right {
+        transform: none;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body class="stage-locked">
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       STAGE 1: ANDALUSIAN MASHRABIYA DOUBLE-ARCH LATTICE DOORS
+       ========================================================= -->
+  <section class="door-stage" id="doorStage" aria-label="Wedding invitation cover">
+    <div class="stage-lang-bar" role="group" aria-label="Language selector">
+      <button class="lang-pill active" data-set-lang="dual" type="button">EN / عربي</button>
+      <button class="lang-pill ar-pill" data-set-lang="ar" type="button">العربية</button>
+      <button class="lang-pill" data-set-lang="en" type="button">EN</button>
+    </div>
+
+    <div class="door-card-frame" id="doorTrigger" role="button" tabindex="0" aria-label="Open wedding invitation doors">
+      <div class="door-card-inner">
+
+        <!-- Warm parchment preview behind the opening doors -->
+        <div class="door-reveal-bg" aria-hidden="true">
+          <p class="reveal-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+          <p class="reveal-names-ar">ليلى وطارق</p>
+          <p class="reveal-names-en">Layla &amp; Tariq</p>
+          <p class="reveal-date">October 16, 2027</p>
+        </div>
+
+        <!-- Top Banner -->
+        <div class="door-top-banner">
+          <p class="door-top-ar lang-ar ar-serif">دعوة لحضور حفل الزفاف</p>
+          <p class="door-top-en lang-en">Wedding Invitation</p>
+        </div>
+
+        <!-- Double Hinged Mashrabiya Lattice Doors -->
+        <div class="door-aperture" aria-hidden="true">
+          <!-- Left Door Leaf -->
+          <div class="door-leaf door-leaf-left">
+            <svg class="door-svg" viewBox="0 0 200 680" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="goldFoilL" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#9e7830" />
+                  <stop offset="42%" stop-color="#e5c87e" />
+                  <stop offset="68%" stop-color="#f3dfaa" />
+                  <stop offset="100%" stop-color="#a88035" />
+                </linearGradient>
+                <pattern id="khatamL" width="64" height="64" patternUnits="userSpaceOnUse">
+                  <!-- 8-pointed Islamic geometric star lattice -->
+                  <g fill="none" stroke="url(#goldFoilL)" stroke-width="0.9" opacity="0.48">
+                    <rect x="14" y="14" width="36" height="36" />
+                    <rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)" />
+                    <circle cx="32" cy="32" r="7" opacity="0.7" />
+                    <path d="M0 32 L14 32 M50 32 L64 32 M32 0 L32 14 M32 50 L32 64" />
+                    <path d="M0 0 L14 14 M64 0 L50 14 M0 64 L14 50 M64 64 L50 50" opacity="0.55" />
+                  </g>
+                </pattern>
+              </defs>
+              <!-- Geometric lattice fill -->
+              <rect x="12" y="12" width="182" height="656" fill="url(#khatamL)" />
+              <!-- Left half of pointed Andalusian Moorish Arch -->
+              <path d="M 200 92 C 138 92, 46 146, 36 242 L 36 626 L 200 626" fill="none" stroke="url(#goldFoilL)" stroke-width="2.4" />
+              <path d="M 200 104 C 144 104, 58 154, 48 244 L 48 614 L 200 614" fill="none" stroke="url(#goldFoilL)" stroke-width="1" opacity="0.75" />
+              <!-- Decorative scalloped inner arch accents -->
+              <path d="M 200 118 C 150 118, 70 164, 60 248" fill="none" stroke="url(#goldFoilL)" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.7" />
+              <!-- Corner rosette top-left -->
+              <circle cx="32" cy="36" r="10" fill="none" stroke="url(#goldFoilL)" stroke-width="1.1" opacity="0.65" />
+              <circle cx="32" cy="36" r="3" fill="url(#goldFoilL)" opacity="0.75" />
+              <!-- Vertical brass center stile -->
+              <rect x="193" y="12" width="7" height="656" fill="url(#goldFoilL)" opacity="0.35" />
+            </svg>
+          </div>
+
+          <!-- Right Door Leaf (mirrored geometry) -->
+          <div class="door-leaf door-leaf-right">
+            <svg class="door-svg" viewBox="0 0 200 680" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="goldFoilR" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#9e7830" />
+                  <stop offset="42%" stop-color="#e5c87e" />
+                  <stop offset="68%" stop-color="#f3dfaa" />
+                  <stop offset="100%" stop-color="#a88035" />
+                </linearGradient>
+                <pattern id="khatamR" width="64" height="64" patternUnits="userSpaceOnUse">
+                  <g fill="none" stroke="url(#goldFoilR)" stroke-width="0.9" opacity="0.48">
+                    <rect x="14" y="14" width="36" height="36" />
+                    <rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)" />
+                    <circle cx="32" cy="32" r="7" opacity="0.7" />
+                    <path d="M0 32 L14 32 M50 32 L64 32 M32 0 L32 14 M32 50 L32 64" />
+                    <path d="M0 0 L14 14 M64 0 L50 14 M0 64 L14 50 M64 64 L50 50" opacity="0.55" />
+                  </g>
+                </pattern>
+              </defs>
+              <rect x="6" y="12" width="182" height="656" fill="url(#khatamR)" />
+              <!-- Right half of pointed Andalusian Moorish Arch -->
+              <path d="M 0 92 C 62 92, 154 146, 164 242 L 164 626 L 0 626" fill="none" stroke="url(#goldFoilR)" stroke-width="2.4" />
+              <path d="M 0 104 C 56 104, 142 154, 152 244 L 152 614 L 0 614" fill="none" stroke="url(#goldFoilR)" stroke-width="1" opacity="0.75" />
+              <path d="M 0 118 C 50 118, 130 164, 140 248" fill="none" stroke="url(#goldFoilR)" stroke-width="0.9" stroke-dasharray="3 5" opacity="0.7" />
+              <circle cx="168" cy="36" r="10" fill="none" stroke="url(#goldFoilR)" stroke-width="1.1" opacity="0.65" />
+              <circle cx="168" cy="36" r="3" fill="url(#goldFoilR)" opacity="0.75" />
+              <rect x="0" y="12" width="7" height="656" fill="url(#goldFoilR)" opacity="0.35" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Central Gilded Rub el Hizb Medallion Clasp -->
+        <div class="door-clasp-wrap" aria-hidden="true">
+          <div class="door-clasp">
+            <svg viewBox="0 0 140 140" width="138" height="138" style="position:absolute;inset:0;">
+              <defs>
+                <linearGradient id="claspGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#8f6a24" />
+                  <stop offset="35%" stop-color="#e8cc84" />
+                  <stop offset="65%" stop-color="#f7e7ba" />
+                  <stop offset="100%" stop-color="#9e762c" />
+                </linearGradient>
+                <radialGradient id="claspCore" cx="50%" cy="42%" r="55%">
+                  <stop offset="0%" stop-color="#174738" />
+                  <stop offset="100%" stop-color="#082018" />
+                </radialGradient>
+              </defs>
+              <!-- Outer 8-pointed Rub el Hizb star -->
+              <rect x="24" y="24" width="92" height="92" rx="4" fill="url(#claspCore)" stroke="url(#claspGold)" stroke-width="2.2" />
+              <rect x="24" y="24" width="92" height="92" rx="4" transform="rotate(45 70 70)" fill="url(#claspCore)" stroke="url(#claspGold)" stroke-width="2.2" />
+              <!-- Inner gilded circular seal -->
+              <circle cx="70" cy="70" r="44" fill="url(#claspCore)" stroke="url(#claspGold)" stroke-width="1.8" />
+              <circle cx="70" cy="70" r="39" fill="none" stroke="url(#claspGold)" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.85" />
+            </svg>
+            <div class="clasp-monogram">
+              <span class="clasp-ar">ل · ط</span>
+              <span class="clasp-en">L &amp; T</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Prompt -->
+        <div class="door-bottom-banner">
+          <p class="door-couple-preview lang-en">Layla &amp; Tariq</p>
+          <p class="door-couple-preview lang-ar ar-callig" style="font-style:normal;font-size:28px;">ليلى وطارق</p>
+          <div class="tap-cue">
+            <span class="lang-en">Tap to Open</span>
+            <span class="tap-cue-dot lang-en lang-ar"></span>
+            <span class="ar-cue lang-ar">افتح الدعوة</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: OPENED STATIONERY SUITE
+       ========================================================= -->
+  <div class="suite-shell" id="suiteShell">
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <a href="#top" class="top-brand" aria-label="Layla and Tariq">
+          <span class="top-brand-mark lang-en">L &amp; T</span>
+          <span class="top-brand-ar lang-ar">ل · ط</span>
+        </a>
+
+        <div class="top-controls">
+          <div class="top-lang-group" role="group" aria-label="Language switcher">
+            <button class="lang-pill active" data-set-lang="dual" type="button">EN / عربي</button>
+            <button class="lang-pill ar-pill" data-set-lang="ar" type="button">العربية</button>
+            <button class="lang-pill" data-set-lang="en" type="button">EN</button>
+          </div>
+          <button class="replay-btn" id="replayDoorsBtn" type="button" title="Close and replay doors" aria-label="Replay doors">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="2" width="5.5" height="12" rx="1" stroke="currentColor" stroke-width="1.2"/>
+              <rect x="8.5" y="2" width="5.5" height="12" rx="1" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            <span class="lang-en" style="display:var(--en-btn-disp,inline)">Close</span>
+            <span class="lang-ar ar-text" style="display:var(--ar-btn-disp,none)">إغلاق</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="suite-main" id="top">
+
+      <!-- SECTION 1: FORMAL INVITATION HERO -->
+      <section class="stationery-card hero-card" aria-labelledby="coupleHeading">
+        <!-- Fine Gold Pointed Arch Crown Ornament -->
+        <svg class="arch-crown-svg" viewBox="0 0 360 66" fill="none" aria-hidden="true">
+          <path d="M12 58 C60 58, 125 46, 180 8 C235 46, 300 58, 348 58" stroke="#c49a45" stroke-width="1.4" />
+          <path d="M36 58 C80 58, 134 48, 180 18 C226 48, 280 58, 324 58" stroke="#c49a45" stroke-width="0.7" opacity="0.65" />
+          <g transform="translate(180, 12)">
+            <rect x="-5" y="-5" width="10" height="10" stroke="#c49a45" stroke-width="1" fill="#fdfaf3" />
+            <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" stroke="#c49a45" stroke-width="1" fill="#fdfaf3" />
+            <circle cx="0" cy="0" r="2" fill="#c49a45" />
+          </g>
+        </svg>
+
+        <!-- Respectful Bismillah placed at the very top of the invitation -->
+        <div class="bismillah-block">
+          <p class="bismillah-ar ar-serif">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+          <p class="bismillah-en lang-en">In the Name of Allah, the Most Gracious, the Most Merciful</p>
+        </div>
+
+        <!-- Family-Hosted Invitation Wording -->
+        <div class="family-host">
+          <p class="family-host-ar lang-ar ar-serif">
+            بحمد الله وشكره، تتشرف عائلتا المنصور وحداد بدعوتكم لحضور حفل زفاف نجليهما
+          </p>
+          <p class="family-host-en lang-en">
+            With praise and gratitude to Allah, the <strong>Al-Mansoor</strong> &amp; <strong>Haddad</strong> families joyfully request the honor of your presence at the wedding of their children
+          </p>
+        </div>
+
+        <!-- Couple Names -->
+        <div class="couple-lockup" id="coupleHeading">
+          <h1 class="couple-ar lang-ar ar-callig">ليلى وطارق</h1>
+          <h2 class="couple-en lang-en">Layla <span class="amp">&amp;</span> Tariq</h2>
+          <div class="couple-surnames lang-en">Layla Al-Mansoor &nbsp;·&nbsp; Tariq Haddad</div>
+          <div class="couple-surnames-ar lang-ar ar-serif">ليلى المنصور &nbsp;·&nbsp; طارق حداد</div>
+        </div>
+
+        <!-- Gold Geometric Star Divider -->
+        <div class="gold-divider" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="6" y="6" width="12" height="12" stroke="#c49a45" stroke-width="1.2" />
+            <rect x="6" y="6" width="12" height="12" transform="rotate(45 12 12)" stroke="#c49a45" stroke-width="1.2" />
+            <circle cx="12" cy="12" r="2.2" fill="#c49a45" />
+          </svg>
+        </div>
+
+        <!-- Surah Ar-Rum 30:21 Cartouche -->
+        <div class="verse-box">
+          <p class="verse-ar ar-serif">
+            ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+          </p>
+          <p class="verse-en lang-en">
+            “And among His signs is that He created for you spouses from among yourselves so that you may find tranquility in them, and He placed between you affection and mercy.”
+          </p>
+          <p class="verse-ref lang-en">Surah Ar-Rum · 30:21</p>
+          <p class="verse-ref-ar lang-ar ar-serif">سورة الروم · آية ٢١</p>
+        </div>
+
+        <!-- Date & City -->
+        <div class="hero-date-banner">
+          <span class="hero-date-ar lang-ar ar-serif">السبت ١٦ أكتوبر ٢٠٢٧</span>
+          <span class="hero-date-en lang-en">Saturday · October 16, 2027</span>
+          <span class="hero-city lang-en">Scottsdale &amp; Phoenix, Arizona</span>
+          <span class="hero-city lang-ar ar-text">سكوتسديل وفينيكس، أريزونا</span>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LIVE COUNTDOWN -->
+      <section class="stationery-card countdown-card" aria-labelledby="countdownHeading">
+        <div class="section-head" id="countdownHeading">
+          <p class="section-eyebrow lang-en">Counting Down To</p>
+          <h2 class="section-title-ar lang-ar ar-callig">العد التنازلي للفرح</h2>
+          <h2 class="section-title-en lang-en">Our Blessed Day</h2>
+        </div>
+
+        <div class="countdown-grid" role="timer" aria-live="off">
+          <div class="cd-tile">
+            <span class="cd-num" id="cdDays">00</span>
+            <span class="cd-label-en lang-en">Days</span>
+            <span class="cd-label-ar lang-ar">أيام</span>
+          </div>
+          <div class="cd-tile">
+            <span class="cd-num" id="cdHours">00</span>
+            <span class="cd-label-en lang-en">Hours</span>
+            <span class="cd-label-ar lang-ar">ساعات</span>
+          </div>
+          <div class="cd-tile">
+            <span class="cd-num" id="cdMins">00</span>
+            <span class="cd-label-en lang-en">Minutes</span>
+            <span class="cd-label-ar lang-ar">دقائق</span>
+          </div>
+          <div class="cd-tile">
+            <span class="cd-num" id="cdSecs">00</span>
+            <span class="cd-label-en lang-en">Seconds</span>
+            <span class="cd-label-ar lang-ar">ثوانٍ</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: CELEBRATION SCHEDULE (NIKAH & WALIMA) -->
+      <section class="stationery-card" aria-labelledby="eventsHeading">
+        <div class="section-head" id="eventsHeading">
+          <p class="section-eyebrow lang-en">The Celebration</p>
+          <h2 class="section-title-ar lang-ar ar-callig">مراسم الزفاف والوليمة</h2>
+          <h2 class="section-title-en lang-en">Nikah &amp; Walima</h2>
+        </div>
+
+        <div class="events-grid">
+          <!-- Nikah Card -->
+          <article class="event-box">
+            <svg class="event-emblem" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 6 C18 14, 10 19, 10 29 L10 42 L38 42 L38 29 C38 19, 30 14, 24 6 Z" stroke="currentColor" stroke-width="1.4" />
+              <path d="M24 14 C20 19, 16 23, 16 30 L16 42 M24 14 C28 19, 32 23, 32 30 L32 42" stroke="currentColor" stroke-width="1" opacity="0.65" />
+              <circle cx="24" cy="4" r="1.8" fill="currentColor" />
+            </svg>
+            <h3 class="event-name-ar lang-ar ar-callig">عقد القران</h3>
+            <p class="event-name-en lang-en">Nikah Ceremony</p>
+            <p class="event-time lang-en">2:30 PM – 4:00 PM</p>
+            <p class="event-time lang-ar ar-serif">٢:٣٠ – ٤:٠٠ عصراً</p>
+            <p class="event-venue lang-en">The Islamic Center Grand Hall</p>
+            <p class="event-venue lang-ar ar-text">القاعة الكبرى بالمركز الإسلامي</p>
+            <p class="event-addr lang-en">12400 N Hayden Rd, Scottsdale, AZ 85260</p>
+            <p class="event-addr lang-ar ar-text">١٢٤٠٠ شارع هايدن الشمالي، سكوتسديل، أريزونا</p>
+            <p class="event-note lang-en">Solemnization of the marriage contract, Quran recitation, and a light reception of dates and Arabic coffee.</p>
+            <p class="event-note lang-ar ar-text">تلاوة عطرة من القرآن الكريم، عقد القران، وضيافة التمر والقهوة العربية.</p>
+            <div class="event-actions">
+              <a class="btn btn-outline" href="https://maps.google.com/?q=12400+N+Hayden+Rd+Scottsdale+AZ+85260" target="_blank" rel="noopener">
+                <span class="lang-en">Map</span>
+                <span class="lang-ar ar-text">الخريطة</span>
+              </a>
+              <button class="btn btn-primary" type="button" data-ics="nikah">
+                <span class="lang-en">Add to Calendar</span>
+                <span class="lang-ar ar-text">أضف للتقويم</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Walima Card -->
+          <article class="event-box">
+            <svg class="event-emblem" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 6 L24 12" stroke="currentColor" stroke-width="1.4" />
+              <path d="M17 16 L24 12 L31 16 L33 32 L24 40 L15 32 Z" stroke="currentColor" stroke-width="1.4" />
+              <path d="M24 12 L24 40 M15 32 L33 32 M17 16 L31 16" stroke="currentColor" stroke-width="0.9" opacity="0.65" />
+              <circle cx="24" cy="24" r="2.2" fill="currentColor" />
+            </svg>
+            <h3 class="event-name-ar lang-ar ar-callig">حفل الوليمة</h3>
+            <p class="event-name-en lang-en">Walima Reception</p>
+            <p class="event-time lang-en">6:00 PM – 10:30 PM</p>
+            <p class="event-time lang-ar ar-serif">٦:٠٠ – ١٠:٣٠ مساءً</p>
+            <p class="event-venue lang-en">Royal Palms Courtyard Pavilion</p>
+            <p class="event-venue lang-ar ar-text">جناح رويال بالمز للاحتفالات</p>
+            <p class="event-addr lang-en">5200 E Camelback Rd, Phoenix, AZ 85018</p>
+            <p class="event-addr lang-ar ar-text">٥٢٠٠ شارع كاميلباك الشرقي، فينيكس، أريزونا</p>
+            <p class="event-note lang-en">Zaffa entrance, formal halal dinner banquet, and evening celebration with family and friends.</p>
+            <p class="event-note lang-ar ar-text">زفة العروسين، مأدبة عشاء فاخرة حلال، وأمسية احتفالية بصحبة الأهل والأحبة.</p>
+            <div class="event-actions">
+              <a class="btn btn-outline" href="https://maps.google.com/?q=5200+E+Camelback+Rd+Phoenix+AZ+85018" target="_blank" rel="noopener">
+                <span class="lang-en">Map</span>
+                <span class="lang-ar ar-text">الخريطة</span>
+              </a>
+              <button class="btn btn-primary" type="button" data-ics="walima">
+                <span class="lang-en">Add to Calendar</span>
+                <span class="lang-ar ar-text">أضف للتقويم</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="cal-all-wrap">
+          <button class="btn btn-outline" type="button" data-ics="both">
+            <span class="lang-en">Save Both Events to Calendar (.ics)</span>
+            <span class="lang-ar ar-text">حفظ الموعدين في التقويم (.ics)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION 4: THOUGHTFUL DETAILS & ETIQUETTE -->
+      <section class="stationery-card" aria-labelledby="notesHeading">
+        <div class="section-head" id="notesHeading">
+          <p class="section-eyebrow lang-en">Guest Guide</p>
+          <h2 class="section-title-ar lang-ar ar-callig">تفاصيل تهم ضيوفنا</h2>
+          <h2 class="section-title-en lang-en">Thoughtful Details</h2>
+        </div>
+
+        <div class="notes-grid">
+          <div class="note-item">
+            <h3 class="note-title-ar lang-ar ar-serif">اللباس</h3>
+            <p class="note-title-en lang-en">Attire</p>
+            <p class="note-body lang-en">Modest formal or traditional attire — kaftans, thobes, abayas, or evening wear.</p>
+            <p class="note-body-ar lang-ar ar-text">ملابس رسمية محتشمة أو تقليدية أنيقة، مثل القفاطين والأثواب والعبايات أو ملابس السهرة.</p>
+          </div>
+          <div class="note-item">
+            <h3 class="note-title-ar lang-ar ar-serif">الضيافة</h3>
+            <p class="note-title-en lang-en">Halal Dining</p>
+            <p class="note-body lang-en">100% Zabiha Halal banquet dinner, artisanal desserts, and Arabic coffee. Alcohol-free event.</p>
+            <p class="note-body-ar lang-ar ar-text">مأدبة عشاء من ذبيحة حلال بالكامل، مع الحلويات الشرقية والقهوة العربية. والمناسبة خالية من الكحول.</p>
+          </div>
+          <div class="note-item">
+            <h3 class="note-title-ar lang-ar ar-serif">الدعاء والهدايا</h3>
+            <p class="note-title-en lang-en">Duas &amp; Gifts</p>
+            <p class="note-body lang-en">Your presence and heartfelt duas are our greatest blessing. Kindly refrain from bringing boxed gifts.</p>
+            <p class="note-body-ar lang-ar ar-text">حضوركم ودعاؤكم الصادق هما أجمل هدية لنا. ونرجو التكرم بعدم إحضار هدايا مغلفة.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: INTERACTIVE SAMPLE RSVP -->
+      <section class="stationery-card" id="rsvp" aria-labelledby="rsvpHeading">
+        <div class="section-head" id="rsvpHeading">
+          <span class="rsvp-sample-badge">
+            <span class="lang-en">Sample Interactive RSVP</span>
+            <span class="lang-en lang-ar" style="margin:0 6px;opacity:0.6;">·</span>
+            <span class="lang-ar ar-text">نموذج تجريبي لتأكيد الحضور</span>
+          </span>
+          <h2 class="section-title-ar lang-ar ar-callig">تأكيد الحضور</h2>
+          <h2 class="section-title-en lang-en">Kindly Reply</h2>
+        </div>
+
+        <form class="rsvp-form" id="rsvpForm" novalidate>
+          <div>
+            <label class="field-label" for="guestName">
+              <span class="lang-en">Full Name *</span>
+              <span class="ar-lbl lang-ar">الاسم الكامل *</span>
+            </label>
+            <input class="field-input" id="guestName" name="guestName" type="text" required placeholder="e.g., Nadia Al-Khoury / نادية الخوري" />
+          </div>
+
+          <div>
+            <label class="field-label" for="guestContact">
+              <span class="lang-en">Email or Phone *</span>
+              <span class="ar-lbl lang-ar">البريد الإلكتروني أو الهاتف *</span>
+            </label>
+            <input class="field-input" id="guestContact" name="guestContact" type="text" required placeholder="name@example.com" />
+          </div>
+
+          <div>
+            <div class="field-label">
+              <span class="lang-en">Will you be joining us? *</span>
+              <span class="ar-lbl lang-ar">هل ستشرفوننا بالحضور؟ *</span>
+            </div>
+            <div class="choice-row" id="attendanceChoices">
+              <label class="choice-card selected">
+                <input type="radio" name="attendance" value="accept" checked />
+                <span class="en-main lang-en">Joyfully Accepts</span>
+                <span class="ar-sub lang-ar">يقبل بكل سرور</span>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="attendance" value="decline" />
+                <span class="en-main lang-en">Regretfully Declines</span>
+                <span class="ar-sub lang-ar">يعتذر بكل أسف</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="eventSelectBlock">
+            <div class="field-label">
+              <span class="lang-en">Events Attending</span>
+              <span class="ar-lbl lang-ar">الفعاليات التي ستحضرونها</span>
+            </div>
+            <div class="choice-row" id="eventChoices">
+              <label class="choice-card selected">
+                <input type="checkbox" name="events" value="Nikah Ceremony" checked />
+                <span class="en-main lang-en">Nikah · 2:30 PM</span>
+                <span class="ar-sub lang-ar">عقد القران</span>
+              </label>
+              <label class="choice-card selected">
+                <input type="checkbox" name="events" value="Walima Reception" checked />
+                <span class="en-main lang-en">Walima · 6:00 PM</span>
+                <span class="ar-sub lang-ar">حفل الوليمة</span>
+              </label>
+            </div>
+          </div>
+
+          <div id="guestCountBlock">
+            <label class="field-label" for="guestCount">
+              <span class="lang-en">Number of Guests</span>
+              <span class="ar-lbl lang-ar">عدد الضيوف</span>
+            </label>
+            <select class="field-select" id="guestCount" name="guestCount">
+              <option value="1">⁦1 Guest⁩ / ضيف واحد</option>
+              <option value="2" selected>⁦2 Guests⁩ / ضيفان</option>
+              <option value="3">⁦3 Guests⁩ / ٣ ضيوف</option>
+              <option value="4">⁦4 Guests⁩ / ٤ ضيوف</option>
+              <option value="5">⁦5 Guests⁩ / ٥ ضيوف</option>
+              <option value="6">⁦6 Guests⁩ / ٦ ضيوف</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="guestDua">
+              <span class="lang-en">Leave a Dua or Blessing (Optional)</span>
+              <span class="ar-lbl lang-ar">اترك دعاءً أو تهنئة للعروسين (اختياري)</span>
+            </label>
+            <textarea class="field-textarea" id="guestDua" name="guestDua" dir="auto" placeholder="BarakAllahu lakuma wa baraka 'alaykuma... / بارك الله لكما وبارك عليكما..."></textarea>
+          </div>
+
+          <button class="btn btn-primary rsvp-submit-btn" type="submit">
+            <span class="lang-en">Send RSVP</span>
+            <span class="lang-ar ar-text">إرسال تأكيد الحضور</span>
+          </button>
+        </form>
+
+        <div class="rsvp-confirmation" id="rsvpConfirmation" role="status" aria-live="polite">
+          <p class="rsvp-conf-ar lang-ar ar-callig">شكراً لتأكيدكم · جزاكم الله خيراً</p>
+          <p class="rsvp-conf-en lang-en">Thank You — Response Recorded</p>
+          <p class="rsvp-conf-summary" id="rsvpSummaryText"></p>
+          <div class="event-actions">
+            <button class="btn btn-primary" type="button" data-ics="both">
+              <span class="lang-en">Download Calendar (.ics)</span>
+              <span class="lang-ar ar-text">تحميل ملف التقويم</span>
+            </button>
+            <button class="btn btn-outline" type="button" id="editRsvpBtn">
+              <span class="lang-en">Edit Response</span>
+              <span class="lang-ar ar-text">تعديل الرد</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="suite-footer">
+        <div class="footer-mono">L &amp; T &nbsp;·&nbsp; ل · ط</div>
+        <p class="lang-en" style="margin:0;">Sample Demonstration Invitation · Sealed &amp; Sweet Invites</p>
+        <p class="lang-ar ar-text" style="margin:4px 0 0;">نموذج عرض تجريبي لدعوة زفاف إلكترونية</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const bodyEl = document.body;
+      const doorStage = document.getElementById('doorStage');
+      const doorTrigger = document.getElementById('doorTrigger');
+      const suiteShell = document.getElementById('suiteShell');
+      const replayBtn = document.getElementById('replayDoorsBtn');
+
+      let isOpened = false;
+
+      function openDoors() {
+        if (isOpened) return;
+        isOpened = true;
+        doorStage.classList.add('is-opening');
+        bodyEl.classList.remove('stage-locked');
+        suiteShell.classList.add('is-visible');
+        setTimeout(() => {
+          doorStage.classList.add('is-gone');
+        }, 1100);
+      }
+
+      function closeDoors() {
+        isOpened = false;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        doorStage.classList.remove('is-gone');
+        requestAnimationFrame(() => {
+          doorStage.classList.remove('is-opening');
+          bodyEl.classList.add('stage-locked');
+        });
+      }
+
+      doorTrigger.addEventListener('click', openDoors);
+      doorTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDoors();
+        }
+      });
+      replayBtn.addEventListener('click', closeDoors);
+
+      // Language / RTL switcher
+      function setLanguage(mode) {
+        htmlEl.setAttribute('data-mode', mode);
+        if (mode === 'ar') {
+          htmlEl.setAttribute('dir', 'rtl');
+          htmlEl.setAttribute('lang', 'ar');
+        } else {
+          htmlEl.setAttribute('dir', 'ltr');
+          htmlEl.setAttribute('lang', 'en');
+        }
+        document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-set-lang') === mode);
+        });
+        // Dua placeholder: Arabic-only (RTL) in full Arabic mode, mixed English/Arabic otherwise
+        const duaField = document.getElementById('guestDua');
+        if (mode === 'ar') {
+          duaField.setAttribute('placeholder', 'بارك الله لكما وبارك عليكما...');
+          duaField.setAttribute('dir', 'rtl');
+        } else {
+          duaField.setAttribute('placeholder', "BarakAllahu lakuma wa baraka 'alaykuma... / بارك الله لكما وبارك عليكما...");
+          duaField.setAttribute('dir', 'auto');
+        }
+        updateCountdown();
+      }
+
+      document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setLanguage(btn.getAttribute('data-set-lang'));
+        });
+      });
+
+      // Numeral formatter (Eastern Arabic-Indic in full Arabic mode, Western otherwise)
+      const easternDigits = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+      function formatNum(n) {
+        const s = String(n).padStart(2, '0');
+        if (htmlEl.getAttribute('data-mode') === 'ar') {
+          return s.replace(/[0-9]/g, (d) => easternDigits[Number(d)]);
+        }
+        return s;
+      }
+
+      // Live Countdown to Oct 17, 2026 14:30 MST (UTC-7)
+      // Note: If current box date is past Oct 17, 2026 (box clock is Dec 24, 2026!), use Oct 16, 2027 or dynamically target next Oct 17?
+      // Wait: today is Dec 24, 2026! Let's check: October 17, 2027 is in the future!
+      // Let's keep the sample wedding date in 2027 (Saturday, October 16, 2027) OR check date carefully!
+      const targetTime = new Date('2027-10-16T14:30:00-07:00').getTime();
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMins = document.getElementById('cdMins');
+      const cdSecs = document.getElementById('cdSecs');
+
+      function updateCountdown() {
+        const diff = Math.max(0, targetTime - Date.now());
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        cdDays.textContent = formatNum(days);
+        cdHours.textContent = formatNum(hours);
+        cdMins.textContent = formatNum(mins);
+        cdSecs.textContent = formatNum(secs);
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // .ics Calendar File Generator
+      function downloadICS(which) {
+        const events = [];
+        if (which === 'nikah' || which === 'both') {
+          events.push([
+            'BEGIN:VEVENT',
+            'UID:layla-tariq-nikah@sealedandsweet.demo',
+            'DTSTAMP:20261224T000000Z',
+            'DTSTART:20271016T213000Z',
+            'DTEND:20271016T230000Z',
+            'SUMMARY:Layla & Tariq — Nikah Ceremony (عقد القران)',
+            'LOCATION:The Islamic Center Grand Hall, 12400 N Hayden Rd, Scottsdale, AZ 85260',
+            'DESCRIPTION:Nikah Ceremony of Layla Al-Mansoor & Tariq Haddad. Sample demo invitation.',
+            'END:VEVENT'
+          ].join('\r\n'));
+        }
+        if (which === 'walima' || which === 'both') {
+          events.push([
+            'BEGIN:VEVENT',
+            'UID:layla-tariq-walima@sealedandsweet.demo',
+            'DTSTAMP:20261224T000000Z',
+            'DTSTART:20271017T010000Z',
+            'DTEND:20271017T053000Z',
+            'SUMMARY:Layla & Tariq — Walima Reception (حفل الوليمة)',
+            'LOCATION:Royal Palms Courtyard Pavilion, 5200 E Camelback Rd, Phoenix, AZ 85018',
+            'DESCRIPTION:Walima Reception of Layla Al-Mansoor & Tariq Haddad. Halal dinner banquet.',
+            'END:VEVENT'
+          ].join('\r\n'));
+        }
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Sealed and Sweet Invites//Wedding Demo//EN',
+          'CALSCALE:GREGORIAN',
+          ...events,
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = which === 'both' ? 'layla-tariq-wedding.ics' : `layla-tariq-${which}.ics`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      document.querySelectorAll('[data-ics]').forEach((btn) => {
+        btn.addEventListener('click', () => downloadICS(btn.getAttribute('data-ics')));
+      });
+
+      // RSVP Choice Cards Styling
+      const form = document.getElementById('rsvpForm');
+      const conf = document.getElementById('rsvpConfirmation');
+      const summaryText = document.getElementById('rsvpSummaryText');
+      const eventSelectBlock = document.getElementById('eventSelectBlock');
+      const guestCountBlock = document.getElementById('guestCountBlock');
+
+      function syncChoiceCards() {
+        document.querySelectorAll('#attendanceChoices .choice-card').forEach((card) => {
+          const inp = card.querySelector('input');
+          card.classList.toggle('selected', inp.checked);
+        });
+        document.querySelectorAll('#eventChoices .choice-card').forEach((card) => {
+          const inp = card.querySelector('input');
+          card.classList.toggle('selected', inp.checked);
+        });
+        const attending = form.querySelector('input[name="attendance"]:checked')?.value === 'accept';
+        eventSelectBlock.style.display = attending ? '' : 'none';
+        guestCountBlock.style.display = attending ? '' : 'none';
+      }
+
+      form.addEventListener('change', syncChoiceCards);
+      syncChoiceCards();
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        const contact = document.getElementById('guestContact').value.trim();
+        if (!name || !contact) {
+          document.getElementById(!name ? 'guestName' : 'guestContact').focus();
+          return;
+        }
+        const attending = form.querySelector('input[name="attendance"]:checked')?.value === 'accept';
+        const chosenEvents = [...form.querySelectorAll('input[name="events"]:checked')].map((i) => i.value);
+        const count = document.getElementById('guestCount').value;
+        const dua = document.getElementById('guestDua').value.trim();
+        const submit = form.querySelector('button[type="submit"]');
+        if (submit) submit.disabled = true;
+        try {
+          const res = await fetch('/api/rsvp', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              slug: 'arabic-wedding',
+              name,
+              attending,
+              guestCount: attending ? Number(count) : 0,
+              meal: '',
+              note: dua,
+              notes: [
+                contact ? 'Contact: ' + contact : '',
+                attending && chosenEvents.length ? 'Events: ' + chosenEvents.join(', ') : '',
+                dua
+              ].filter(Boolean).join(' ')
+            })
+          });
+          if (!res.ok) return;
+        } catch {
+          return;
+        } finally {
+          if (submit) submit.disabled = false;
+        }
+
+        const mode = htmlEl.getAttribute('data-mode');
+        if (attending) {
+          const evList = chosenEvents.length ? chosenEvents.join(' & ') : 'Wedding Celebration';
+          summaryText.textContent = mode === 'ar'
+            ? `تم تسجيل رد ${name} (عدد الضيوف: ${easternDigits[Number(count)]}) بنجاح. يسعدنا لقاؤكم في حفلنا. (نموذج تجريبي)`
+            : `${name} (${count} guest${count === '1' ? '' : 's'}) — Attending: ${evList}. (Sample demo — no data sent externally.)`;
+        } else {
+          summaryText.textContent = mode === 'ar'
+            ? `تم تسجيل اعتذار ${name}. شكراً لدعائكم الطيب وتمنياتكم لنا. (نموذج تجريبي)`
+            : `${name} — We will miss you and appreciate your warm duas. (Sample demo — no data sent externally.)`;
+        }
+
+        form.style.display = 'none';
+        conf.classList.add('is-shown');
+      });
+
+      document.getElementById('editRsvpBtn').addEventListener('click', () => {
+        conf.classList.remove('is-shown');
+        form.style.display = 'flex';
+      });
+    })();
+  </script>
+</body>
+</html>

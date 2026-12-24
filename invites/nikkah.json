@@ -1,0 +1,22 @@
+{
+  "demo": true,
+  "slug": "nikkah",
+  "journey": "nikkah",
+  "group": "nikkah",
+  "groupLabel": "Nikkah",
+  "galleryName": "Amina Qureshi & Bilal Farooq",
+  "galleryNote": "A folded nikkah card with an English and Arabic ceremony invitation.",
+  "kicker": "Nikkah",
+  "title": "Amina & Bilal",
+  "name": "Amina Qureshi & Bilal Farooq",
+  "dateLine": "Sunday, November 7, 2027",
+  "guestListEnv": "NIKKAH_GUEST_LIST",
+  "defaultColor": "burgundy",
+  "colorways": {
+    "burgundy": {
+      "label": "Burgundy and gold",
+      "page": "#632837",
+      "ink": "#fbf8f3"
+    }
+  }
+}
