@@ -17,17 +17,53 @@
   }
 
   /* ---------- Envelope ---------- */
+  function pinInvite() {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function fadeCoverAway(done) {
+    const duration = 520;
+    const started = performance.now();
+    cover.style.transition = "none";
+    cover.style.visibility = "visible";
+    cover.style.opacity = "1";
+    cover.style.transform = "translateZ(0) scale(1)";
+    const tick = (now) => {
+      const t = Math.min(1, (now - started) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      cover.style.opacity = String(1 - eased);
+      cover.style.transform = "translateZ(0) scale(" + (1 + 0.04 * eased).toFixed(4) + ")";
+      if (t < 1) requestAnimationFrame(tick);
+      else done();
+    };
+    requestAnimationFrame(tick);
+  }
+
   function finishOpen() {
-    body.classList.remove("locked", "breaking", "peeling", "opening", "lifting", "revealing", "holding", "settling");
-    body.classList.add("opened");
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    body.classList.remove("locked");
+    body.classList.add("opened", "settled");
     if (!muted) startMusic();
-    if (cover) cover.style.display = "none";
-    window.scrollTo({ top: 0, behavior: "auto" });
-    const first = (cfg.pages && cfg.pages[0]) || "invite";
-    const invite = $(first) || $("invite");
-    if (invite && cfg.nav !== "swipe") invite.scrollIntoView({ block: "start" });
-    if (window.__showJourneyPage) window.__showJourneyPage(0);
+    pinInvite();
+    if (window.__showJourneyPage) window.__showJourneyPage(0, true);
     if (window.__revealOpened) window.__revealOpened();
+    const hideCover = () => {
+      if (cover) {
+        cover.style.display = "none";
+        cover.style.opacity = "";
+        cover.style.transform = "";
+        cover.style.transition = "";
+        cover.style.visibility = "";
+      }
+      body.classList.remove("settling", "breaking", "peeling", "opening", "lifting", "revealing", "holding", "handoff");
+    };
+    if (cover && !reduce) {
+      body.classList.remove("settling");
+      body.classList.add("handoff");
+      fadeCoverAway(hideCover);
+    } else {
+      hideCover();
+    }
     const hint = document.querySelector(".journey-hint");
     if (hint) {
       hint.classList.remove("gone");
@@ -58,6 +94,10 @@
     setTimeout(() => body.classList.add("holding"), 3920);
     setTimeout(() => {
       body.classList.add("settling");
+      body.classList.remove("locked");
+      body.classList.add("opened");
+      pinInvite();
+      if (window.__showJourneyPage) window.__showJourneyPage(0, true);
       if (window.__revealOpened) window.__revealOpened();
     }, 4000);
     setTimeout(finishOpen, 4180);
@@ -351,12 +391,12 @@
       }
       $("thanksText").textContent = line;
       const thanks = $("thanks");
+      document.body.classList.add("rsvp-confirmed");
       thanks.hidden = false;
       thanks.classList.add("show");
       form.style.display = "none";
       const head = form.parentElement && form.parentElement.querySelector(".rsvp-head");
       if (head) head.style.display = "none";
-      document.body.classList.add("rsvp-confirmed");
       const counter = $("pageCount");
       const rsvpIndex = (cfg.pages || []).indexOf("rsvp");
       if (counter && rsvpIndex >= 0) {
@@ -514,18 +554,19 @@
     });
   }
 
-  function showJourneyPage(index) {
+  function showJourneyPage(index, instant) {
     if (!pages.length) return;
     pageIndex = Math.max(0, Math.min(pages.length - 1, index));
     pinnedPage = pages[pageIndex];
     pinUntil = Date.now() + 1000;
     const id = pages[pageIndex].id;
     const mode = cfg.nav || "tabs";
+    const behavior = instant ? "instant" : "smooth";
     if (mode === "swipe") {
       const track = document.querySelector(".content.journey");
-      if (track) track.scrollTo({ left: pages[pageIndex].offsetLeft, behavior: "smooth" });
+      if (track) track.scrollTo({ left: pages[pageIndex].offsetLeft, behavior });
     } else if (mode === "scroll") {
-      pages[pageIndex].scrollIntoView({ behavior: "smooth", block: "start" });
+      pages[pageIndex].scrollIntoView({ behavior, block: "start" });
     } else {
       pages.forEach((page, i) => page.classList.toggle("on", i === pageIndex));
     }
@@ -803,7 +844,7 @@
       Confirmar: "Confirmar",
       "With joy we invite you to celebrate": "Con alegría los invitamos a celebrar",
       "Until we gather": "Cuenta regresiva",
-      "The particulars": "Los pormenores",
+      "The particulars": "Los detalles",
       "Tap a row to expand": "Toquen una fila para ver más",
       Date: "Fecha",
       Time: "Hora",
@@ -847,8 +888,8 @@
       "Apple Maps": "Abrir en Apple Maps",
       "Add this event to your calendar.": "Agreguen este evento a su calendario.",
       "Please be seated before Mass begins.": "Por favor tomen asiento antes de que comience la Misa.",
-      "Mass begins at 5:00 PM. Dinner and dancing follow.": "La Misa comienza a las 5:00 PM. Después siguen la cena y el baile.",
-      "Grand Ballroom": "Gran salón",
+      "Mass begins at 5:00 PM. Dinner and dancing follow.": "La Misa comienza a las 5:00 p.\u00a0m. Después siguen la cena y el baile.",
+      "Grand Ballroom": "Gran Salón",
       Nave: "Nave",
       "Guest 1": "Invitado 1",
       "Guest 2": "Invitado 2",
@@ -856,7 +897,7 @@
       "Guest 4": "Invitado 4",
       "We look forward to celebrating with you.": "Esperamos celebrar con ustedes.",
       "We look forward to celebrating with you": "Esperamos celebrar con ustedes",
-      "A short ride follows Mass. Dinner and dancing begin at 7:00 PM.": "Después de la Misa hay un breve trayecto. La cena y el baile comienzan a las 7:00 PM.",
+      "A short ride follows Mass. Dinner and dancing begin at 7:00 PM.": "Después de la Misa hay un breve trayecto. La cena y el baile comienzan a las 7:00 p.\u00a0m.",
       "Please share your name.": "Por favor escriban su nombre.",
       "Please choose one of the options.": "Por favor elijan una opción.",
       "Please choose a meal for each adult.": "Por favor elijan un platillo para cada adulto.",
@@ -889,10 +930,12 @@
       Secs: "Seg",
       "Scroll for details": "Deslicen para ver los detalles",
       "Tap the seal": "Toquen el sello",
-      "For our guest": "Para usted",
+      "INVITATION": "INVITACIÓN",
+      "Invitation": "Invitación",
+      "For our guest": "Para ustedes",
       "Formal attire": "Vestimenta formal",
       "Formal attire.": "Vestimenta formal.",
-      "Your presence is the gift. If you wish to give, a card or envelope is welcome.": "Su presencia es nuestro mejor regalo. Si desean tener un detalle, pueden traer una tarjeta o un sobre. Esta costumbre se llama lluvia de sobres.",
+      "Your presence is the gift. If you wish to give, a card or envelope is welcome.": "Su presencia es el mejor regalo. Si desean obsequiar algo, pueden traer una tarjeta o un sobre. A esta tradición se le conoce como lluvia de sobres.",
       Quinceañera: "Quinceañera",
       "Please reply by Saturday, August 28, 2027.": "Favor de confirmar a más tardar el sábado 28 de agosto de 2027.",
       "RSVP by Saturday, August 28, 2027.": "Confirmen su asistencia a más tardar el sábado 28 de agosto de 2027.",
@@ -903,7 +946,12 @@
     const spanishDate = (text) => {
       const days = { Sunday: "domingo", Monday: "lunes", Tuesday: "martes", Wednesday: "miércoles", Thursday: "jueves", Friday: "viernes", Saturday: "sábado" };
       const months = { January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio", July: "julio", August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre" };
-      return text.replace(/\b(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday),?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})\b/g, (_, day, month, date, year) => `${days[day]} ${date} de ${months[month]} de ${year}`);
+      return text
+        .replace(/\b(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday),?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})\b/g, (_, day, month, date, year) => `${days[day]} ${date} de ${months[month]} de ${year}`)
+        .replace(/\b(\d{1,2}:\d{2})\s*PM\b/g, "$1 p.\u00a0m.")
+        .replace(/\b(\d{1,2}:\d{2})\s*AM\b/g, "$1 a.\u00a0m.")
+        .replace(/\bINVITACION\b/g, "INVITACIÓN")
+        .replace(/\bInvitacion\b/g, "Invitación");
     };
     const originals = new WeakMap();
     const apply = (on) => {
@@ -931,7 +979,7 @@
         if (source.startsWith("RSVP by ")) next = next.replace("RSVP by ", "Confirmen su asistencia a más tardar el ");
         else if (source.startsWith("The favor of a reply is requested by ")) next = next.replace("The favor of a reply is requested by ", "Favor de confirmar a más tardar el ");
         else if (source.startsWith("Please reply by ")) next = next.replace("Please reply by ", "Favor de confirmar a más tardar el ");
-        node.nodeValue = spanishDate(next);
+        node.nodeValue = spanishDate(next).replace(/INVITACION/g, "INVITACIÓN");
       });
       document.querySelectorAll("[placeholder]").forEach((el) => {
         if (!el.dataset.ph) el.dataset.ph = el.getAttribute("placeholder") || "";
@@ -959,6 +1007,17 @@
       langToggle.textContent = on ? "English" : "Español";
       langToggle.setAttribute("aria-pressed", on ? "true" : "false");
       document.documentElement.lang = on ? "es" : "en";
+      const metaTitle = on ? "Invitación de Isabella · Sealed & Sweet" : "Isabella's Quinceañera · Sealed & Sweet";
+      const metaDesc = on ? "Una invitación de quinceañera en vino y oro." : "A wine and gold quinceañera invitation.";
+      document.title = metaTitle;
+      const desc = document.querySelector('meta[name="description"]');
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      const ogDesc = document.querySelector('meta[property="og:description"]');
+      const twTitle = document.querySelector('meta[name="twitter:title"]');
+      if (desc) desc.setAttribute("content", metaDesc);
+      if (ogTitle) ogTitle.setAttribute("content", on ? "Invitación de Isabella" : "Isabella's Quinceañera");
+      if (ogDesc) ogDesc.setAttribute("content", metaDesc);
+      if (twTitle) twTitle.setAttribute("content", on ? "Invitación de Isabella" : "Isabella's Quinceañera");
       const counter = $("pageCount");
       if (counter) {
         const match = counter.textContent.match(/(\d+)\s+(?:of|de)\s+(\d+)/);
