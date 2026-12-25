@@ -6746,6 +6746,155 @@ body.opened.theme-bridal-shower #invite .card {
   outline-offset: -1px;
 }
 
+/* Round 19: pocket lip, handoff card, RSVP margin, and demo fit. */
+body.flagship.lifting:not(.card-clear) .letter,
+body.flagship.lifting.revealing:not(.card-clear) .letter,
+body.flagship.lifting.holding:not(.card-clear) .letter,
+body.flagship.revealing:not(.card-clear) .letter {
+  z-index: 1 !important;
+}
+body.flagship.lifting:not(.card-clear) .env-front,
+body.flagship.lifting.revealing:not(.card-clear) .env-front,
+body.flagship.revealing:not(.card-clear) .env-front,
+body.flagship.holding:not(.card-clear) .env-front {
+  z-index: 6 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateZ(36px) !important;
+}
+body.flagship.card-clear .letter {
+  z-index: 9 !important;
+}
+body.opened.handoff .letter,
+body.flagship.opened.handoff .letter,
+body.flagship.lifting.opened.handoff .letter,
+body.flagship.lifting.revealing.opened.handoff .letter,
+body.flagship.lifting.holding.opened.handoff .letter,
+body.flagship.lifting.settling.opened.handoff .letter,
+body.flagship.revealing.opened.handoff .letter,
+body.flagship.holding.opened.handoff .letter {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+body.opened.settling .invite-bar,
+body.opened.handoff .invite-bar,
+body.theme-wedding.opened.settling .invite-bar,
+body.theme-wedding.opened.handoff .invite-bar,
+body.theme-graduation-architecture.opened.settling .invite-bar,
+body.theme-graduation-architecture.opened.handoff .invite-bar {
+  background: transparent !important;
+}
+body.theme-first-birthday .invite-bar .music-btn,
+body.theme-first-birthday.opened .invite-bar .music-btn,
+body.theme-first-birthday.locked .invite-bar .music-btn {
+  transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
+}
+body.theme-first-birthday.opened.settling .invite-bar .music-btn,
+body.theme-first-birthday.opened.handoff .invite-bar .music-btn,
+body.theme-first-birthday:not(.settled) .invite-bar .music-btn {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #FFF9F2 !important;
+}
+#rsvp .field,
+#guestName,
+#f-name,
+#f-attend,
+#f-meal {
+  scroll-margin-top: calc(60px + env(safe-area-inset-top));
+}
+body.opened.theme-wedding #details.page,
+body.opened.nav-scroll.theme-wedding #details.page {
+  padding-top: 8px !important;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+}
+.theme-wedding #details .card {
+  padding-top: 16px;
+  padding-bottom: 12px;
+}
+.theme-wedding #details .detail-row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.theme-wedding #details .detail-row:last-child {
+  margin-top: 18px;
+}
+body.opened.theme-graduation #details.page,
+body.opened.nav-scroll.theme-graduation #details.page {
+  padding-bottom: calc(108px + env(safe-area-inset-bottom)) !important;
+}
+.theme-graduation #details .card {
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+.theme-graduation #details .detail-summary {
+  padding-top: 7px;
+  padding-bottom: 7px;
+}
+.theme-graduation #details .detail-close {
+  margin-top: 4px;
+  margin-bottom: 0;
+  padding-bottom: 2px;
+}
+.theme-graduation #details .event-timeline {
+  margin-top: 2px;
+  margin-bottom: 0;
+}
+body.rsvp-confirmed.theme-graduation #thanks.show,
+.theme-graduation #thanks.show {
+  padding-top: 4px;
+  padding-bottom: 2px;
+}
+body.rsvp-confirmed.theme-graduation #thanks .thanks-mark {
+  margin-bottom: 2px;
+}
+body.rsvp-confirmed.theme-graduation #thanks .heading-serif,
+body.rsvp-confirmed.theme-graduation #thanks h2 {
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+body.rsvp-confirmed.theme-graduation #thanks .btn,
+body.rsvp-confirmed.theme-graduation #rsvp .thanks .btn {
+  margin-top: 6px;
+  min-height: 36px;
+}
+body.rsvp-confirmed.theme-graduation #rsvp .demo-note,
+.theme-graduation #thanks .demo-note {
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+body.opened.theme-graduation-architecture #reflection.page,
+body.opened.nav-scroll.theme-graduation-architecture #reflection.page {
+  padding-top: calc(48px + env(safe-area-inset-top)) !important;
+  padding-bottom: calc(108px + env(safe-area-inset-bottom)) !important;
+}
+.theme-graduation-architecture #reflection .card {
+  padding-top: 14px;
+  padding-bottom: 12px;
+}
+.theme-graduation-architecture #reflection .architecture-model {
+  width: min(58%, 168px);
+  margin: 4px auto 2px;
+}
+.theme-graduation-architecture #reflection .heading-serif {
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+.theme-graduation-architecture #reflection .formal {
+  margin-top: 2px;
+  margin-bottom: 4px;
+}
+.theme-graduation-architecture #reflection .title-block {
+  margin-top: 8px;
+  scroll-margin-top: calc(52px + env(safe-area-inset-top));
+  scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+.theme-quinceanera #details .detail-value {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
 /* Architecture: keep the invite hidden until the envelope cover has faded out. */
 body.theme-graduation-architecture.opened.settling .content,
 body.theme-graduation-architecture.opened.handoff .content,

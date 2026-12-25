@@ -68,8 +68,8 @@ body.opened.theme-graduation-architecture {
   line-height: 1.25;
 }
 .theme-graduation-architecture #reflection .architecture-model {
-  width: min(100%, 280px);
-  margin: 10px auto 8px;
+  width: min(58%, 168px);
+  margin: 4px auto 2px;
 }
 .theme-graduation-architecture #reflection .card {
   padding-bottom: 28px;

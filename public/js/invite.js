@@ -120,6 +120,23 @@
     }
   }
 
+  function watchCardClear() {
+    const letter = document.querySelector(".letter");
+    const front = document.querySelector(".env-front");
+    if (!letter || !front) return;
+    const tick = () => {
+      if (body.classList.contains("card-clear") || !body.classList.contains("lifting")) return;
+      const lip = front.getBoundingClientRect().top;
+      const cardBottom = letter.getBoundingClientRect().bottom;
+      if (cardBottom <= lip) {
+        body.classList.add("card-clear");
+        return;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
   function openInvite() {
     if (opened) return;
     opened = true;
@@ -139,7 +156,10 @@
       playPaperSound();
       if (navigator.vibrate) navigator.vibrate(8);
     }, 720);
-    setTimeout(() => body.classList.add("lifting"), 1880);
+    setTimeout(() => {
+      body.classList.add("lifting");
+      watchCardClear();
+    }, 1880);
     setTimeout(() => body.classList.add("revealing"), 3180);
     setTimeout(() => body.classList.add("holding"), 3920);
     setTimeout(() => {
@@ -357,49 +377,19 @@
       if (formErr) formErr.textContent = "";
       if (!name || !attend || (needsMeal && !meal)) {
         const bar = document.querySelector(".invite-bar");
-        const barBottom = bar ? Math.round(bar.getBoundingClientRect().bottom) : 44;
+        const barHeight = bar ? Math.round(bar.getBoundingClientRect().height) : 44;
+        const margin = barHeight + 16;
+        document.querySelectorAll("#rsvp .field, #guestName, #f-name, #f-attend, #f-meal").forEach((el) => {
+          el.style.scrollMarginTop = margin + "px";
+        });
         const card = document.querySelector("#rsvp .card");
-        const nameField = $("guestName") || fName;
-        const invalid = !name
-          ? nameField
+        const firstInvalid = !name
+          ? ($("f-name") || $("guestName"))
           : (!attend ? fAt : (fMeal || card));
-        const target = invalid || card;
-        if (target) {
-          const focusEl = !name ? ($("guestName") || target) : target;
+        if (firstInvalid) {
+          const focusEl = !name ? ($("guestName") || firstInvalid) : firstInvalid;
           if (focusEl && typeof focusEl.focus === "function") focusEl.focus({ preventScroll: true });
-          const anchor = !name && nameField ? nameField : target;
-          const root = document.documentElement;
-          const previousBehavior = root.style.scrollBehavior;
-          root.style.scrollBehavior = "auto";
-          const jump = (y) => {
-            const scroller = document.scrollingElement || root;
-            scroller.scrollTop = y;
-            root.scrollTop = y;
-            document.body.scrollTop = y;
-            window.scrollTo({ top: y, left: 0, behavior: "instant" });
-          };
-          const place = () => {
-            const scroller = document.scrollingElement || root;
-            const max = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
-            const top = scroller.scrollTop + anchor.getBoundingClientRect().top - barBottom;
-            jump(Math.min(Math.max(0, top), max));
-            const mealTrain = document.querySelector(".meal-train");
-            if (mealTrain && mealTrain.getBoundingClientRect().bottom > 0) {
-              const hide = Math.min(max, scroller.scrollTop + mealTrain.getBoundingClientRect().bottom + 1);
-              jump(hide);
-              const nameTop = anchor.getBoundingClientRect().top;
-              if (nameTop > barBottom) jump(Math.min(max, scroller.scrollTop + nameTop - barBottom));
-            }
-          };
-          place();
-          requestAnimationFrame(() => requestAnimationFrame(place));
-          window.setTimeout(place, 0);
-          window.setTimeout(place, 80);
-          window.setTimeout(place, 240);
-          window.setTimeout(() => {
-            place();
-            root.style.scrollBehavior = previousBehavior;
-          }, 480);
+          firstInvalid.scrollIntoView({ block: "start" });
         }
         return;
       }
@@ -1000,10 +990,10 @@
       "This sample reply is not stored.": "Esta respuesta de muestra no se guarda.",
       "Update your reply": "Actualizar su respuesta",
       "Update reply": "Actualizar respuesta",
-      "Sample invitation": "Invitación de muestra",
+      "Sample invitation": "INVITACIÓN DE MUESTRA",
       "You are invited to": "Los invitamos a",
       "Isabella's": "Isabella",
-      "Cards welcome": "Su presencia es el mejor regalo…",
+      "Cards welcome": "Su presencia es el regalo",
       "The Last Doll marks the transition from girlhood.": "La última muñeca marca el paso de la niñez a la juventud.",
       "Notes or questions": "Notas o preguntas",
       "Notes or questions for the hosts": "Notas o preguntas para los anfitriones",
@@ -1036,9 +1026,14 @@
       const days = { Sunday: "domingo", Monday: "lunes", Tuesday: "martes", Wednesday: "miércoles", Thursday: "jueves", Friday: "viernes", Saturday: "sábado" };
       const months = { January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio", July: "julio", August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre" };
       return text
-        .replace(/\b(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday),?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})\b/g, (_, day, month, date, year) => `${days[day]}, ${date} de ${months[month]} de ${year}`)
-        .replace(/\b(\d{1,2}:\d{2})\s*PM\b/g, "$1 p.\u00a0m.")
-        .replace(/\b(\d{1,2}:\d{2})\s*AM\b/g, "$1 a.\u00a0m.")
+        .replace(/\b(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday),?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})\b/g, (match, day, month, date, year, offset, whole) => {
+          const before = whole.slice(0, offset).replace(/\s+$/g, "");
+          const startsLine = before.length === 0 || /[\n.]$/.test(before);
+          const dayName = startsLine ? days[day].charAt(0).toUpperCase() + days[day].slice(1) : days[day];
+          return `${dayName} ${date} de ${months[month]} de ${year}`;
+        })
+        .replace(/\b(\d{1,2}:\d{2})\s*PM\b/g, "$1\u00a0p.\u00a0m.")
+        .replace(/\b(\d{1,2}:\d{2})\s*AM\b/g, "$1\u00a0a.\u00a0m.")
         .replace(/\bINVITACION\b/g, "INVITACIÓN")
         .replace(/\bInvitacion\b/g, "Invitación");
     };
