@@ -59,7 +59,7 @@
   "calendarTitle": "Milo Turns One",
   "calendarDetails": "Party at 10:00 AM. Brunch and cake will be served.",
   "location": "Encanto Park, 2605 N 15th Ave, Phoenix, AZ 85007",
-  "detailsIntro": "Join us under the ramada at Encanto Park.",
+  "detailsIntro": "Join us at Encanto Park.",
   "inviteFoot": "Brunch and cake will be served.",
   "events": [
     {
@@ -70,7 +70,7 @@
       "room": "Ramada 4",
       "addr": "2605 N 15th Ave, Phoenix, AZ 85007",
       "maps": "Encanto Park Phoenix AZ",
-      "timeNote": "Join us under the ramada at Encanto Park."
+      "timeNote": "The party begins at 10:00 AM."
     }
   ],
   "verse": "",

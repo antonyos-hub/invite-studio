@@ -34,8 +34,8 @@ body.opened.theme-graduation-architecture {
   background-color: #123556;
   background-image:
     linear-gradient(rgba(18, 53, 86, 0.88), rgba(18, 53, 86, 0.92)),
-    repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(158, 196, 230, 0.18) 24px),
-    repeating-linear-gradient(90deg, transparent, transparent 23px, rgba(158, 196, 230, 0.18) 24px);
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(158, 196, 230, 0.28) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, rgba(158, 196, 230, 0.28) 23px 24px);
   border: 1px solid rgba(158, 196, 230, 0.55);
   color: #E8F1FA;
   box-shadow: none;
@@ -136,12 +136,13 @@ body.theme-graduation-architecture #cover {
 }
 .theme-graduation-architecture form.rsvp .btn,
 .theme-graduation-architecture .btn {
-  background: #C5D8EA;
+  background: linear-gradient(#d7e6f4, #b7cce0);
   color: #0E2A4A;
-  border: 1px solid #C5D8EA;
+  border: 1px solid #9eb6cc;
   min-height: 46px;
   letter-spacing: 0.08em;
   font-weight: 600;
+  box-shadow: 0 2px 0 #7f9bb3, 0 8px 14px rgba(0, 0, 0, 0.28);
 }
 .theme-graduation-architecture .envelope {
   background: #1a4d86;
