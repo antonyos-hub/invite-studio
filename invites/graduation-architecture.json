@@ -53,14 +53,14 @@
   "calendarTitle": "Mira Solis Graduation Dinner",
   "calendarDetails": "Dinner at 6:00 PM.",
   "location": "The Newton, 100 W Clarendon Ave, Phoenix, AZ 85013",
-  "detailsIntro": "Doors open at 6:00 PM, and dinner follows in the courtyard.",
+  "detailsIntro": "Doors open at 6:00 PM, and dinner follows.",
   "inviteFoot": "Studio dinner at 6:00 PM.",
   "events": [
     {
       "title": "The Dinner",
       "when": "Saturday, June 5, 2027",
       "time": "6:00 PM",
-      "timeNote": "Doors open at 6:00 PM, and dinner follows in the courtyard.",
+      "timeNote": "Doors open at 6:00 PM, and dinner follows.",
       "venue": "The Newton",
       "room": "Courtyard",
       "addr": "100 W Clarendon Ave, Phoenix, AZ 85013",
@@ -72,7 +72,7 @@
   "achievements": [
     "Dean’s List",
     "Studio Award, Spring 2027",
-    "Thesis on desert courtyards in Phoenix"
+    "Thesis on passive cooling in desert buildings"
   ],
   "dress": "Studio casual",
   "dressNote": "Comfortable shoes are welcome.",
