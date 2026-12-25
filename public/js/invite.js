@@ -364,12 +364,18 @@
           : (!attend ? fAt : (fMeal || card));
         const target = invalid || card;
         if (target) {
+          const focusEl = !name ? ($("guestName") || target) : target;
+          if (focusEl && typeof focusEl.focus === "function") focusEl.focus({ preventScroll: true });
+          const margin = barHeight + 16;
+          target.style.scrollMarginTop = margin + "px";
           const place = () => {
-            const top = window.scrollY + target.getBoundingClientRect().top - barHeight;
-            window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+            target.scrollIntoView({ block: "start", behavior: "instant" });
+            const scroller = document.scrollingElement || document.documentElement;
+            const top = scroller.scrollTop + target.getBoundingClientRect().top - margin;
+            scroller.scrollTo({ top: Math.max(0, top), behavior: "instant" });
           };
           place();
-          requestAnimationFrame(place);
+          requestAnimationFrame(() => requestAnimationFrame(place));
         }
         return;
       }
