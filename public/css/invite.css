@@ -6721,3 +6721,22 @@ body.opened.nav-scroll.theme-graduation #details.page {
 .theme-graduation #details .detail-close {
   margin-top: 8px;
 }
+
+/* Architecture: keep the invite hidden until the envelope cover has faded out. */
+body.theme-graduation-architecture.opened.settling .content,
+body.theme-graduation-architecture.opened.handoff .content,
+body.theme-graduation-architecture.opened.settling #invite,
+body.theme-graduation-architecture.opened.handoff #invite,
+body.theme-graduation-architecture.opened.settling #invite .card,
+body.theme-graduation-architecture.opened.handoff #invite .card,
+body.theme-graduation-architecture.opened.settling #invite .card > *,
+body.theme-graduation-architecture.opened.handoff #invite .card > *,
+body.theme-graduation-architecture.opened.settling #invite img,
+body.theme-graduation-architecture.opened.handoff #invite img,
+body.theme-graduation-architecture.opened.settling .tabs,
+body.theme-graduation-architecture.opened.handoff .tabs,
+body.theme-graduation-architecture.opened.settling .page-count,
+body.theme-graduation-architecture.opened.handoff .page-count {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
