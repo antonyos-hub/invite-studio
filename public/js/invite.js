@@ -21,11 +21,46 @@
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
+  function decodeImage(img) {
+    if (!img) return Promise.resolve();
+    img.loading = "eager";
+    if (img.decode) return img.decode().catch(() => {});
+    if (img.complete) return Promise.resolve();
+    return new Promise((resolve) => {
+      img.addEventListener("load", resolve, { once: true });
+      img.addEventListener("error", resolve, { once: true });
+    });
+  }
+
+  function decodeHref(href) {
+    if (!href || href.startsWith("data:")) return Promise.resolve();
+    const img = new Image();
+    img.src = href;
+    return decodeImage(img);
+  }
+
+  function inviteLayerReady() {
+    const jobs = [];
+    if (document.fonts && document.fonts.ready) jobs.push(document.fonts.ready.catch(() => {}));
+    document.querySelectorAll(".content .page:first-of-type img, #invite img").forEach((img) => jobs.push(decodeImage(img)));
+    const surface = getComputedStyle(document.documentElement).getPropertyValue("--cover-surface").trim();
+    const surfaceUrl = surface.match(/url\(["']?([^"')]+)["']?\)/);
+    if (surfaceUrl) jobs.push(decodeHref(surfaceUrl[1]));
+    return Promise.all(jobs);
+  }
+
+  const inviteReady = inviteLayerReady();
+
   function fadeCoverAway(done) {
+    const content = document.querySelector(".content");
     cover.style.transition = "none";
     cover.style.visibility = "visible";
     cover.style.opacity = "1";
-    cover.style.transform = "translateZ(0) scale(1)";
+    cover.style.transform = "translateZ(0)";
+    if (content) {
+      content.style.visibility = "visible";
+      content.style.opacity = "1";
+    }
     void cover.offsetWidth;
     body.classList.add("handoff");
     body.classList.remove("settling");
@@ -33,7 +68,18 @@
     cover.style.opacity = "";
     cover.style.transform = "";
     cover.style.visibility = "";
-    window.setTimeout(done, 560);
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      cover.removeEventListener("transitionend", onEnd);
+      done();
+    };
+    const onEnd = (event) => {
+      if (event.target === cover && event.propertyName === "opacity") finish();
+    };
+    cover.addEventListener("transitionend", onEnd);
+    window.setTimeout(finish, 640);
   }
 
   function finishOpen() {
@@ -54,10 +100,18 @@
       }
       body.classList.remove("settling", "breaking", "peeling", "opening", "lifting", "revealing", "holding", "handoff");
     };
+    const startFade = () => {
+      if (cover && !reduce) fadeCoverAway(hideCover);
+      else hideCover();
+    };
     if (cover && !reduce) {
-      fadeCoverAway(hideCover);
+      body.classList.add("settling");
+      Promise.race([
+        inviteReady,
+        new Promise((resolve) => window.setTimeout(resolve, 1200)),
+      ]).then(startFade, startFade);
     } else {
-      hideCover();
+      startFade();
     }
     const hint = document.querySelector(".journey-hint");
     if (hint) {
@@ -79,6 +133,7 @@
     crackSeal();
     playSealSound();
     if (navigator.vibrate) navigator.vibrate(10);
+    setTimeout(() => body.classList.add("unsealing"), 540);
     setTimeout(() => {
       body.classList.add("opening");
       playPaperSound();
@@ -301,11 +356,20 @@
       if (fMeal) fMeal.classList.toggle("error", needsMeal);
       if (formErr) formErr.textContent = "";
       if (!name || !attend || (needsMeal && !meal)) {
-        const rsvpCard = document.querySelector("#rsvp .card");
-        const gap = document.body.classList.contains("theme-quinceanera") ? 88 : 12;
-        if (rsvpCard) {
-          const top = window.scrollY + rsvpCard.getBoundingClientRect().top - gap;
-          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        const bar = document.querySelector(".invite-bar");
+        const barHeight = bar ? Math.round(bar.getBoundingClientRect().height) : 44;
+        const card = document.querySelector("#rsvp .card");
+        const invalid = !name
+          ? (fName || $("guestName"))
+          : (!attend ? fAt : (fMeal || card));
+        const target = invalid || card;
+        if (target) {
+          const place = () => {
+            const top = window.scrollY + target.getBoundingClientRect().top - barHeight;
+            window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+          };
+          place();
+          requestAnimationFrame(place);
         }
         return;
       }

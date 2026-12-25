@@ -28,7 +28,7 @@
 }
 .card {
   border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
-  background: color-mix(in srgb, var(--card) 94%, white);
+  background: #fff9f7;
   box-shadow: 0 12px 28px rgba(90, 60, 66, 0.08);
 }
 #invite .card { text-align: left; }
@@ -49,7 +49,7 @@
 #invite .parent-note,
 #invite .closing-line,
 .detail-close {
-  line-height: 1.55;
+  line-height: 1.8;
 }
 .theme-bridal-shower .caps,
 .theme-bridal-shower .detail-num,

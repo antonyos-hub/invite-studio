@@ -20,7 +20,8 @@
 }
 body::after { mix-blend-mode: multiply; opacity: 0.1; }
 .card, form.rsvp, .thanks {
-  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  border: 1px solid #D4AF37;
+  border-color: #D4AF37;
   background-color: var(--card);
   background-image:
     linear-gradient(color-mix(in srgb, var(--card) 88%, transparent), color-mix(in srgb, var(--card) 92%, transparent)),
@@ -30,7 +31,7 @@ body::after { mix-blend-mode: multiply; opacity: 0.1; }
 #invite .card {
   text-align: center;
   padding: 48px 22px 40px;
-  outline: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  outline: 1px solid #D4AF37;
   outline-offset: -10px;
 }
 #invite .art-frame { width: 78%; max-width: 280px; }
