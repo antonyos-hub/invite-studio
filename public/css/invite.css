@@ -4124,8 +4124,8 @@ body.opened.nav-scroll .page {
 }
 .theme-baptism .baptism-frame {
   position: relative;
-  width: min(42%, 132px);
-  margin: 0 auto 8px;
+  width: min(46%, 148px);
+  margin: 12px auto 20px;
 }
 .theme-baptism .baptism-frame .border-mark { width: 100%; margin: 0; display: block; }
 .theme-baptism .baptism-monogram {
@@ -4135,7 +4135,7 @@ body.opened.nav-scroll .page {
   place-items: center;
   margin: 0;
   font-family: var(--script);
-  font-size: 46px;
+  font-size: 56px;
   color: #2c4058;
   line-height: 1;
 }
@@ -5981,8 +5981,8 @@ html[lang="es"] .theme-quinceanera .schedule-list span {
   letter-spacing: 0.02em;
 }
 html[lang="es"] .theme-quinceanera .glance-date {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  text-transform: none;
+  letter-spacing: 0.02em;
 }
 html[lang="es"] .theme-quinceanera #details .detail-row:first-of-type .detail-value {
   text-transform: none;
@@ -6395,12 +6395,18 @@ body.rsvp-confirmed.theme-graduation-architecture #rsvp.page {
   line-height: 1.25;
 }
 .theme-baptism #details .detail-row:nth-child(4) .detail-summary {
-  grid-template-columns: 22px 78px minmax(0, 1fr) 14px;
+  grid-template-columns: 24px minmax(72px, max-content) minmax(0, 1fr) 14px;
+}
+.theme-baptism #details .detail-row:nth-child(4) .detail-value,
+.theme-baptism #details .detail-row:nth-child(4) .when-where,
+.theme-baptism #details .detail-row:nth-child(4) .when-where span {
+  text-align: left;
+  justify-self: start;
 }
 .theme-baptism #details .detail-row:nth-child(4) .when-where {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 0;
 }
 .theme-baptism #details .detail-row:nth-child(4) .when-where span:first-child::after {
@@ -6408,7 +6414,7 @@ body.rsvp-confirmed.theme-graduation-architecture #rsvp.page {
 }
 .theme-baptism #details .when-where {
   display: block;
-  text-align: right;
+  text-align: left;
   line-height: 1.25;
 }
 .theme-baptism #details .when-where span {
@@ -6421,7 +6427,7 @@ body.rsvp-confirmed.theme-graduation-architecture #rsvp.page {
 .theme-baptism #details .detail-row:nth-child(4) .when-where {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
 }
 .theme-baptism #details .detail-row:nth-child(4) .when-where span {
   display: block;
@@ -6515,7 +6521,7 @@ body.opened.theme-first-birthday.handoff .invite-bar {
   background: transparent !important;
 }
 body.opened.theme-first-birthday.settled:not(.handoff):not(.settling) .invite-bar {
-  background: var(--page) !important;
+  background: #C4653A !important;
 }
 body.theme-first-birthday .page {
   background-image: none;
@@ -6563,4 +6569,155 @@ body.opened.theme-baptism #details.page,
 body.opened.nav-scroll.theme-bridal-shower #registry.page,
 body.opened.theme-bridal-shower #registry.page {
   padding-bottom: calc(168px + env(safe-area-inset-bottom)) !important;
+}
+
+/* Round 18: pocket rise, guest fade, full-bleed covers, and RSVP end stop. */
+body.locked .invite-bar,
+body.flagship.locked .invite-bar,
+body:not(.opened) .invite-bar {
+  background: transparent !important;
+}
+body.guest-named .demo-note,
+body.guest-named .demo-banner {
+  display: none !important;
+}
+body.peeling:not(.unsealing) .addressee,
+body.flagship.peeling:not(.unsealing) .addressee {
+  animation: none !important;
+  opacity: 1 !important;
+}
+body.unsealing .addressee,
+body.flagship.unsealing .addressee {
+  visibility: visible;
+  animation: guestFade 180ms ease both !important;
+}
+body.flagship.opening .addressee,
+body.flagship.lifting .addressee,
+body.flagship.revealing .addressee,
+body.flagship.holding .addressee,
+body.flagship.settling .addressee,
+body.opening .addressee,
+body.lifting .addressee,
+body.revealing .addressee {
+  opacity: 0 !important;
+  animation: none !important;
+}
+@keyframes guestFade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+body.flagship.lifting:not(.revealing) .envelope,
+body.flagship.lifting:not(.revealing) .envelope-wrap {
+  transform-style: preserve-3d;
+}
+body.flagship.lifting:not(.revealing) .letter {
+  z-index: 1 !important;
+}
+body.flagship.lifting:not(.revealing) .env-front {
+  z-index: 6 !important;
+  transform: translateZ(36px) !important;
+}
+body.flagship.lifting:not(.revealing) .env-liner {
+  z-index: 2 !important;
+}
+body.flagship.lifting:not(.revealing) .addressee {
+  z-index: 7;
+}
+body.flagship.lifting .letter .letter-vellum,
+body.flagship.revealing .letter .letter-vellum {
+  opacity: 0;
+}
+body.opened.nav-scroll .content.journey {
+  padding-bottom: 0 !important;
+}
+body.opened.nav-scroll #rsvp.page,
+body.opened #rsvp.page,
+body.opened.theme-quinceanera #rsvp.page,
+body.opened.theme-graduation-architecture #rsvp.page,
+body.opened.nav-scroll.theme-graduation #rsvp.page {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom)) !important;
+}
+body.opened.nav-scroll #rsvp .demo-note {
+  margin-bottom: 8px;
+}
+.theme-baby-shower.flagship .cover-title,
+.theme-baby-shower.flagship .cover-title .nm,
+.theme-baby-shower.flagship .cover-sub,
+.theme-baby-shower.flagship .open-hint,
+.theme-baby-shower.flagship .eyebrow,
+.theme-baby-shower.flagship .lead {
+  color: #1C281F;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.88), 0 0 12px rgba(255, 255, 255, 0.7);
+}
+.theme-baby-shower.flagship .cover-sub,
+.theme-baby-shower.flagship .lead {
+  color: #243028;
+}
+body.flagship.lifting.theme-graduation .flap,
+body.flagship.revealing.theme-graduation .flap,
+body.flagship.holding.theme-graduation .flap {
+  filter: drop-shadow(0 0 1.5px rgba(236, 220, 176, 0.95)) drop-shadow(0 10px 12px rgba(0, 0, 0, 0.5));
+}
+.theme-graduation-architecture #details .detail-list .detail-row:nth-child(4) .detail-value {
+  font-weight: 700;
+  color: #F4F8FC;
+}
+body.opened.handoff .letter,
+body.flagship.opened.handoff .letter,
+body.flagship.lifting.opened.handoff .letter,
+body.flagship.lifting.revealing.opened.handoff .letter,
+body.flagship.lifting.holding.opened.handoff .letter,
+body.flagship.lifting.settling.opened.handoff .letter,
+body.flagship.revealing.opened.handoff .letter,
+body.flagship.holding.opened.handoff .letter {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  animation: none !important;
+}
+body.rsvp-confirmed.theme-graduation #rsvp.page,
+body.rsvp-confirmed.theme-baptism #rsvp.page {
+  padding-bottom: calc(108px + env(safe-area-inset-bottom)) !important;
+}
+body.rsvp-confirmed .demo-note {
+  margin-bottom: 10px;
+}
+.theme-baptism .dove-mark {
+  margin-top: 8px;
+  margin-bottom: 14px;
+}
+.theme-baptism #invite .baptism-frame {
+  margin-top: 14px;
+  margin-bottom: 22px;
+}
+
+/* Keep 06 GIFTS fully above the graduation page count and tabs. */
+body.opened.theme-graduation #details.page,
+body.opened.nav-scroll.theme-graduation #details.page {
+  padding-top: 44px !important;
+}
+.theme-graduation #details .card {
+  padding-top: 12px;
+  padding-bottom: 10px;
+}
+.theme-graduation #details .event-timeline {
+  margin: 6px 0 2px;
+}
+.theme-graduation #details .event-timeline li {
+  padding-bottom: 6px;
+}
+.theme-graduation #details .detail-hint {
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+.theme-graduation #details .detail-row[open] .detail-extra {
+  padding-bottom: 4px;
+}
+.theme-graduation #details .detail-extra .btn,
+.theme-graduation #details .btn-row .btn {
+  min-height: 32px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.theme-graduation #details .detail-close {
+  margin-top: 8px;
 }

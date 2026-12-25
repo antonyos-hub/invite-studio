@@ -372,7 +372,8 @@
             target.scrollIntoView({ block: "start", behavior: "instant" });
             const scroller = document.scrollingElement || document.documentElement;
             const top = scroller.scrollTop + target.getBoundingClientRect().top - margin;
-            scroller.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+            const max = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+            scroller.scrollTo({ top: Math.min(Math.max(0, top), max), behavior: "instant" });
           };
           place();
           requestAnimationFrame(() => requestAnimationFrame(place));
@@ -952,8 +953,8 @@
       "Google Maps": "Abrir en Google Maps",
       "Apple Maps": "Abrir en Apple Maps",
       "Add this event to your calendar.": "Agreguen este evento a su calendario.",
-      "Please be seated before Mass begins.": "Por favor tomen asiento antes de que comience la Misa.",
-      "Mass begins at 5:00 PM. Dinner and dancing follow.": "La Misa comienza a las 5:00 p.\u00a0m. Después siguen la cena y el baile.",
+      "Please be seated before Mass begins.": "Por favor tomen asiento antes de que comience la misa.",
+      "Mass begins at 5:00 PM. Dinner and dancing follow.": "La misa comienza a las 5:00 p.\u00a0m. Después siguen la cena y el baile.",
       "Grand Ballroom": "Gran Salón",
       Nave: "Nave",
       "Guest 1": "Invitado 1",
@@ -962,7 +963,7 @@
       "Guest 4": "Invitado 4",
       "We look forward to celebrating with you.": "Esperamos celebrar con ustedes.",
       "We look forward to celebrating with you": "Esperamos celebrar con ustedes",
-      "A short ride follows Mass. Dinner and dancing begin at 7:00 PM.": "Después de la Misa hay un breve trayecto. La cena y el baile comienzan a las 7:00 p.\u00a0m.",
+      "A short ride follows Mass. Dinner and dancing begin at 7:00 PM.": "Después de la misa hay un breve trayecto. La cena y el baile comienzan a las 7:00 p.\u00a0m.",
       "Please share your name.": "Por favor escriban su nombre.",
       "Please choose one of the options.": "Por favor elijan una opción.",
       "Please choose a meal for each adult.": "Por favor elijan un platillo para cada adulto.",
@@ -979,7 +980,7 @@
       "Sample invitation": "Invitación de muestra",
       "You are invited to": "Los invitamos a",
       "Isabella's": "Isabella",
-      "Cards welcome": "Una tarjeta es bienvenida",
+      "Cards welcome": "Su presencia es el mejor regalo…",
       "The Last Doll marks the transition from girlhood.": "La última muñeca marca el paso de la niñez a la juventud.",
       "Notes or questions": "Notas o preguntas",
       "Notes or questions for the hosts": "Notas o preguntas para los anfitriones",
