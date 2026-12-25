@@ -133,6 +133,7 @@
     crackSeal();
     playSealSound();
     if (navigator.vibrate) navigator.vibrate(10);
+    setTimeout(() => body.classList.add("unsealing"), 540);
     setTimeout(() => {
       body.classList.add("opening");
       playPaperSound();
@@ -355,11 +356,20 @@
       if (fMeal) fMeal.classList.toggle("error", needsMeal);
       if (formErr) formErr.textContent = "";
       if (!name || !attend || (needsMeal && !meal)) {
-        const rsvpCard = document.querySelector("#rsvp .card");
-        const gap = document.body.classList.contains("theme-quinceanera") ? 88 : 12;
-        if (rsvpCard) {
-          const top = window.scrollY + rsvpCard.getBoundingClientRect().top - gap;
-          window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        const bar = document.querySelector(".invite-bar");
+        const barHeight = bar ? Math.round(bar.getBoundingClientRect().height) : 44;
+        const card = document.querySelector("#rsvp .card");
+        const invalid = !name
+          ? (fName || $("guestName"))
+          : (!attend ? fAt : (fMeal || card));
+        const target = invalid || card;
+        if (target) {
+          const place = () => {
+            const top = window.scrollY + target.getBoundingClientRect().top - barHeight;
+            window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+          };
+          place();
+          requestAnimationFrame(place);
         }
         return;
       }
