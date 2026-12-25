@@ -935,8 +935,8 @@ body.opened #cover {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: translateZ(0) scale(1.04);
-  transition: opacity 0.52s ease, transform 0.52s ease, visibility 0.52s ease;
+  transform: translateZ(0);
+  transition: opacity 520ms ease-in-out;
 }
 body.opened.settling.flagship #invite .card > :not(.card-vellum),
 body.opened.settled.flagship #invite .card > :not(.card-vellum) {
@@ -5671,7 +5671,7 @@ body.opening .seal {
   will-change: transform, opacity;
 }
 body.opened #cover {
-  transition: opacity 0.52s ease, transform 0.52s ease, visibility 0.52s ease;
+  transition: opacity 520ms ease-in-out;
 }
 /* Invitation layout settles under the cover, then the whole stage fades as one layer. */
 body.opened.settling #cover {
@@ -5679,15 +5679,30 @@ body.opened.settling #cover {
   visibility: visible !important;
   pointer-events: auto;
   transition: none;
-  transform: translateZ(0) scale(1);
+  transform: translateZ(0);
+}
+body.opened.handoff #cover,
+body.opened.handoff .content {
+  will-change: opacity;
 }
 body.opened.handoff #cover {
   opacity: 0 !important;
   visibility: visible !important;
   pointer-events: none;
-  transform: translateZ(0) scale(1.04);
+  transform: translateZ(0);
   transform-origin: center center;
-  transition: opacity 520ms cubic-bezier(0.4, 0, 0.2, 1), transform 520ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition: opacity 520ms ease-in-out !important;
+}
+body.opened.handoff #cover,
+body.opened.handoff #cover *,
+body.opened.handoff .content,
+body.opened.handoff .content *,
+body.opened.handoff .phone,
+body.opened.handoff .invite-bar {
+  filter: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 /* Letter stays hidden until the flap is open, then rises on transform and holds that pose through the cover fade. */
 body.flagship.lifting .letter,
