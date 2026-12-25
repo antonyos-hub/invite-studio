@@ -22,21 +22,18 @@
   }
 
   function fadeCoverAway(done) {
-    const duration = 520;
-    const started = performance.now();
     cover.style.transition = "none";
     cover.style.visibility = "visible";
     cover.style.opacity = "1";
     cover.style.transform = "translateZ(0) scale(1)";
-    const tick = (now) => {
-      const t = Math.min(1, (now - started) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      cover.style.opacity = String(1 - eased);
-      cover.style.transform = "translateZ(0) scale(" + (1 + 0.04 * eased).toFixed(4) + ")";
-      if (t < 1) requestAnimationFrame(tick);
-      else done();
-    };
-    requestAnimationFrame(tick);
+    void cover.offsetWidth;
+    body.classList.add("handoff");
+    body.classList.remove("settling");
+    cover.style.transition = "";
+    cover.style.opacity = "";
+    cover.style.transform = "";
+    cover.style.visibility = "";
+    window.setTimeout(done, 560);
   }
 
   function finishOpen() {
@@ -58,8 +55,6 @@
       body.classList.remove("settling", "breaking", "peeling", "opening", "lifting", "revealing", "holding", "handoff");
     };
     if (cover && !reduce) {
-      body.classList.remove("settling");
-      body.classList.add("handoff");
       fadeCoverAway(hideCover);
     } else {
       hideCover();
@@ -947,7 +942,7 @@
       const days = { Sunday: "domingo", Monday: "lunes", Tuesday: "martes", Wednesday: "miércoles", Thursday: "jueves", Friday: "viernes", Saturday: "sábado" };
       const months = { January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio", July: "julio", August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre" };
       return text
-        .replace(/\b(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday),?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})\b/g, (_, day, month, date, year) => `${days[day]} ${date} de ${months[month]} de ${year}`)
+        .replace(/\b(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday),?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s+(\d{4})\b/g, (_, day, month, date, year) => `${days[day]}, ${date} de ${months[month]} de ${year}`)
         .replace(/\b(\d{1,2}:\d{2})\s*PM\b/g, "$1 p.\u00a0m.")
         .replace(/\b(\d{1,2}:\d{2})\s*AM\b/g, "$1 a.\u00a0m.")
         .replace(/\bINVITACION\b/g, "INVITACIÓN")
