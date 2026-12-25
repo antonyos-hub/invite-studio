@@ -1678,14 +1678,14 @@ body.revealing.theme-baptism.flagship svg.flap-under {
   filter: none !important;
 }
 .flagship svg.flap-face {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
 }
 .flagship svg.flap-under {
   transform: rotateY(180deg);
   transform-origin: 50% 50%;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
 }
 .flagship .flap-shade,
 .flagship .flap-face::before,
@@ -1786,7 +1786,7 @@ body.flagship.revealing .flap-a .flap-under {
   font-size: 6px;
   letter-spacing: 0.14em;
 }
-.flagship .seal { width: 98px; height: 98px; margin: -49px 0 0 -49px; top: 58%; perspective: 420px; overflow: visible; }
+.flagship .seal { width: 98px; height: 98px; margin: -49px 0 0 -49px; top: 58%; perspective: 420px; overflow: visible; background-image: var(--seal-image); background-size: contain; background-repeat: no-repeat; background-position: center; }
 .flagship .seal-cast {
   position: absolute;
   left: 12%;
@@ -1952,12 +1952,21 @@ body.flagship.revealing .flap-a .flap-under {
   transform: rotate(-18deg) translateZ(8px);
 }
 .flagship .seal {
-  transform: rotate(-4deg) translateZ(14px);
+  transform: rotate(-4deg) translateZ(48px);
+  z-index: 16;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  overflow: visible;
+}
+.flagship .seal img {
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
 }
 
 /* Nine-pass: Matthias envelope for every demo, motifs stay, slower card rise. */
 body.flagship.pressed .seal {
-  transform: rotate(-4deg) translateZ(14px) scale(0.94);
+  transform: rotate(-4deg) translateZ(48px) scale(0.94);
   transition: transform 0.16s ease;
 }
 body.flagship.pressed .envelope-wrap {
@@ -4025,9 +4034,9 @@ body.peeling .colorways {
   animation: fadeSoft 0.55s cubic-bezier(.3, .1, .4, 1) 0.18s both;
 }
 @keyframes sealPeel {
-  0% { transform: rotate(-4deg) translateY(0) scale(1); opacity: 1; }
-  46% { transform: rotate(-6deg) translateY(-42px) scale(1.04); opacity: 1; }
-  100% { transform: rotate(-8deg) translateY(-96px) scale(0.98); opacity: 0; }
+  0% { transform: rotate(-4deg) translateZ(168px) translateY(0) scale(1); opacity: 1; }
+  46% { transform: rotate(-6deg) translateZ(168px) translateY(-42px) scale(1.04); opacity: 1; }
+  100% { transform: rotate(-8deg) translateZ(168px) translateY(-96px) scale(0.98); opacity: 0; }
 }
 body.flagship.revealing .letter {
   animation: letterZoom 0.7s cubic-bezier(.22, .61, .28, 1) both;
@@ -4636,7 +4645,8 @@ body.breaking .seal,
 body.opening .seal {
   opacity: 1 !important;
   visibility: visible !important;
-  z-index: 14;
+  z-index: 24;
+  overflow: visible;
 }
 body.opening .seal {
   animation: sealPeel 0.56s cubic-bezier(.2, .7, .2, 1) both;
@@ -5868,30 +5878,94 @@ body.opened.theme-quinceanera::before {
   }
 }
 
-/* Wedding and quince: keep the lifting flap painted through the turn, then let the card rise. */
-body.theme-wedding.flagship .flap,
-body.theme-wedding.flagship .flap-a,
-body.theme-wedding.flagship .flap-bend,
-body.theme-wedding.flagship svg.flap-face,
-body.theme-wedding.flagship svg.flap-under,
-body.theme-quinceanera.flagship .flap,
-body.theme-quinceanera.flagship .flap-a,
-body.theme-quinceanera.flagship .flap-bend,
-body.theme-quinceanera.flagship svg.flap-face,
-body.theme-quinceanera.flagship svg.flap-under {
+/* Keep the pointed flap painted through the turn on every core demo, then let the card rise. */
+body.flagship .flap,
+body.flagship .flap-a,
+body.flagship .flap-bend,
+body.flagship svg.flap-face,
+body.flagship svg.flap-under {
   backface-visibility: visible !important;
   -webkit-backface-visibility: visible !important;
   transform-style: preserve-3d;
 }
-body.theme-wedding.flagship.opening .flap,
-body.theme-wedding.flagship.lifting .flap,
-body.theme-quinceanera.flagship.opening .flap,
-body.theme-quinceanera.flagship.lifting .flap {
+body.flagship.opening .flap,
+body.flagship.lifting .flap {
   transform-style: preserve-3d;
 }
-body.theme-wedding.flagship.opening svg.flap-face,
-body.theme-wedding.flagship.opening svg.flap-under,
-body.theme-wedding.flagship.lifting svg.flap-face,
-body.theme-wedding.flagship.lifting svg.flap-under {
+body.flagship.opening svg.flap-face,
+body.flagship.opening svg.flap-under,
+body.flagship.lifting svg.flap-face,
+body.flagship.lifting svg.flap-under {
   filter: none !important;
+}
+body.flagship.peeling .seal,
+body.flagship.breaking .seal,
+body.flagship.opening .seal {
+  z-index: 40;
+  transform: rotate(-4deg) translateZ(168px);
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  overflow: visible;
+}
+body.flagship.peeling .seal img,
+body.flagship.breaking .seal img,
+body.flagship.opening .seal img {
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+}
+body.flagship.opening .flap {
+  z-index: 6;
+}
+.theme-first-birthday .thanks.show,
+.theme-first-birthday #thanks.show {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+body.rsvp-confirmed.theme-first-birthday #rsvp .card,
+body.rsvp-confirmed.theme-first-birthday #thanks.show {
+  background-color: #FFF9F2 !important;
+  background-image: none !important;
+}
+body.locked.theme-first-birthday .invite-bar,
+body.locked.theme-first-birthday .invite-bar .music-btn {
+  background: transparent !important;
+}
+body.rsvp-confirmed.theme-first-birthday,
+body.rsvp-confirmed.theme-first-birthday #rsvp.page {
+  background-color: #FFF6EC !important;
+  background-image: none !important;
+}
+body.opened.nav-scroll.theme-baby-shower #invite.page {
+  padding-bottom: calc(168px + env(safe-area-inset-bottom));
+}
+body.opened.nav-scroll.theme-baby-shower #invite .card {
+  min-height: 0 !important;
+  padding-bottom: 22px;
+}
+body.opened.nav-scroll.theme-baby-shower #invite .nursery-mark {
+  width: min(52%, 156px);
+  margin-bottom: 4px;
+}
+body.rsvp-confirmed.theme-graduation-architecture #rsvp .sign,
+body.rsvp-confirmed.theme-graduation-architecture #rsvp .thank-sub,
+body.rsvp-confirmed.theme-graduation-architecture #rsvp .host-contact,
+body.rsvp-confirmed.theme-graduation-architecture #rsvp .demo-note,
+body.rsvp-confirmed.theme-graduation-architecture #rsvp .title-block-foot {
+  display: none !important;
+}
+html[lang="es"] .theme-quinceanera .glance-date,
+html[lang="es"] .theme-quinceanera .glance-time,
+html[lang="es"] .theme-quinceanera .glance-rsvp,
+html[lang="es"] .theme-quinceanera .detail-value,
+html[lang="es"] .theme-quinceanera .detail-close,
+html[lang="es"] .theme-quinceanera .detail-extra,
+html[lang="es"] .theme-quinceanera .invite-foot,
+html[lang="es"] .theme-quinceanera .rsvp-head .by,
+html[lang="es"] .theme-quinceanera .event-timeline span,
+html[lang="es"] .theme-quinceanera .when-where span,
+html[lang="es"] .theme-quinceanera .schedule-list span {
+  text-transform: none;
+  letter-spacing: 0.02em;
 }
