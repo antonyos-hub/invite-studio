@@ -6689,3 +6689,35 @@ body.rsvp-confirmed .demo-note {
   margin-top: 14px;
   margin-bottom: 22px;
 }
+
+/* Keep 06 GIFTS fully above the graduation page count and tabs. */
+body.opened.theme-graduation #details.page,
+body.opened.nav-scroll.theme-graduation #details.page {
+  padding-top: 44px !important;
+}
+.theme-graduation #details .card {
+  padding-top: 12px;
+  padding-bottom: 10px;
+}
+.theme-graduation #details .event-timeline {
+  margin: 6px 0 2px;
+}
+.theme-graduation #details .event-timeline li {
+  padding-bottom: 6px;
+}
+.theme-graduation #details .detail-hint {
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+.theme-graduation #details .detail-row[open] .detail-extra {
+  padding-bottom: 4px;
+}
+.theme-graduation #details .detail-extra .btn,
+.theme-graduation #details .btn-row .btn {
+  min-height: 32px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.theme-graduation #details .detail-close {
+  margin-top: 8px;
+}
