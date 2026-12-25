@@ -6722,6 +6722,30 @@ body.opened.nav-scroll.theme-graduation #details.page {
   margin-top: 8px;
 }
 
+/* Baptism and bridal opened invite covers run edge to edge. */
+body.opened.theme-baptism #invite.page,
+body.opened.nav-scroll.theme-baptism #invite.page,
+body.opened.theme-bridal-shower #invite.page,
+body.opened.nav-scroll.theme-bridal-shower #invite.page {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+body.opened.theme-baptism #invite .card,
+body.opened.theme-bridal-shower #invite .card {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  border-left-width: 0;
+  border-right-width: 0;
+  border-radius: 0;
+  outline-offset: -1px;
+}
+
 /* Architecture: keep the invite hidden until the envelope cover has faded out. */
 body.theme-graduation-architecture.opened.settling .content,
 body.theme-graduation-architecture.opened.handoff .content,

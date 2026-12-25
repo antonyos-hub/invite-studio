@@ -357,26 +357,49 @@
       if (formErr) formErr.textContent = "";
       if (!name || !attend || (needsMeal && !meal)) {
         const bar = document.querySelector(".invite-bar");
-        const barHeight = bar ? Math.round(bar.getBoundingClientRect().height) : 44;
+        const barBottom = bar ? Math.round(bar.getBoundingClientRect().bottom) : 44;
         const card = document.querySelector("#rsvp .card");
+        const nameField = $("guestName") || fName;
         const invalid = !name
-          ? (fName || $("guestName"))
+          ? nameField
           : (!attend ? fAt : (fMeal || card));
         const target = invalid || card;
         if (target) {
           const focusEl = !name ? ($("guestName") || target) : target;
           if (focusEl && typeof focusEl.focus === "function") focusEl.focus({ preventScroll: true });
-          const margin = barHeight + 16;
-          target.style.scrollMarginTop = margin + "px";
+          const anchor = !name && nameField ? nameField : target;
+          const root = document.documentElement;
+          const previousBehavior = root.style.scrollBehavior;
+          root.style.scrollBehavior = "auto";
+          const jump = (y) => {
+            const scroller = document.scrollingElement || root;
+            scroller.scrollTop = y;
+            root.scrollTop = y;
+            document.body.scrollTop = y;
+            window.scrollTo({ top: y, left: 0, behavior: "instant" });
+          };
           const place = () => {
-            target.scrollIntoView({ block: "start", behavior: "instant" });
-            const scroller = document.scrollingElement || document.documentElement;
-            const top = scroller.scrollTop + target.getBoundingClientRect().top - margin;
+            const scroller = document.scrollingElement || root;
             const max = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
-            scroller.scrollTo({ top: Math.min(Math.max(0, top), max), behavior: "instant" });
+            const top = scroller.scrollTop + anchor.getBoundingClientRect().top - barBottom;
+            jump(Math.min(Math.max(0, top), max));
+            const mealTrain = document.querySelector(".meal-train");
+            if (mealTrain && mealTrain.getBoundingClientRect().bottom > 0) {
+              const hide = Math.min(max, scroller.scrollTop + mealTrain.getBoundingClientRect().bottom + 1);
+              jump(hide);
+              const nameTop = anchor.getBoundingClientRect().top;
+              if (nameTop > barBottom) jump(Math.min(max, scroller.scrollTop + nameTop - barBottom));
+            }
           };
           place();
           requestAnimationFrame(() => requestAnimationFrame(place));
+          window.setTimeout(place, 0);
+          window.setTimeout(place, 80);
+          window.setTimeout(place, 240);
+          window.setTimeout(() => {
+            place();
+            root.style.scrollBehavior = previousBehavior;
+          }, 480);
         }
         return;
       }
